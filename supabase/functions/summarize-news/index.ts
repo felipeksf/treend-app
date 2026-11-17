@@ -19,8 +19,12 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
+const ACC: Record<string, string> = { acute: '́', grave: '̀', circ: '̂', tilde: '̃', uml: '̈', cedil: '̧' }
+const NAMED: Record<string, string> = { ordf: 'ª', ordm: 'º', deg: '°', laquo: '«', raquo: '»', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', euro: '€', middot: '·' }
 const decode = (s: string) =>
-  s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
+  s.replace(/&([a-zA-Z])(acute|grave|circ|tilde|uml|cedil);/g, (_, l, a) => (l + ACC[a]).normalize('NFC'))
+    .replace(/&([a-z]+);/g, (m, n) => NAMED[n] ?? m)
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'")
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
@@ -51,17 +55,20 @@ function paragraphs(html: string): string[] {
   return out
 }
 
-const sentences = (t: string) => t.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g)?.map((s) => s.trim()).filter(Boolean) ?? []
+// Corta só em ". " seguido de maiúscula/aspas/número de início, para não partir "6.835,20" ou "R$ 1.2 bi".
+const sentences = (t: string) => t.split(/(?<=[.!?…])\s+(?=["“(\p{Lu}\d])/u).map((s) => s.trim()).filter(Boolean)
 
 const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim()
 
 function summarize(title: string, html: string): string {
   const desc = meta(html, 'og:description') || meta(html, 'description') || meta(html, 'twitter:description')
   const picked: string[] = []
-  const seen = new Set<string>([norm(title)])
+  const t = norm(title)
+  const seen = new Set<string>()
   const add = (s: string) => {
     const k = norm(s)
-    if (k.length < 25 || seen.has(k) || [...seen].some((x) => x.includes(k) || k.includes(x))) return
+    if (k.length < 25 || k === t || (t.length >= 25 && t.includes(k))) return
+    if ([...seen].some((x) => x.includes(k) || k.includes(x))) return
     seen.add(k)
     picked.push(/[.!?…]$/.test(s) ? s : s + '.')
   }
