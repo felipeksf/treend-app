@@ -1,7 +1,7 @@
 import {
   BarChart3, BookOpen, Calculator, CalendarDays, Compass, FlaskConical, Gauge, Grid3x3, History, LifeBuoy,
   MessagesSquare, Newspaper, Radar, Cpu, Search, LayoutGrid, ScrollText, Sparkles, LineChart, Shield, PlayCircle,
-  Briefcase, Orbit, type LucideIcon,
+  Briefcase, Orbit, Coffee, type LucideIcon,
 } from 'lucide-react'
 
 export type NavItem = { to: string; label: string; icon: LucideIcon; kbd?: string; desc: string; classic?: string; adminOnly?: boolean }
@@ -62,3 +62,12 @@ export const CLASSIC: NavItem[] = [
 ]
 
 export const ALL = NAV.flatMap((g) => g.items)
+
+/** Sidebar of Modo café: the coffee board plus the screens that work for coffee contracts. */
+const keep = (...paths: string[]) => paths.flatMap((p) => ALL.filter((i) => i.to === p))
+export const COFFEE_NAV: typeof NAV = [
+  { group: 'Café', items: [{ to: '/cafe', label: 'Painel do café', icon: Coffee, desc: 'Contratos, vencimentos e preço por saca' }, ...keep('/mercado', '/concierge', '/projecoes', '/mapa', '/radar', '/noticias')] },
+  { group: 'Ferramentas', items: keep('/calculadora', '/simulador') },
+  { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
+]
+export const COFFEE_ALL = COFFEE_NAV.flatMap((g) => g.items)

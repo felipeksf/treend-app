@@ -3,6 +3,7 @@ import type { Asset } from '../lib/market'
 import { SearchBox } from './Mercado'
 import { addAlert } from '../lib/assetAlerts'
 import { useState } from 'react'
+import { isCoffee } from '../lib/coffeeMode'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BellRing, Plus, Radar as RadarIcon, Trash2, Zap, Mail, Crosshair } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -19,7 +20,7 @@ import { HELP } from '../lib/help'
 type Alert = { id: string; profile_type: string; currency: string; frequency: string; target_zone: string; enabled: boolean; max_alerts_per_day: number; created_at: string }
 
 export default function Radar() {
-  const [acls, setAcls] = useState<ClassKey>('fx')
+  const [acls, setAcls] = useState<ClassKey>(isCoffee() ? 'commod' : 'fx')
   const [picked, setPicked] = useState<Asset | null>(null)
   const [aframe, setAframe] = useState('d1')
   const [atarget, setAtarget] = useState(80)
@@ -111,7 +112,7 @@ export default function Radar() {
         <h3>Novo alerta</h3>
         <p className="small muted" style={{ marginTop: 0 }}>Você será notificado quando a cotação atingir a zona escolhida.</p>
         <div className="stack gap-16" style={{ marginTop: 18 }}>
-          <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={acls} onChange={(v) => { setAcls(v as ClassKey); setPicked(null) }} options={CLASS_LIST.map((c) => ({ value: c.key, label: `${c.emoji} ${c.label}` }))} /></div>
+          <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={acls} onChange={(v) => { setAcls(v as ClassKey); setPicked(null) }} options={CLASS_LIST.filter((c) => !isCoffee() || c.key === 'commod').map((c) => ({ value: c.key, label: `${c.emoji} ${c.label}` }))} /></div>
           {acls === 'fx' ? (<>
           <div className="field"><label>Perfil<Hint text={HELP.profile} /></label><Select value={form.profile_type} onChange={(v) => setForm({ ...form, profile_type: v })} options={PROFILES.map((p) => ({ value: p.key, label: p.label }))} /></div>
           <div className="field"><label>Moeda</label><Seg value={form.currency} onChange={(v) => setForm({ ...form, currency: v })} options={CURRENCIES.map((c) => ({ value: c, label: c }))} /></div>

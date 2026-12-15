@@ -13,6 +13,7 @@ import AssetNews from '../components/AssetNews'
 import { useAssetNewsStore } from '../lib/assetNews'
 import { CLASSES, type ClassKey } from '../lib/classes'
 import { clsOf, type Asset } from '../lib/market'
+import { isCoffeeNews, useCoffee } from '../lib/coffeeMode'
 
 /* Notícias — editorial, newsletter-style edition of the headlines that move every market. */
 
@@ -47,6 +48,7 @@ const fb = (n: NewsItem) => { const s = n as Story; return { logo: LOGO(s.cls ==
 
 export default function News() {
   const nav = useNavigate()
+  const [coffee] = useCoffee()
   const { data: feed, isLoading } = useNewsFeed()
   const { data: store } = useAssetNewsStore()
   const [tab, setTab] = useState<Tab>('all')
@@ -83,9 +85,10 @@ export default function News() {
     }
     const seen = new Set<string>()
     return out
+      .filter((n) => !coffee || isCoffeeNews(n.title, n.cls === 'commod'))
       .filter((n) => { const k = keyOf(clean(n.title)); if (seen.has(k)) return false; seen.add(k); return true })
       .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
-  }, [feed, store])
+  }, [feed, store, coffee])
 
   const counts = useMemo(() => {
     const m: Record<string, number> = { all: stories.length }

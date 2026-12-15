@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import DICT from '../i18n/dict.json'
+import CAFE from '../i18n/cafe.json'
 
 /* Runtime translation layer. The UI is authored in Portuguese; for EN/ES a MutationObserver swaps
    every text node and placeholder/title/aria-label against the dictionary. Exact matches first,
@@ -13,7 +14,7 @@ export const LANGS: { key: Lang; flag: string; label: string }[] = [
 ]
 const KEY = 'treend-v2-lang'
 const EVT = 'treend-v2-lang'
-const D = DICT as Record<string, { en: string; es: string }>
+const D = { ...DICT, ...CAFE } as Record<string, { en: string; es: string }>
 
 export const getLang = (): Lang => {
   try { const v = localStorage.getItem(KEY); if (v === 'en' || v === 'es') return v } catch { /* ignore */ }

@@ -1,6 +1,8 @@
 import { categoryOf } from './sectors'
 import { useQuery } from '@tanstack/react-query'
 import { indexFromRsi } from './market'
+import { isCoffee } from './coffeeMode'
+import { scanCoffee } from './coffee'
 
 /* The four asset classes of the platform. Every list comes from the same market-data scanner
    (official base), with the index computed per timeframe (1h, 4h, D, W, M). */
@@ -38,6 +40,8 @@ export async function scanClass(key: ClassKey, opts: { limit?: number; search?: 
   const { limit = 6000, search, signal } = opts
   if (['fx'].includes(key)) throw new Error('Câmbio utiliza os scores por perfil de live-heatmaps, não o scanner de ativos.')
   if (key === 'fii') return scanFii(signal, search)
+  // Modo café: "commodities" means coffee everywhere (search, map, projections, scenarios).
+  if (key === 'commod' && isCoffee()) return scanCoffee(signal)
   const market = key === 'b3' ? 'brazil' : key === 'us' ? 'america' : key === 'crypto' ? 'crypto' : key === 'commod' ? 'futures' : 'forex'
   const valueCol = key === 'crypto' ? '24h_vol|5' : key === 'commod' ? 'volume' : 'Value.Traded'
   const logoCol = key === 'crypto' ? 'base_currency_logoid' : key === 'fx' ? 'base_currency_logoid' : 'logoid'

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { isCoffee } from '../lib/coffeeMode'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, BellRing, CheckCircle2, CornerDownLeft, ExternalLink, Newspaper, ShieldAlert, Target, TrendingUp } from 'lucide-react'
 import { CLASSES, fiiRead, type ClassKey } from '../lib/classes'
@@ -48,6 +49,12 @@ export const ASSET_EXAMPLES: Record<Exclude<ClassKey, 'fx'>, string[]> = {
     'Comprei KNRI11 a R$ 160. Faço preço médio ou espero?',
   ],
 }
+
+const COFFEE_EXAMPLES = [
+  'Sou torrefador e compro café todo mês. Antecipo a compra do próximo trimestre?',
+  'Sou cafeicultor e vou vender a safra em 2 meses. Travo o preço agora?',
+]
+const examplesOf = (cls: Exclude<ClassKey, 'fx'>) => (cls === 'commod' && isCoffee() ? COFFEE_EXAMPLES : ASSET_EXAMPLES[cls])
 
 type Intent = 'buy' | 'sell' | 'average' | 'hold' | 'info'
 type Parsed = { asset: Asset; cls: ClassKey; intent: Intent; amount: number | null; units: number | null; inCur: 'R$' | 'US$' | null; days: number; horizon: string; horizonGiven: boolean; since: string | null; entry: number | null; monthly: boolean }
@@ -170,7 +177,7 @@ export default function AssetConcierge({ cls }: { cls: Exclude<ClassKey, 'fx'> }
     setBusy(true); setErr(''); setRes(null)
     try {
       const p = await parse(text, cls)
-      if (!p) { setErr(`Não identifiquei o ativo. Cite o nome ou o código — por exemplo: ${ASSET_EXAMPLES[cls][0]}`); return }
+      if (!p) { setErr(`Não identifiquei o ativo. Cite o nome ou o código — por exemplo: ${examplesOf(cls)[0]}`); return }
       const d = await loadData(p.asset)
       setRes({ p, d })
     } catch { setErr('Não foi possível carregar os dados deste ativo agora. Tente novamente em instantes.') } finally { setBusy(false) }
@@ -181,7 +188,7 @@ export default function AssetConcierge({ cls }: { cls: Exclude<ClassKey, 'fx'> }
       <div className="card feature" style={{ marginBottom: 16 }}>
         <div className="card-b">
           <textarea className="textarea" style={{ minHeight: 110, fontSize: 16, background: 'transparent', border: 0, boxShadow: 'none', padding: 4 }}
-            placeholder={`Ex.: ${ASSET_EXAMPLES[cls][0]}`} value={text} onChange={(e) => setText(e.target.value)}
+            placeholder={`Ex.: ${examplesOf(cls)[0]}`} value={text} onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') ask() }} />
           <div className="row between wrap" style={{ gap: 12, borderTop: '1px solid var(--line)', paddingTop: 14 }}>
             <span className="tiny faint row gap-8"><span className="kbd">⌘</span><span className="kbd"><CornerDownLeft size={10} /></span> para enviar · cite o ativo, o valor, o prazo e o que pretende fazer</span>
@@ -192,7 +199,7 @@ export default function AssetConcierge({ cls }: { cls: Exclude<ClassKey, 'fx'> }
 
       {!res && !busy && !err && (
         <div className="grid g-2">
-          {ASSET_EXAMPLES[cls].map((e) => (
+          {examplesOf(cls).map((e) => (
             <button key={e} className="card pad interactive" style={{ textAlign: 'left', fontSize: 14, color: 'var(--text-2)' }} onClick={() => setText(e)}>
               <span style={{ color: 'var(--brand)', marginRight: 8 }}>→</span>{e}
             </button>
