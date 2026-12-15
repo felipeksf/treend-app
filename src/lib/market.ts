@@ -41,6 +41,7 @@ const FX: Asset[] = [
 
 
 import { CLASSES, scanClass, type ClassKey, type Row } from './classes'
+import { isCoffee } from './coffeeMode'
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -55,6 +56,7 @@ async function scan(market: string, body: object, signal?: AbortSignal): Promise
 /** Typeahead scoped to one asset class (B3, US stocks, crypto, FX). Without a class, searches everything. */
 const B3_ALIAS: Record<string, string> = {"PETR": "petrobras", "VALE": "vale", "ITUB": "itau unibanco", "ITSA": "itausa", "BBDC": "bradesco", "BBAS": "banco do brasil", "ABEV": "ambev", "MGLU": "magazine luiza magalu", "WEGE": "weg", "B3SA": "b3 bolsa", "ELET": "eletrobras", "SBSP": "sabesp", "RENT": "localiza", "PRIO": "prio petrorio", "SUZB": "suzano", "GGBR": "gerdau", "GOAU": "gerdau metalurgica", "JBSS": "jbs", "LREN": "lojas renner", "RADL": "raia drogasil", "VIVT": "vivo telefonica", "TIMS": "tim", "EMBR": "embraer", "EMBJ": "embraer", "CSNA": "csn siderurgica nacional", "USIM": "usiminas", "CMIG": "cemig", "CPLE": "copel", "BRFS": "brf sadia perdigao", "AZUL": "azul linhas aereas", "GOLL": "gol linhas aereas", "NTCO": "natura", "HAPV": "hapvida", "RAIL": "rumo", "CSAN": "cosan", "UGPA": "ultrapar ipiranga", "VBBR": "vibra br distribuidora", "KLBN": "klabin", "TOTS": "totvs", "CYRE": "cyrela", "MRVE": "mrv", "BPAC": "btg pactual", "SANB": "santander", "CASH": "meliuz", "PETZ": "petz", "ASAI": "assai atacadista", "CRFB": "carrefour atacadao", "YDUQ": "yduqs estacio", "COGN": "cogna kroton", "ENEV": "eneva", "EQTL": "equatorial", "TAEE": "taesa", "BBSE": "bb seguridade", "IRBR": "irb brasil re", "CIEL": "cielo", "ALPA": "alpargatas havaianas", "SMTO": "sao martinho", "BEEF": "minerva", "MRFG": "marfrig", "MBRF": "marfrig brf", "HYPE": "hypera", "FLRY": "fleury", "RDOR": "rede dor", "BHIA": "casas bahia via", "AMER": "americanas", "LWSA": "locaweb", "POSI": "positivo", "CVCB": "cvc", "SULA": "sulamerica", "PSSA": "porto seguro", "CXSE": "caixa seguridade", "EGIE": "engie", "NEOE": "neoenergia", "CPFE": "cpfl", "ENGI": "energisa", "TRPL": "isa cteep", "AURE": "auren", "SAPR": "sanepar", "CSMG": "copasa", "MULT": "multiplan", "IGTI": "iguatemi", "ALOS": "allos aliansce sonae", "ARZZ": "arezzo", "AZZA": "azzas arezzo soma", "SOMA": "grupo soma", "GRND": "grendene", "VULC": "vulcabras", "SLCE": "slc agricola", "STBP": "santos brasil", "ECOR": "ecorodovias", "CCRO": "ccr", "MOTV": "motiva ccr", "RAPT": "randon", "TUPY": "tupy", "POMO": "marcopolo", "DXCO": "dexco duratex", "EZTC": "eztec", "DIRR": "direcional", "CURY": "cury", "SMFT": "smart fit", "INTB": "intelbras", "BRAP": "bradespar", "CMIN": "csn mineracao", "BRKM": "braskem", "UNIP": "unipar", "RECV": "petroreconcavo", "RRRP": "3r petroleum", "QUAL": "qualicorp", "ODPV": "odontoprev", "BMGB": "banco bmg", "BPAN": "banco pan", "ABCB": "abc brasil", "BRSR": "banrisul", "INBR": "inter banco", "ROXO": "nubank", "NUBR": "nubank", "MELI": "mercado livre", "WIZC": "wiz", "LJQQ": "quero quero", "PGMN": "pague menos", "PNVL": "panvel", "GMAT": "grupo mateus", "SBFG": "centauro sbf", "TEND": "tenda", "EVEN": "even", "JHSF": "jhsf", "LOGG": "log commercial", "ORVR": "orizon", "SIMH": "simpar", "VAMO": "vamos", "MOVI": "movida", "AERI": "aeris", "KEPL": "kepler weber", "FRAS": "fras-le", "LEVE": "mahle metal leve", "MYPK": "iochpe maxion", "ROMI": "romi", "MILS": "mills", "ANIM": "anima", "SEER": "ser educacional", "BLAU": "blau farmaceutica", "ONCO": "oncoclinicas", "MATD": "mater dei", "DASA": "dasa diagnosticos", "PARD": "hermes pardini", "AALR": "alliar", "CEAB": "c&a", "GUAR": "guararapes riachuelo", "AMAR": "marisa", "TFCO": "track field", "ESPA": "espaçolaser", "LIGT": "light", "CEEB": "coelba", "CLSC": "celesc", "EKTR": "elektro", "ENAT": "enauta", "FESA": "ferbasa", "PMAM": "paranapanema", "MTRE": "mitre", "TRIS": "trisul", "HBOR": "helbor", "PLPL": "plano e plano", "LAVV": "lavvi", "MDNE": "moura dubeux", "SEQL": "sequoia", "ARML": "armac", "TGMA": "tegma", "JSLG": "jsl", "HBSA": "hidrovias", "PORT": "wilson sons", "BRBI": "br partners", "GGPS": "gps", "VIVA": "vivara", "SOJA": "boa safra", "AGRO": "brasilagro", "TTEN": "3tentos", "CAML": "camil", "MDIA": "m dias branco", "JALL": "jalles machado", "RAIZ": "raizen", "ODER": "oderich", "KRSA": "kora saude", "PTBL": "portobello", "EUCA": "eucatex", "RANI": "irani", "FHER": "fertilizantes heringer", "DESK": "desktop", "BMOB": "bemobi", "NINJ": "getninjas", "TRAD": "tc traders club", "VLID": "valid", "LUPA": "lupatech", "OIBR": "oi", "TELB": "telebras", "DOTZ": "dotz", "ENJU": "enjoei", "MLAS": "multilaser", "AMBP": "ambipar", "EALT": "electro aco altona", "MEAL": "ima"}
 const UNI = new Map<ClassKey, { at: number; p: Promise<Row[]> }>()
+export const resetUniverse = () => UNI.clear()
 /** Full row list of a class, cached for 10 minutes (one scanner call per class). */
 function universe(k: ClassKey): Promise<Row[]> {
   const c = UNI.get(k)
@@ -68,6 +70,7 @@ function universe(k: ClassKey): Promise<Row[]> {
 export async function searchAssets(q: string, signal?: AbortSignal, cls?: ClassKey): Promise<Asset[]> {
   const s = norm(q.trim())
   if (s.length < 1) return []
+  if (isCoffee()) cls = 'commod'
   const fx = FX.filter((a) => norm(`${a.ticker} ${a.name} ${a.symbol}`).includes(s) || (s.startsWith('dol') && a.symbol === 'FX_IDC:USDBRL'))
   if (cls === 'fx') return fx
   const toAsset = (k: ClassKey) => (r: Row): Asset => ({
@@ -118,6 +121,7 @@ export async function analyze(asset: Asset): Promise<Analysis> {
 export function clsOf(a: Pick<Asset, 'symbol' | 'sub'>): ClassKey {
   const ex = a.symbol.split(':')[0]
   if (ex === 'FX_IDC') return 'fx'
+  if (/^Commodities/.test(a.sub)) return 'commod' // B3 futures (ICF, CNL…) share the BMFBOVESPA prefix with stocks
   if (ex === 'BINANCE') return 'crypto'
   if (ex === 'NASDAQ' || ex === 'NYSE') return 'us'
   if (ex === 'BMFBOVESPA') return /^FIIs/.test(a.sub) ? 'fii' : 'b3'

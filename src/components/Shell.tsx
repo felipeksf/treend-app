@@ -1,9 +1,11 @@
 import { addHistory } from '../lib/assetHistory'
 import LangPicker from './LangPicker'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, Bell, CornerDownLeft, Menu, Moon, PanelLeft, Search, Sun, LogOut, Coins, ShieldAlert, Square } from 'lucide-react'
-import { ALL, CLASSIC, NAV } from './nav'
+import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV } from './nav'
+import CoffeeSwitch from './CoffeeSwitch'
+import { coffeeRedirect, isCoffee, useCoffee } from '../lib/coffeeMode'
 import { TreendLogo, Toaster, toast } from './ui'
 import { ALERT_FRAMES, checkAlerts } from '../lib/assetAlerts'
 import Ticker from './Ticker'
@@ -37,6 +39,9 @@ export default function Shell() {
     try { if (sessionStorage.getItem('treend-v2-land')) { sessionStorage.removeItem('treend-v2-land'); if (loc.pathname === '/') nav('/mercado', { replace: true }) } } catch { /* ignore */ }
   }, [session]) // eslint-disable-line react-hooks/exhaustive-deps
   const { data: menu } = useSidebarVisibility()
+  const [coffee] = useCoffee()
+  const groups = coffee ? COFFEE_NAV : NAV
+  const redirect = coffee ? coffeeRedirect(loc.pathname, loc.search) : null
   // Admin-only items follow roles; any other item can be hidden from Admin → Menu lateral (Admin itself is never hidden).
   const visible = (i: { to: string; adminOnly?: boolean }) => (i.adminOnly ? isAdmin : menu?.[navKey(i.to)] !== false)
 
@@ -81,7 +86,7 @@ export default function Shell() {
         return
       }
       if (mod && /^[1-9]$/.test(e.key)) {
-        const item = ALL.find((i) => i.kbd === e.key)
+        const item = (isCoffee() ? COFFEE_ALL : ALL).find((i) => i.kbd === e.key)
         if (item) {
           e.preventDefault()
           nav(item.to)
@@ -106,8 +111,8 @@ export default function Shell() {
     return () => window.removeEventListener('keydown', onKey)
   }, [nav])
 
-  const current = ALL.find((i) => (i.to === '/' ? loc.pathname === '/' : loc.pathname === i.to || loc.pathname.startsWith(i.to + '/')))
-  const group = NAV.find((g) => g.items.includes(current!))?.group
+  const current = groups.flatMap((g) => g.items).find((i) => (i.to === '/' ? loc.pathname === '/' : loc.pathname === i.to || loc.pathname.startsWith(i.to + '/')))
+  const group = groups.find((g) => g.items.includes(current!))?.group
   const email = session?.user.email ?? ''
   const name = (session?.user.user_metadata?.full_name as string) || (session ? email.split('@')[0] : 'Usuário')
 
@@ -118,7 +123,7 @@ export default function Shell() {
           <TreendLogo size={30} />
         </div>
         <div style={{ overflowY: 'auto', flex: 1, marginRight: -6, paddingRight: 6 }}>
-          {NAV.filter((g) => g.items.some(visible)).map((g) => (
+          {groups.filter((g) => g.items.some(visible)).map((g) => (
             <div key={g.group}>
               <div className="nav-label">{g.group}</div>
               {g.items.filter(visible).map((i) => (
@@ -140,6 +145,7 @@ export default function Shell() {
           ))}
         </div>
         <div className="side-foot">
+          <CoffeeSwitch />
           <button className="nav-item" style={{ border: 0, background: 'none', width: '100%' }} onClick={() => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'white' : theme === 'white' ? 'blue' : 'light')} title="Alternar entre claro, escuro, branco e azul">
             {theme === 'dark' ? <Square /> : theme === 'white' ? <Sun /> : theme === 'blue' ? <Sun /> : <Moon />}
             <span className="nav-text">{theme === 'light' ? 'Modo escuro' : theme === 'dark' ? 'Modo branco' : theme === 'white' ? 'Modo blue' : 'Modo claro'}</span>
@@ -189,7 +195,7 @@ export default function Shell() {
         </header>
         <Ticker />
         <main>
-          <Outlet />
+          {redirect ? <Navigate to={redirect} replace /> : <Outlet />}
           <footer className="disclaimer"><ShieldAlert size={14} /><span><b>Aviso:</b> a Treend não faz recomendação de investimento. As informações e índices exibidos são estatísticos e indicativos, com finalidade educacional e de apoio à decisão; não constituem oferta, solicitação ou recomendação de compra ou venda de qualquer ativo. Rentabilidade passada não garante resultados futuros. A decisão final é de total responsabilidade do usuário.</span></footer>
         </main>
       </div>
@@ -238,7 +244,7 @@ function Palette({ onClose, isAdmin }: { onClose: () => void; isAdmin: boolean }
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase()
-    const screens = ALL.filter((i) => (!i.adminOnly || isAdmin) && (!s || i.label.toLowerCase().includes(s) || i.desc.toLowerCase().includes(s))).map((i) => ({
+    const screens = (isCoffee() ? COFFEE_ALL : ALL).filter((i) => (!i.adminOnly || isAdmin) && (!s || i.label.toLowerCase().includes(s) || i.desc.toLowerCase().includes(s))).map((i) => ({
       group: 'Telas', key: i.to, label: i.label, sub: i.desc, icon: i.icon, run: () => nav(i.to), hint: i.kbd ? `⌘${i.kbd}` : '',
     }))
     const ccy = Object.values(quotes ?? {})

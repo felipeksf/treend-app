@@ -25,7 +25,8 @@ jobs:
       - run: curl -sf https://novo.treend.com.br/gnews-map.json -o /tmp/gnews-map.json || echo '{}' > /tmp/gnews-map.json
       - run: curl -sf https://novo.treend.com.br/og-map.json -o /tmp/og-map.json || echo '{}' > /tmp/og-map.json
       - run: OG_MAP=/tmp/og-map.json GNEWS_MAP=/tmp/gnews-map.json node scripts/fetch-news.mjs /tmp/news.json
-      - run: OG_MAP=/tmp/og-map.json GNEWS_MAP=/tmp/gnews-map.json node scripts/fetch-asset-news.mjs /tmp/news-assets.json || echo 'aviso: notícias por ativo não atualizadas'
+      - run: |
+          OG_MAP=/tmp/og-map.json GNEWS_MAP=/tmp/gnews-map.json node scripts/fetch-asset-news.mjs /tmp/news-assets.json || echo 'aviso: notícias por ativo não atualizadas'
       - name: Notícias em inglês e espanhol
         run: |
           for L in en es; do

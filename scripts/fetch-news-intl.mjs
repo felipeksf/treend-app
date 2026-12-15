@@ -14,12 +14,12 @@ const Q = {
   en: {
     USD: ['US dollar exchange rate', 'dollar Brazilian real', 'Federal Reserve dollar'], EUR: ['euro exchange rate ECB', 'euro dollar forex'], GBP: ['British pound sterling exchange rate', 'Bank of England pound'], CNY: ['Chinese yuan currency', 'yuan PBOC'], JPY: ['Japanese yen currency', 'Bank of Japan yen'],
     B3: ['Brazil stocks Ibovespa', 'Petrobras Vale Brazil shares', 'Brazil stock market'], US: ['Wall Street stocks Nasdaq S&P 500', 'US stock market today'], FII: ['Brazil real estate funds REIT', 'REIT dividends real estate investment trust'],
-    COMMOD: ['oil gold commodities prices', 'soybeans coffee corn prices'], CRYPTO: ['bitcoin price crypto', 'ethereum solana crypto market'],
+    COMMOD: ['oil gold commodities prices', 'soybeans coffee corn prices', 'arabica robusta coffee futures'], CRYPTO: ['bitcoin price crypto', 'ethereum solana crypto market'],
   },
   es: {
     USD: ['dólar tipo de cambio', 'dólar real brasileño'], EUR: ['euro tipo de cambio BCE'], GBP: ['libra esterlina tipo de cambio'], CNY: ['yuan moneda China'], JPY: ['yen japonés moneda'],
     B3: ['bolsa de Brasil Ibovespa', 'Petrobras Vale acciones Brasil', 'mercado brasileño acciones'], US: ['Wall Street acciones Nasdaq S&P 500', 'bolsa de Estados Unidos hoy'], FII: ['fondos inmobiliarios Brasil FII', 'fondos de inversión inmobiliaria REIT'],
-    COMMOD: ['petróleo oro materias primas precios', 'soja café maíz precios'], CRYPTO: ['bitcoin precio cripto', 'ethereum solana criptomonedas'],
+    COMMOD: ['petróleo oro materias primas precios', 'soja café maíz precios', 'precio café arábica robusta'], CRYPTO: ['bitcoin precio cripto', 'ethereum solana criptomonedas'],
   },
 }[LANG]
 

@@ -1,0 +1,102 @@
+{
+ "Modo café": {
+  "en": "Coffee mode",
+  "es": "Modo café"
+ },
+ "Focar a plataforma no mercado de café": {
+  "en": "Focus the platform on the coffee market",
+  "es": "Enfocar la plataforma en el mercado del café"
+ },
+ "Painel do café": {
+  "en": "Coffee board",
+  "es": "Panel del café"
+ },
+ "Contratos, vencimentos e preço por saca": {
+  "en": "Contracts, maturities and price per bag",
+  "es": "Contratos, vencimientos y precio por saco"
+ },
+ "Mercado de café,": {
+  "en": "The coffee market,",
+  "es": "Mercado del café,"
+ },
+ "contrato a contrato.": {
+  "en": "contract by contract.",
+  "es": "contrato a contrato."
+ },
+ "Arábica, robusta e conilon nas bolsas de Nova York, Londres e São Paulo, com o índice Treend e o preço convertido para a saca de 60 kg.": {
+  "en": "Arabica, robusta and conilon on the New York, London and São Paulo exchanges, with the Treend index and the price converted to the 60 kg bag.",
+  "es": "Arábica, robusta y conilon en las bolsas de Nueva York, Londres y São Paulo, con el índice Treend y el precio convertido al saco de 60 kg."
+ },
+ "o mercado de café": {
+  "en": "the coffee market",
+  "es": "el mercado del café"
+ },
+ "Não foi possível carregar os contratos de café agora.": {
+  "en": "Couldn't load the coffee contracts right now.",
+  "es": "No fue posible cargar los contratos de café ahora."
+ },
+ "Dólar usado na conversão:": {
+  "en": "Dollar rate used in the conversion:",
+  "es": "Dólar usado en la conversión:"
+ },
+ "Cotações em centavos de dólar por libra-peso, dólar por tonelada ou dólar por saca viram preço por saca de 60 kg. É só conversão de unidade e de câmbio: não inclui frete, qualidade nem diferencial de praça.": {
+  "en": "Quotes in US cents per pound, dollars per tonne or dollars per bag become a price per 60 kg bag. It is only a unit and currency conversion: freight, quality and local differentials are not included.",
+  "es": "Cotizaciones en centavos de dólar por libra, dólares por tonelada o dólares por saco se convierten en precio por saco de 60 kg. Es solo conversión de unidad y de cambio: no incluye flete, calidad ni diferencial de plaza."
+ },
+ "por saca": {
+  "en": "per bag",
+  "es": "por saco"
+ },
+ "R$/saca": {
+  "en": "R$/bag",
+  "es": "R$/saco"
+ },
+ "US$/saca": {
+  "en": "US$/bag",
+  "es": "US$/saco"
+ },
+ "ÍNDICE DIÁRIO": {
+  "en": "DAILY INDEX",
+  "es": "ÍNDICE DIARIO"
+ },
+ "Índice diário": {
+  "en": "Daily index",
+  "es": "Índice diario"
+ },
+ "Índice indisponível": {
+  "en": "Index unavailable",
+  "es": "Índice no disponible"
+ },
+ "Vencimentos em aberto": {
+  "en": "Open maturities",
+  "es": "Vencimientos abiertos"
+ },
+ "Cada linha é um mês de entrega. Clique para abrir a análise do contrato.": {
+  "en": "Each row is a delivery month. Click to open the contract's analysis.",
+  "es": "Cada línea es un mes de entrega. Haga clic para abrir el análisis del contrato."
+ },
+ "Vencimento": {
+  "en": "Maturity",
+  "es": "Vencimiento"
+ },
+ "Dia": {
+  "en": "Day",
+  "es": "Día"
+ },
+ "Manchetes de café": {
+  "en": "Coffee headlines",
+  "es": "Titulares del café"
+ },
+ "Qual contrato de café deseja analisar?": {
+  "en": "Which coffee contract do you want to analyze?",
+  "es": "¿Qué contrato de café desea analizar?"
+ },
+ "Ex.: Arábica, Robusta, Conilon, KC, ICF": {
+  "en": "E.g.: Arabica, Robusta, Conilon, KC, ICF",
+  "es": "Ej.: Arábica, Robusta, Conilon, KC, ICF"
+ },
+ "Sou cafeicultor e vou vender a safra em 2 meses. Travo o preço agora?": {
+  "en": "I grow coffee and will sell my crop in 2 months. Do I lock the price now?",
+  "es": "Soy caficultor y venderé la cosecha en 2 meses. ¿Fijo el precio ahora?"
+ }
+}

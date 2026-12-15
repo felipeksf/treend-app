@@ -6,6 +6,7 @@ import { toast } from '../components/ui'
 import { addHistory } from '../lib/assetHistory'
 import { History as HistoryIcon } from 'lucide-react'
 import { LOCALE } from '../lib/i18n'
+import { isCoffee } from '../lib/coffeeMode'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -122,7 +123,7 @@ export function SearchBox({ onPick, autoFocus, compact, cls, placeholder }: { on
           onChange={(e) => { setQ(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
-          placeholder={placeholder ?? (cls ? CLASSES[cls].placeholder : 'Ex.: PETR4, Solana, Apple, Dólar, Ouro')}
+          placeholder={placeholder ?? (isCoffee() ? 'Ex.: Arábica, Robusta, Conilon, KC, ICF' : cls ? CLASSES[cls].placeholder : 'Ex.: PETR4, Solana, Apple, Dólar, Ouro')}
           aria-label="Buscar ativo"
           role="combobox"
           aria-expanded={open}
@@ -149,7 +150,7 @@ export function SearchBox({ onPick, autoFocus, compact, cls, placeholder }: { on
 const ALL_SUGS = ['PETR4', 'Bitcoin', 'Dólar', 'AAPL', 'Ouro', 'MXRF11']
 
 function SearchHome({ onPick, cls, setCls }: { onPick: (a: Asset) => void; cls: ClassKey | null; setCls: (c: ClassKey | null) => void }) {
-  const q = cls ? CLASSES[cls].question : 'O que deseja analisar agora?'
+  const q = isCoffee() ? 'Qual contrato de café deseja analisar?' : cls ? CLASSES[cls].question : 'O que deseja analisar agora?'
   const cut = q.lastIndexOf(' ')
   const run = async (s: string) => {
     const r = await searchAssets(s, undefined, cls ?? undefined)
@@ -165,7 +166,7 @@ function SearchHome({ onPick, cls, setCls }: { onPick: (a: Asset) => void; cls: 
       <SearchBox key={`s-${cls ?? 'all'}`} onPick={onPick} autoFocus cls={cls ?? undefined} />
       <div className="mercado-sugs">
         <span className="tiny faint">Sugestões</span>
-        {(cls ? SUGGESTIONS[cls] : ALL_SUGS).map((s) => <button key={s} className="chip" onClick={() => run(s)}>{s}</button>)}
+        {(isCoffee() ? ['Arábica', 'Robusta', 'KC', 'RC', 'ICF'] : cls ? SUGGESTIONS[cls] : ALL_SUGS).map((s) => <button key={s} className="chip" onClick={() => run(s)}>{s}</button>)}
       </div>
     </div>
   )
