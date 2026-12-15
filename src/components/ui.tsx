@@ -1,5 +1,4 @@
 import { PlaybookButton } from './Playbook'
-import { VideoTourButton } from './VideoTour'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
@@ -41,11 +40,10 @@ export function PageHeader({ eyebrow, title, accent, sub, actions, help }: { eye
           {tip && <Hint text={tip} side="bottom" />}
         </h1>
         {sub && <p>{sub}</p>}
-        {(HOWTO_TERMS[pathname] || PLAYBOOK_ROUTES.includes(pathname) || pathname === '/') && (
+        {(HOWTO_TERMS[pathname] || PLAYBOOK_ROUTES.includes(pathname)) && (
           <div className="row gap-8 wrap" style={{ marginTop: 14 }}>
             {HOWTO_TERMS[pathname] && <HowTo term={HOWTO_TERMS[pathname]} />}
             {PLAYBOOK_ROUTES.includes(pathname) && <PlaybookButton auto />}
-            {(PLAYBOOK_ROUTES.includes(pathname) || pathname === '/') && <VideoTourButton />}
           </div>
         )}
       </div>
