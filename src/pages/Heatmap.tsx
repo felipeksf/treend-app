@@ -12,6 +12,7 @@ import { Gauge, PageHeader, Skel, Hint } from '../components/ui'
 import { num, timeAgo } from '../lib/format'
 import { useProfile } from './Dashboard'
 import AlertModal from '../components/AlertModal'
+import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import { HELP } from '../lib/help'
 
 const LEGEND = [
@@ -31,6 +32,7 @@ export function FxHeatmap() {
   const nav = useNavigate()
   const [focus, setFocus] = useState<HeatScore | null>(null)
   const [alertFor, setAlertFor] = useState<HeatScore | null>(null)
+  const [view, setView] = useView()
 
   const updated = data?.length ? data.reduce((a, b) => (a.published_at > b.published_at ? a : b)).published_at : null
   const sel = focus && focus.profile_type === profile ? pick(data, profile, focus.currency, focus.frequency) : pick(data, profile, 'USD', 'daily')
@@ -43,9 +45,18 @@ export function FxHeatmap() {
         title="Todo o mercado,"
         accent="em um olhar."
         sub={<>Índice de confiança de 0 a 100 para cada moeda e janela de operação. {updated && <span className="faint">Atualizado há {timeAgo(updated)}.</span>}</>}
-        actions={<FxProfileSwitch value={profile} onChange={(v) => { setProfile(v); setFocus(null) }} />}
+        actions={<div className="row gap-8 wrap"><ViewSwitch value={view} onChange={setView} /><FxProfileSwitch value={profile} onChange={(v) => { setProfile(v); setFocus(null) }} /></div>}
       />
 
+      {view === 'blocks' ? (isLoading ? <Skel h={380} /> : (
+        <ClassicBlocks labels={FREQUENCIES.map((f) => f.label)} rows={CURRENCIES.map((c) => ({
+          id: c, title: <span className="row gap-8"><span className="flag">{q?.[c]?.flag ?? '•'}</span>{c}</span>, sub: 'Índice de confiança por janela de operação',
+          right: <b className="mono">R$ {q?.[c] ? num(q[c].bid, 4) : '—'}</b>,
+          scores: FREQUENCIES.map((f) => pick(data, profile, c, f.key)?.heat_x ?? null),
+          onBlock: (i) => { const s = pick(data, profile, c, FREQUENCIES[i].key); if (s) setAlertFor(s) },
+          onOpen: () => nav(`/projecoes?ccy=${c}&f=daily`),
+        }))} />
+      )) : (
       <div className="grid g-main">
         <div className="card" style={{ overflowX: 'auto' }}>
           <div className="card-b">
@@ -117,6 +128,7 @@ export function FxHeatmap() {
           </div>
         </div>
       </div>
+      )}
       {alertFor && <AlertModal currency={alertFor.currency} frequency={alertFor.frequency} profile={profile} onClose={() => setAlertFor(null)} />}
     </div>
   )

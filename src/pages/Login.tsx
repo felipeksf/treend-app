@@ -9,7 +9,24 @@ import { trackStripeReturn } from '../lib/easyindex'
 import { TreendLogo } from '../components/ui'
 import { useFxMode } from '../lib/fxMode'
 
+/** Login always shows the original blue brand: sector themes (café marrom, aço prata) apply only inside the app. */
+function useNeutralTheme() {
+  useEffect(() => {
+    const root = document.documentElement
+    const strip = () => { delete root.dataset.coffee; delete root.dataset.steel }
+    strip()
+    const mo = new MutationObserver(() => { if (root.dataset.coffee || root.dataset.steel) strip() })
+    mo.observe(root, { attributes: true, attributeFilter: ['data-coffee', 'data-steel'] })
+    return () => {
+      mo.disconnect()
+      if (localStorage.getItem('treend-v2-coffee-mode') === 'true' || localStorage.getItem('treend-v2-coffee-mode') === '1') root.dataset.coffee = '1'
+      if (localStorage.getItem('treend-v2-steel-mode') === 'true' || localStorage.getItem('treend-v2-steel-mode') === '1') root.dataset.steel = '1'
+    }
+  }, [])
+}
+
 export default function Login() {
+  useNeutralTheme()
   const { session } = useAuth()
   const nav = useNavigate()
   const [email, setEmail] = useState('')

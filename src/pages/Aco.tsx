@@ -10,6 +10,7 @@ import { useQuotes } from '../lib/rates'
 import { num, timeAgo } from '../lib/format'
 import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
 import AssetAlertModal from '../components/AssetAlertModal'
+import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import Gate from '../components/Gate'
 import { useNewsFeed } from './Dashboard'
 import { openAsset } from './Mercado'
@@ -47,6 +48,7 @@ function Board() {
   const [g, setG] = useState<SteelGroup>('fut')
   const [radar, setRadar] = useState<SteelRow | null>(null)
   const data = useMemo(() => flip(raw, side), [raw, side])
+  const [view, setView] = useView()
 
   if (isLoading) return <Skel h={420} />
   if (error || !data?.length) return <div className="card pad">Não foi possível carregar os ativos do aço agora. <button className="btn sm" onClick={() => refetch()}>Tentar de novo</button></div>
@@ -60,7 +62,7 @@ function Board() {
   return (
     <>
       <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
-        <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
+        <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
         <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média, bom para comprar (visão do importador e do comprador de insumos).' : 'Índice alto = preço esticado, bom para vender (visão do exportador e da siderúrgica).'}</span>
       </div>
       <div className="row between wrap small muted" style={{ gap: 8, marginBottom: 12 }}>
@@ -68,6 +70,17 @@ function Board() {
         <span className="tiny faint">Atualizado há {timeAgo(new Date(dataUpdatedAt).toISOString())}</span>
       </div>
 
+      {view === 'blocks' ? (<>
+        <div className="row between wrap" style={{ gap: 12, marginBottom: 12 }}>
+          <h3 style={{ margin: 0 }}>Ativos do aço<Hint text={group.hint} /></h3>
+          <Seg value={group.key} onChange={setG} options={groups.map((x) => ({ value: x.key, label: x.label }))} />
+        </div>
+        <ClassicBlocks rows={rows.map((r) => ({
+          id: r.symbol, title: r.name, sub: `${r.ticker} · ${r.note}`, onOpen: () => openAsset(nav, r, 'commod'), onBlock: () => setRadar(r),
+          right: <div style={{ textAlign: 'right' }}><b className="mono">{r.cur} {num(r.price ?? 0, priceDigits(r.price))}</b>{r.change_pct != null && <div><Delta v={r.change_pct} /></div>}</div>,
+          scores: TFS.map(([k]) => idx(r, k)),
+        }))} />
+      </>) : (<>
       <div className="cafe-grid">
         {cards.map((c) => {
           const i = idx(c, 'd1'), z = zoneFor(i, side), brl = brlOf(c)
@@ -120,6 +133,8 @@ function Board() {
           </table>
         </div>
       </div>
+
+      </>)}
 
       <Headlines />
       {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={idx(radar, 'd1')} onClose={() => setRadar(null)} />}

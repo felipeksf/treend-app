@@ -10,6 +10,7 @@ import { zoneOf } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { num, compact, timeAgo } from '../lib/format'
 import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
+import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import AssetAlertModal from '../components/AssetAlertModal'
 import Gate from '../components/Gate'
 import { useNewsFeed } from './Dashboard'
@@ -49,6 +50,7 @@ function Board() {
   const [radar, setRadar] = useState<Contract | null>(null)
   const [pick, setPick] = useState('KC')
   const data = useMemo(() => flip(raw, side), [raw, side])
+  const [view, setView] = useView()
 
   if (isLoading) return <Skel h={420} />
   if (error || !data?.length) return <div className="card pad">Não foi possível carregar os contratos de café agora. <button className="btn sm" onClick={() => refetch()}>Tentar de novo</button></div>
@@ -71,10 +73,18 @@ function Board() {
       </div>
 
       <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
-        <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
+        <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
         <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média, bom para comprar (visão do importador).' : 'Índice alto = preço esticado, bom para vender (visão do exportador e do produtor).'}</span>
       </div>
 
+      {view === 'blocks' ? (
+        <ClassicBlocks rows={[...main, ...data.filter((c) => c.maturity && full(c) && !main.includes(c))].map((c) => ({
+          id: c.symbol, title: `${c.root.kind} · ${c.root.place}${c.maturity ? ` · ${c.maturity.label}` : ''}`, sub: `${c.ticker} · ${c.root.exLabel}`,
+          onOpen: () => openAsset(nav, c, 'commod'), onBlock: () => setRadar(c),
+          right: <div style={{ textAlign: 'right' }}><b className="mono">{usd ? `R$ ${num(perBag(c.price, c.root.unit, usd).brl ?? 0, 2)}` : dash(c.price, priceDigits(c.price))}</b><div className="tiny faint">por saca{c.change_pct != null && <> · <Delta v={c.change_pct} /></>}</div></div>,
+          scores: TFS.map(([k]) => idx(c, k)),
+        }))} />
+      ) : (<>
       <div className="cafe-grid">
         {main.map((c) => {
           const i = d1(c), z = zoneFor(i, side), bag = perBag(c.price, c.root.unit, usd)
@@ -138,6 +148,7 @@ function Board() {
         </div>
       )}
 
+      </>)}
       <RelatedAssets side={side} />
       <Headlines />
       {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={d1(radar)} onClose={() => setRadar(null)} />}

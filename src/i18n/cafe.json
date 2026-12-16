@@ -350,5 +350,21 @@
  "Avise quando o índice de venda chegar a": {
   "en": "Alert me when the sell index reaches",
   "es": "Avísame cuando el índice de venta llegue a"
+ },
+ "Cards": {
+  "en": "Cards",
+  "es": "Tarjetas"
+ },
+ "Índice de confiança por janela de operação": {
+  "en": "Confidence index per operating window",
+  "es": "Índice de confianza por ventana de operación"
+ },
+ "sem dado": {
+  "en": "no data",
+  "es": "sin datos"
+ },
+ "Painel": {
+  "en": "Panel",
+  "es": "Panel"
  }
 }
