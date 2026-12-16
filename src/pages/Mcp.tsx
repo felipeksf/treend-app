@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowRight, Check, Cpu, LineChart, MessageSquareText, Plug, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, Cpu, LineChart, MessageSquareText, Plug, ShieldCheck, Sparkles } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { PageHeader, Seg, toast } from '../components/ui'
@@ -15,6 +15,8 @@ const ASSISTANTS = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Agente próprio']
 const EXAMPLES = [
   { q: 'Quais as 5 maiores índices Treend em Ações B3 no diário?', a: 'Pelo índice Treend diário, os destaques são os ativos com índice acima de 90 — zona de muito abaixo da média — ordenados do maior para o menor.' },
   { q: 'Analise o HGLG11 considerando o P/VP.', a: 'O fundo está com P/VP de 0,96 e o índice Treend em zona neutra no diário e no semanal: cota levemente descontada, sem assimetria forte no momento.' },
+  { q: 'Como está o café arábica hoje, por saca, em reais?', a: 'O painel do café traz arábica, robusta e conilon em Nova York, Londres e B3, com o preço por saca de 60 kg em US$ e R$ e o índice Treend de cada contrato.' },
+  { q: 'Crie um alerta para PETR4 quando o índice chegar a 80 no diário.', a: 'Com o seu link pessoal, a IA cria o alerta direto na sua conta Treend e ele aparece em Alertas, pronto para disparar quando o índice atingir o alvo.' },
   { q: 'Como está o Bitcoin em todos os tempos gráficos?', a: 'O Bitcoin aparece neutro no diário e no semanal, com o 4 horas mais pressionado. Veja a melhor janela antes de decidir.' },
 ]
 const FX_EXAMPLES = [
@@ -22,6 +24,14 @@ const FX_EXAMPLES = [
   { q: 'Quais as zonas de preço do euro na janela semanal?', a: 'As zonas projetadas do euro saem do score por perfil e frequência: cada zona traz o preço de referência para compra e para venda naquela janela.' },
   { q: 'Como está o dólar, o euro e a libra hoje?', a: 'A leitura de câmbio compara as moedas por janela de operação e aponta qual está mais favorável para o seu perfil neste momento.' },
 ]
+const TOOL_GROUPS = [
+  { t: 'Mercado e índice Treend', d: 'Busca, análise por tempo gráfico, ranking e visão geral de todas as classes.', tools: ['listar_classes', 'buscar_ativo', 'analisar_ativo', 'ranking_oportunidades', 'visao_geral_mercado'] },
+  { t: 'Câmbio, projeções e notícias', d: 'Zonas por perfil e por ativo, concierge de câmbio e notícias do mercado.', tools: ['projecoes_cambio', 'projecoes_ativo', 'concierge_cambio', 'noticias'] },
+  { t: 'Café e aço', d: 'Painéis do setor, calculadoras por saca ou tonelada e notícias filtradas.', tools: ['painel_cafe', 'painel_aco', 'calculadora_cafe', 'calculadora_aco', 'noticias_setor'] },
+  { t: 'Calculadoras e simuladores', d: 'Resultado de operações, cenários, economia de spread e CMP por janela.', tools: ['calculadora_ativo', 'simulador_ativo', 'calculadora_cambio', 'simulador_cambio', 'calcular_cmp'] },
+  { t: 'Seus dados na Treend', d: 'Meus ativos, alertas, radares e histórico. Só com o seu link pessoal.', tools: ['meus_ativos', 'adicionar_meu_ativo', 'remover_meu_ativo', 'meus_alertas', 'criar_alerta', 'remover_alerta', 'meus_radares', 'criar_radar', 'alterar_radar', 'meu_historico', 'registrar_decisao', 'remover_historico'] },
+]
+const TOOL_COUNT = TOOL_GROUPS.reduce((n, g) => n + g.tools.length, 0)
 const TITLE = 'Solicitação de acesso ao Treend MCP'
 
 /** MCP access requests go through support_tickets, so the team sees them in Admin → Suporte and the user gets the e-mail confirmation. */
@@ -56,7 +66,7 @@ export default function Mcp() {
 
   return (
     <div className="page">
-      <PageHeader title="A Treend dentro da" accent="sua inteligência artificial." sub={fxOnly ? 'Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte os scores de câmbio, as zonas de preço por perfil e o concierge da sua operação direto na conversa.' : 'Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte o índice Treend de qualquer ativo — Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs — direto na conversa.'} />
+      <PageHeader title="A Treend dentro da" accent="sua inteligência artificial." sub={fxOnly ? `Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte os scores de câmbio, as zonas de preço por perfil e o concierge da sua operação direto na conversa. São ${TOOL_COUNT} ferramentas.` : `Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte o índice Treend de qualquer ativo — Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs —, os painéis de café e aço, as calculadoras e os seus alertas direto na conversa. São ${TOOL_COUNT} ferramentas.`} />
 
       <div className="grid g-main" style={{ alignItems: 'start', marginBottom: 16 }}>
         <div className="card mcp-hero">
@@ -98,10 +108,29 @@ export default function Mcp() {
 
       <div style={{ marginBottom: 16 }}><McpConnect /></div>
 
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-h row between wrap gap-8">
+          <h3>As {TOOL_COUNT} ferramentas do Treend MCP</h3>
+          <a className="btn" href="/mcp-docs/" target="_blank" rel="noreferrer"><BookOpen size={14} /> Documentação completa</a>
+        </div>
+        <div className="card-b">
+          <div className="small muted" style={{ marginBottom: 14 }}>A sua IA escolhe sozinha qual ferramenta usar a partir da pergunta. Ao conectar o seu link, todas já ficam disponíveis.</div>
+          <div className="grid g-3">
+            {TOOL_GROUPS.map((g) => (
+              <div key={g.t} className="stack gap-8" style={{ border: '1px solid var(--line)', borderRadius: 12, padding: 14 }}>
+                <div className="row between"><b>{g.t}</b><span className="pill tone" style={{ ['--c' as string]: 'var(--brand)' }}>{g.tools.length}</span></div>
+                <div className="tiny muted">{g.d}</div>
+                <div className="row gap-8 wrap">{g.tools.map((n) => <code key={n} className="tiny" style={{ background: 'var(--brand-soft)', color: 'var(--brand)', borderRadius: 6, padding: '2px 6px' }}>{n}</code>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <div className="grid g-3" style={{ marginBottom: 16 }}>
         {[
           { i: Plug, t: 'Conecte', d: 'Seu time e a Treend configuram o assistente ou agente compatível com MCP.' },
-          { i: MessageSquareText, t: 'Pergunte', d: fxOnly ? 'Peça o score da moeda, as zonas de preço por perfil e a leitura da sua operação em linguagem natural.' : 'Peça o índice de qualquer ativo, rankings do índice Treend e visões gerais de mercado em linguagem natural.' },
+          { i: MessageSquareText, t: 'Pergunte', d: fxOnly ? 'Peça o score da moeda, as zonas de preço por perfil e a leitura da sua operação em linguagem natural.' : 'Peça o índice de qualquer ativo, rankings, projeções, painéis de café e aço, cálculos e alertas em linguagem natural.' },
           { i: LineChart, t: 'Decida', d: 'Leve o contexto Treend para o financeiro, a tesouraria e o comércio exterior.' },
         ].map((s, n) => (
           <div key={s.t} className="card pad stack gap-8">

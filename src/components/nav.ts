@@ -74,7 +74,7 @@ export const ALL = NAV.flatMap((g) => g.items)
 /** Sidebar of Modo café: the coffee board plus the screens that work for coffee contracts. */
 const keep = (...paths: string[]) => paths.flatMap((p) => ALL.filter((i) => i.to === p))
 export const COFFEE_NAV: typeof NAV = [
-  { group: 'Café', items: [{ to: '/cafe', label: 'Painel do café', icon: Coffee, desc: 'Contratos, vencimentos e preço por saca' }, { to: '/cafe-calculadora', label: 'Calculadora do café', icon: Calculator, desc: 'Custos, receita e margem por saca para exportador e importador' }, ...keep('/mercado', '/concierge', '/projecoes'), ...keep('/cenarios').map((i) => ({ ...i, label: 'Bolhas do café', desc: 'Contratos de café em extremo para comprar ou vender' })), ...keep('/mercados').map((i) => ({ ...i, to: '/mercados/commod', label: 'Mapa do café', desc: 'Visão geral e mapa só dos contratos de café' })), ...keep('/radar', '/noticias')] },
+  { group: 'Café', items: [...keep('/mercado'), { to: '/cafe-calculadora', label: 'Calculadora do café', icon: Calculator, desc: 'Custos, receita e margem por saca para exportador e importador' }, { to: '/cafe', label: 'Painel do café', icon: Coffee, desc: 'Contratos, vencimentos e preço por saca' }, ...keep('/concierge', '/projecoes'), ...keep('/cenarios').map((i) => ({ ...i, label: 'Bolhas do café', desc: 'Contratos de café em extremo para comprar ou vender' })), ...keep('/mercados').map((i) => ({ ...i, to: '/mercados/commod', label: 'Mapa do café', desc: 'Visão geral e mapa só dos contratos de café' })), ...keep('/radar', '/noticias')] },
   { group: 'Ferramentas', items: keep('/calculadora', '/simulador') },
   { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
 ]
@@ -82,7 +82,7 @@ export const COFFEE_ALL = COFFEE_NAV.flatMap((g) => g.items)
 
 /** Sidebar of Modo aço: steel board, calculator and the screens that work for the steel universe. */
 export const STEEL_NAV: typeof NAV = [
-  { group: 'Aço', items: [{ to: '/aco', label: 'Painel do aço', icon: Factory, desc: 'Minério, aço, metais, siderúrgicas e câmbio do setor' }, { to: '/aco-calculadora', label: 'Calculadora do aço', icon: Calculator, desc: 'Custos, receita e margem por tonelada para exportador e importador' }, ...keep('/mercado', '/concierge', '/projecoes'), ...keep('/cenarios').map((i) => ({ ...i, label: 'Bolhas do aço', desc: 'Ativos do aço em extremo para comprar ou vender' })), ...keep('/mercados').map((i) => ({ ...i, to: '/mercados/commod', label: 'Mapa do aço', desc: 'Visão geral e mapa só dos ativos do aço' })), ...keep('/radar', '/noticias')] },
+  { group: 'Aço', items: [...keep('/mercado'), { to: '/aco-calculadora', label: 'Calculadora do aço', icon: Calculator, desc: 'Custos, receita e margem por tonelada para exportador e importador' }, { to: '/aco', label: 'Painel do aço', icon: Factory, desc: 'Minério, aço, metais, siderúrgicas e câmbio do setor' }, ...keep('/concierge', '/projecoes'), ...keep('/cenarios').map((i) => ({ ...i, label: 'Bolhas do aço', desc: 'Ativos do aço em extremo para comprar ou vender' })), ...keep('/mercados').map((i) => ({ ...i, to: '/mercados/commod', label: 'Mapa do aço', desc: 'Visão geral e mapa só dos ativos do aço' })), ...keep('/radar', '/noticias')] },
   { group: 'Ferramentas', items: keep('/calculadora', '/simulador') },
   { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
 ]
