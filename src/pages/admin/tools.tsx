@@ -9,11 +9,13 @@ import { supabase } from '../../lib/supabase'
 import { CURRENCIES, FREQUENCIES, PROFILES, signal, useHeatmap, pick } from '../../lib/heatmap'
 import TradingViewChart from '../../components/TradingViewChart'
 import { MCP_URL } from '../../components/McpConnect'
+import { useAuth } from '../../lib/auth'
 import { NAV } from '../../components/nav'
 import { navKey, useSidebarVisibility, useToggleSidebarItem } from '../../lib/sidebar'
 import Resource, { fmt, type ResourceProps, type Row } from '../../components/admin/Resource'
 import { Empty, Modal, Seg, Skel, toast } from '../../components/ui'
 import { dateBR, money, num } from '../../lib/format'
+import SiteAnalytics from './Analytics'
 
 /* Every admin screen of the classic app, rebuilt on the shared Resource engine.
    Writes go to the same tables / edge functions with the same payloads the classic admin uses. */
@@ -127,7 +129,8 @@ export const TOOLS: Tool[] = [
     ),
   },
 
-  { path: 'leads-stripe', label: 'Leads Stripe', icon: Mail, group: 'Comercial', desc: 'Nome e e-mail de quem preencheu os dados antes do checkout Stripe.', element: <StripeLeads /> },
+  { path: 'site-analytics', label: 'Analytics do site', icon: Activity, group: 'Comercial', desc: 'Visitantes, visualizações e origem do tráfego das páginas de treend.com.br.', element: <SiteAnalytics /> },
+  { path: 'leads-stripe', label: 'Leads Stripe', icon: Mail, group: 'Comercial', desc: 'Nome, e-mail e WhatsApp de quem preencheu os dados antes do checkout Stripe.', element: <StripeLeads /> },
 
   /* ── Conteúdo ── */
   {
@@ -628,6 +631,10 @@ function CopyCell({ value, what }: { value?: string | null; what: string }) {
   )
 }
 
+// Leads from the Power landing may carry WhatsApp inside `plan` ("power-anual | WhatsApp: +55…") until the column exists
+const leadWhats = (r: Row) => (r.whatsapp as string | undefined) || String(r.plan ?? '').match(/WhatsApp:\s*(\S+)/)?.[1] || ''
+const leadPlan = (r: Row) => { const p = String(r.plan ?? '').split(' | ')[0]; return p === 'annual' ? 'Anual' : p === 'monthly' ? 'Mensal' : p || '—' }
+
 function StripeLeads() {
   const [q, setQ] = useState('')
   const qc = useQueryClient()
@@ -648,7 +655,7 @@ function StripeLeads() {
       return (data ?? []) as Row[]
     },
   })
-  const rows = (data ?? []).filter((r) => !q || `${r.name ?? ''} ${r.email ?? ''}`.toLowerCase().includes(q.toLowerCase()))
+  const rows = (data ?? []).filter((r) => !q || `${r.name ?? ''} ${r.email ?? ''} ${leadWhats(r)}`.toLowerCase().includes(q.toLowerCase()))
   const missing = !!error && /stripe_leads|does not exist|schema cache/i.test((error as Error).message)
 
   if (isLoading) return <Skel h={300} />
@@ -663,24 +670,25 @@ function StripeLeads() {
       <div className="card-h wrap" style={{ gap: 12 }}>
         <div className="input-affix" style={{ flex: '1 1 240px', maxWidth: 380 }}>
           <span><Search size={15} /></span>
-          <input className="input" style={{ height: 40, fontFamily: 'var(--font)' }} placeholder="Buscar nome ou e-mail" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="input" style={{ height: 40, fontFamily: 'var(--font)' }} placeholder="Buscar nome, e-mail ou WhatsApp" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="row gap-8 wrap">
           <span className="tiny faint">{rows.length} lead(s)</span>
           <button className="btn sm" disabled={!rows.length} onClick={() => copy(rows.map((r) => r.email).filter(Boolean).join(', '), 'Lista de e-mails')}><Copy size={14} /> Copiar e-mails</button>
-          <button className="btn sm" disabled={!rows.length} onClick={() => copy(['nome;email;data', ...rows.map((r) => `${r.name ?? ''};${r.email ?? ''};${r.created_at ?? ''}`)].join('\n'), 'Lista (CSV)')}><Copy size={14} /> Copiar lista</button>
+          <button className="btn sm" disabled={!rows.length} onClick={() => copy(['nome;email;whatsapp;plano;data', ...rows.map((r) => `${r.name ?? ''};${r.email ?? ''};${leadWhats(r)};${leadPlan(r)};${r.created_at ?? ''}`)].join('\n'), 'Lista (CSV)')}><Copy size={14} /> Copiar lista</button>
         </div>
       </div>
       {!rows.length ? <Empty icon={<Mail size={20} />} title="Nenhum lead ainda">Os leads aparecem aqui quando alguém preenche nome e e-mail no /pricing.</Empty> : (
         <div style={{ overflowX: 'auto', marginTop: 12 }}>
           <table className="tbl">
-            <thead><tr><th>Nome</th><th>E-mail</th><th>Plano</th><th className="r">Preenchido em</th><th /></tr></thead>
+            <thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Plano</th><th className="r">Preenchido em</th><th /></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id as string}>
                   <td><CopyCell value={r.name as string} what="Nome" /></td>
                   <td><CopyCell value={r.email as string} what="E-mail" /></td>
-                  <td className="muted">{r.plan === 'annual' ? 'Anual' : r.plan === 'monthly' ? 'Mensal' : String(r.plan ?? '—')}</td>
+                  <td><CopyCell value={leadWhats(r)} what="WhatsApp" /></td>
+                  <td className="muted">{leadPlan(r)}</td>
                   <td className="r muted">{r.created_at ? dateBR(r.created_at as string, true) : '—'}</td>
                   <td className="r"><button className="icon-btn" title="Excluir lead" aria-label="Excluir lead" onClick={() => remove(r)}><Trash2 /></button></td>
                 </tr>
@@ -696,12 +704,14 @@ function StripeLeads() {
 /* ── Treend MCP ─────────────────────────────────────────────── */
 
 const MCP_TITLE = 'Solicitação de acesso ao Treend MCP'
-type McpKey = { key: string; label?: string; email?: string; created_at?: string; last_used_at?: string; revoked?: boolean }
+type McpKey = { key: string; label?: string; email?: string; created_at?: string; last_used_at?: string; revoked?: boolean; user_id?: string | null }
 
 function McpAdmin() {
-  const [server, setServer] = useState(() => localStorage.getItem('treend-v2-mcp-server') || MCP_URL)
+  const { session } = useAuth()
+  // the old custom domain never went live; fall back to the current server
+  const [server, setServer] = useState(() => { const s = localStorage.getItem('treend-v2-mcp-server'); return s && !s.includes('mcp.treend.com.br') ? s : MCP_URL })
   const [secret, setSecret] = useState(() => localStorage.getItem('treend-v2-mcp-admin') || '')
-  const [form, setForm] = useState({ label: '', email: '' })
+  const [form, setForm] = useState<{ label: string; email: string } | null>(null)
   const [last, setLast] = useState<{ url: string; email: string } | null>(null)
   const ready = !!server && !!secret
   const save = () => { localStorage.setItem('treend-v2-mcp-server', server.trim()); localStorage.setItem('treend-v2-mcp-admin', secret.trim()); refetch() }
@@ -717,8 +727,9 @@ function McpAdmin() {
     queryFn: async () => ((await supabase.from('support_tickets').select('*').eq('title', MCP_TITLE).order('created_at', { ascending: false })).data ?? []) as Row[],
   })
   const create = async (label: string, email: string, ticket?: Row) => {
+    // binds the link to the requester's account so the AI can read and edit their own data
     try {
-      const k = await api('/admin/keys', { method: 'POST', body: JSON.stringify({ label, email }) })
+      const k = await api('/admin/keys', { method: 'POST', body: JSON.stringify({ label, email, user_id: ticket?.user_id ?? '' }) })
       setLast({ url: k.url, email })
       refetch()
       if (ticket && confirm(`Link criado. Enviar por e-mail para ${email} agora?`)) {
@@ -735,6 +746,10 @@ function McpAdmin() {
   const revoke = async (k: McpKey) => {
     if (!confirm(`Revogar o acesso de ${k.label || k.email || 'este link'}? A IA conectada deixa de funcionar na hora.`)) return
     try { await api(`/admin/keys?key=${encodeURIComponent(k.key)}`, { method: 'DELETE' }); toast('Acesso revogado'); refetch() } catch (e) { toast(`Erro: ${(e as Error).message}`) }
+  }
+  const remove = async (k: McpKey) => {
+    if (!confirm(`Excluir o cadastro de ${k.label || k.email || 'este link'}? O link para de funcionar e sai da lista. Não dá para desfazer.`)) return
+    try { await api(`/admin/keys?key=${encodeURIComponent(k.key)}&purge=1`, { method: 'DELETE' }); toast('Cadastro excluído'); refetch() } catch (e) { toast(`Erro: ${(e as Error).message}`) }
   }
   const pending = (tickets ?? []).filter((t) => t.status !== 'answered')
 
@@ -768,11 +783,6 @@ function McpAdmin() {
       <div className="card">
         <div className="card-h wrap" style={{ gap: 8 }}>
           <h3>Links pessoais</h3>
-          <div className="row gap-8 wrap">
-            <input className="input" style={{ height: 36, width: 200 }} placeholder="Nome / empresa" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
-            <input className="input" style={{ height: 36, width: 220 }} placeholder="E-mail" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-            <button className="btn sm primary" disabled={!ready || !form.email} onClick={() => { create(form.label || form.email, form.email); setForm({ label: '', email: '' }) }}>Criar link</button>
-          </div>
         </div>
         {last && <div className="banner" style={{ margin: '12px 24px 0' }}>Link criado para {last.email}: <code style={{ wordBreak: 'break-all' }}>{last.url}</code><button className="btn sm" style={{ marginLeft: 'auto' }} onClick={() => copy(last.url, 'Link')}><Copy size={14} /> Copiar</button></div>}
         {!ready ? <Empty icon={<Plug size={20} />} title="Conecte o servidor MCP para gerenciar os links" /> : (
@@ -782,7 +792,7 @@ function McpAdmin() {
               <tbody>
                 {(keys ?? []).map((k) => (
                   <tr key={k.key}>
-                    <td><b style={{ fontWeight: 600 }}>{k.label || '—'}</b></td>
+                    <td><b style={{ fontWeight: 600 }}>{k.label || '—'}</b>{!k.user_id && <span className="tiny faint"> · sem conta vinculada</span>}</td>
                     <td className="muted">{k.email || '—'}</td>
                     <td className="muted">{k.created_at ? dateBR(k.created_at, true) : '—'}</td>
                     <td className="muted">{k.last_used_at ? dateBR(k.last_used_at, true) : 'Nunca'}</td>
@@ -790,6 +800,7 @@ function McpAdmin() {
                     <td className="r"><span className="row gap-4" style={{ justifyContent: 'flex-end' }}>
                       {!k.revoked && <button className="btn sm ghost" onClick={() => copy(`${server.replace(/\/$/, '')}/mcp/${k.key}`, 'Link')}><Copy size={14} /> Link</button>}
                       {!k.revoked && <button className="btn sm ghost" onClick={() => revoke(k)}>Revogar</button>}
+                      <button className="btn sm ghost" title="Excluir cadastro" aria-label="Excluir cadastro" style={{ color: 'var(--down)' }} onClick={() => remove(k)}><Trash2 size={14} /></button>
                     </span></td>
                   </tr>
                 ))}
@@ -798,6 +809,25 @@ function McpAdmin() {
           </div>
         )}
       </div>
+
+      <button className="btn primary" style={{ position: 'fixed', right: 24, bottom: 24, zIndex: 30, boxShadow: '0 8px 24px rgba(0,0,0,.25)' }} onClick={() => setForm({ label: '', email: session?.user.email ?? '' })}><Plug size={16} /> Gerar novo link</button>
+      <Modal open={!!form} onClose={() => setForm(null)}>
+        {form && (
+          <div className="stack gap-16">
+            <h3>Novo link do Treend MCP</h3>
+            {!ready && <>
+              <div className="field"><label>Servidor MCP</label><input className="input" value={server} onChange={(e) => setServer(e.target.value)} /></div>
+              <div className="field"><label>Segredo do admin</label><input className="input" type="password" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder="ADMIN_SECRET do servidor" /></div>
+            </>}
+            <div className="field"><label>Nome / empresa</label><input className="input" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} /></div>
+            <div className="field"><label>E-mail da conta Treend</label><input className="input" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /><span className="tiny faint">O link fica vinculado a esta conta: a IA lê e altera os ativos, alertas, radares e o histórico dela.</span></div>
+            <div className="row gap-8" style={{ justifyContent: 'flex-end' }}>
+              <button className="btn ghost" onClick={() => setForm(null)}>Cancelar</button>
+              <button className="btn primary" disabled={!server || !secret || !form.email} onClick={() => { save(); create(form.label || form.email, form.email.trim()); setForm(null) }}>Gerar link</button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   )
 }

@@ -8,6 +8,7 @@ import { clsOf, searchAssets, type Asset } from '../lib/market'
 import { Hint, Seg, Skel } from './ui'
 import { num } from '../lib/format'
 import AssetAlertModal from './AssetAlertModal'
+import { isCoffee, isSteel } from '../lib/coffeeMode'
 
 /* Price projections for any asset: six buy zones below and six sell zones above the current price,
    spaced by the asset's average range on the chosen timeframe. Deeper zones are rarer. */
@@ -39,7 +40,7 @@ export const ViewSwitch = ({ value, onChange }: { value: ProjView; onChange: (v:
   <Seg value={value} onChange={onChange} options={[{ value: 'bars', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><BarChart3 size={14} /> Barras</span> }, { value: 'list', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><List size={14} /> Lista</span> }]} />
 )
 
-export default function AssetProjections({ cls, onView }: { cls: ClassKey; onView?: (v: ProjView) => void }) {
+function GenericAssetProjections({ cls, onView }: { cls: ClassKey; onView?: (v: ProjView) => void }) {
   const [view, setViewLocal] = useProjView()
   const setView = (v: ProjView) => { setViewLocal(v); onView?.(v) }
   const nav = useNavigate()
@@ -47,7 +48,7 @@ export default function AssetProjections({ cls, onView }: { cls: ClassKey; onVie
   const [tf, setTf] = useState('d1')
   const [radar, setRadar] = useState(false)
   // default asset of the class
-  const { data: def } = useQuery({ queryKey: ['proj-default', cls], queryFn: async () => (await searchAssets(DEFAULT[cls], undefined, cls))[0] ?? null, enabled: !asset })
+  const { data: def, isFetched: defDone } = useQuery({ queryKey: ['proj-default', cls, isCoffee(), isSteel()], queryFn: async () => (await searchAssets(isCoffee() && cls === 'commod' ? 'Arábica' : isSteel() && cls === 'commod' ? 'Gerdau' : DEFAULT[cls], undefined, cls))[0] ?? null, enabled: !asset })
   const a = asset ?? def ?? null
   const { data, isLoading } = useQuery({ queryKey: ['proj-asset', a?.symbol], queryFn: () => load(a!.symbol), enabled: !!a, refetchInterval: 60_000 })
   const tfs = TF.filter((t) => data?.atr[t.key] != null)
@@ -68,7 +69,7 @@ export default function AssetProjections({ cls, onView }: { cls: ClassKey; onVie
         </div>
       </div>
 
-      {!a || isLoading ? <Skel h={360} /> : (
+      {!a && defDone ? <div className="card pad small muted">Busque um ativo acima para ver as zonas de preço.</div> : !a || isLoading ? <Skel h={360} /> : (
         <>
           <div className="card pad row wrap gap-16">
             <span className="asset-logo" style={{ width: 48, height: 48 }}>{a.logo ? <img src={a.logo} alt="" /> : <b>{a.ticker.slice(0, 2)}</b>}</span>
@@ -143,4 +144,10 @@ export default function AssetProjections({ cls, onView }: { cls: ClassKey; onVie
       )}
     </div>
   )
+}
+
+// Defensive boundary: FX must use the backend's RSI projections by profile and frequency.
+export default function AssetProjections(props: { cls: ClassKey; onView?: (v: ProjView) => void }) {
+  if (props.cls === 'fx') return <div className="card pad"><a className="btn" href="/projecoes?c=fx">Ver projeções de câmbio por perfil e frequência</a></div>
+  return <GenericAssetProjections {...props} />
 }

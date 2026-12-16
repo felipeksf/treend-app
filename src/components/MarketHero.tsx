@@ -1,3 +1,4 @@
+import { isSector } from '../lib/coffeeMode'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -35,7 +36,10 @@ const useDetails = (symbols: string[]) =>
   })
 
 const idxOf = (r: Row, f: string) => r.scores.find((s) => s.frequency === f)?.heat_x ?? null
-const FRAMES = [['h1', 'Última hora · 1h'], ['h4', '4 horas'], ['d1', 'Diário'], ['w1', 'Semanal'], ['m1', 'Mensal']] as const
+const FRAMES_STD = [['h1', 'Última hora · 1h'], ['h4', '4 horas'], ['d1', 'Diário'], ['w1', 'Semanal'], ['m1', 'Mensal']] as const
+// Modo café: same cadence names as câmbio.
+const FRAMES_COFFEE = [['h1', 'Última hora'], ['h4', '1x ao dia'], ['d1', '1x na semana'], ['w1', '2x no mês'], ['m1', '1x ao mês']] as const
+const FRAMES = new Proxy(FRAMES_STD, { get: (t, k) => (isSector() ? FRAMES_COFFEE : t)[k as keyof typeof t] }) as unknown as typeof FRAMES_STD
 
 function PerfSpark({ perf, height = 40 }: { perf: Detail['perf']; height?: number }) {
   const data = perf.filter((p) => p.v != null).map((p) => ({ k: p.k, v: Math.round((p.v as number) * 10) / 10 }))
@@ -103,7 +107,7 @@ export default function MarketHero({ k, rows, news }: { k: ClassKey; rows: Row[]
         </div>
         <div className="r">
           <div className="row between">
-            <span className="small muted">Índice Treend · Diário<Hint text="Índice de 0 a 100: acima de 90, muito abaixo da média; abaixo de 20, preço esticado." /></span>
+            <span className="small muted">Índice Treend · {isSector() ? '1x na semana' : 'Diário'}<Hint text="Índice de 0 a 100: acima de 90, muito abaixo da média; abaixo de 20, preço esticado." /></span>
             <span className="pill tone" style={{ ['--c' as string]: z.c }}>{z.label}</span>
           </div>
           <div style={{ display: 'grid', placeItems: 'center', padding: '4px 0' }}><Gauge value={di ?? 0} color={z.c} size={190} label="ÍNDICE TREEND" /></div>

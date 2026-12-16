@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BarChart3, ChevronDown, Save, Trash2, TrendingDown, TrendingUp } from 'lucide-react'
+import { BarChart3, ChevronDown, Save, Trash2 } from 'lucide-react'
 import { FREQUENCIES, pick, signal, useHeatmap, type HeatScore } from '../lib/heatmap'
 import { useQuotes } from '../lib/rates'
 import { supabase } from '../lib/supabase'
@@ -9,17 +9,18 @@ import { Empty, Gauge, PageHeader, Seg, Skel, toast } from '../components/ui'
 import Gate from '../components/Gate'
 import { dateBR, money, num } from '../lib/format'
 import Select from '../components/Select'
+import FxProfileSwitch from '../components/FxProfileSwitch'
+import { useProfile } from '../lib/fxProfile'
+import { PROFILES } from '../lib/fx'
 
 /* Same model as the classic CMP (Dashboard in cmvMode): the heat score of each
    window shifts the projected unit cost by up to ±8%, scaled per window. */
 const CCY = ['USD', 'EUR', 'GBP', 'CNY', 'USDT'] as const
 const COST_CCY = ['BRL', ...CCY] as const
 const STEP: Record<string, number> = { hourly: 0.002, daily: 0.005, weekly: 0.012, biweekly: 0.02, monthly: 0.035 }
-const FACTOR: Record<string, { f: number; label: string }> = {
-  hourly: { f: 720, label: '× 30 dias' }, daily: { f: 30, label: '× 30 dias' }, weekly: { f: 4, label: '× 4 semanas' },
-  biweekly: { f: 2, label: '× 2' }, monthly: { f: 1, label: '× 1' },
-}
 const MAX_ADJ = 0.08
+/** Score de referência para "momento ruim": o contraste mostra quanto vale escolher a hora certa. */
+const BAD_SCORE = 20
 const adjust = (score: number, freq: string) => Math.max(-MAX_ADJ, Math.min(MAX_ADJ, ((score - 50) / 50) * (STEP[freq] ?? 0.01)))
 
 const parse = (v: string) => Number(String(v ?? '').replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0
@@ -50,7 +51,8 @@ type Op = {
   data_operacao: string; cotacao_spot_congelada: number | null; score_congelado: number | null; economia_calculada: number; created_at: string
 }
 
-const brl0 = (v: number) => money(v, 'BRL', Math.abs(v) >= 1000 ? 0 : 2)
+type Fmt = (brl: number, digits?: number) => string
+const DISP_KEY = 'treend-v2-cmp-disp'
 
 export default function Cmp() {
   const { session } = useAuth()
@@ -59,8 +61,12 @@ export default function Cmp() {
   const heatCount = heat?.length ?? 0
   const { data: quotes } = useQuotes()
   const [ccy, setCcy] = useState<string>('USD')
+  const [profile, setProfile] = useProfile()
+  const buys = PROFILES.find((p) => p.key === profile)?.buys ?? true
   const [inp, setInp] = useState<Inputs>(load)
   const [more, setMore] = useState(false)
+  const [disp, setDisp] = useState<string>(() => { try { return localStorage.getItem(DISP_KEY) || 'BRL' } catch { return 'BRL' } })
+  useEffect(() => { try { localStorage.setItem(DISP_KEY, disp) } catch { /* ignore */ } }, [disp])
 
   useEffect(() => {
     try {
@@ -95,18 +101,26 @@ export default function Cmp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inp, quotes])
 
+  // Valores são calculados em BRL; aqui convertemos só para exibição.
+  const dispRate = disp === 'BRL' ? 1 : quotes?.[disp]?.bid ?? null
+  const dispOn = dispRate ? disp : 'BRL'
+  const fx: Fmt = (brl, digits) => money(brl / (dispRate || 1), dispOn, digits ?? 2)
+  const fx0: Fmt = (brl) => fx(brl, Math.abs(brl / (dispRate || 1)) >= 1000 ? 0 : 2)
+
   // O custo por unidade já basta para projetar o CMP de cada janela; as unidades
   // vendidas só são necessárias para os totais (CMP do período e economia).
   const ready = calc.finalUnit > 0
   const hasSales = calc.cmvTotal != null
 
   const windows = FREQUENCIES.map((f) => {
-    const s = pick(heat, 'importador', ccy, f.key)
+    const s = pick(heat, profile, ccy, f.key)
     const score = s?.heat_x ?? 50
     const projUnit = calc.finalUnit * (1 - adjust(score, f.key))
     const projTotal = calc.sales * projUnit
     const saving = calc.cmvTotal != null ? calc.cmvTotal - projTotal : 0
-    return { f, s, score, projUnit, projTotal, saving, pct: calc.cmvTotal ? (saving / calc.cmvTotal) * 100 : 0, monthly: saving * FACTOR[f.key].f }
+    // Mesmo CMP, mas com o score num momento ruim: a diferença é o valor de escolher a janela.
+    const badSaving = calc.cmvTotal != null ? calc.cmvTotal - calc.sales * calc.finalUnit * (1 - adjust(BAD_SCORE, f.key)) : 0
+    return { f, s, score, projUnit, projTotal, saving, badSaving, edge: saving - badSaving, pct: calc.cmvTotal ? (saving / calc.cmvTotal) * 100 : 0 }
   })
   const best = hasSales && heat?.length ? windows.reduce((a, b) => (b.saving > a.saving ? b : a)) : null
 
@@ -123,13 +137,18 @@ export default function Cmp() {
   const save = useMutation({
     mutationFn: async (w: (typeof windows)[number]) => {
       const { error } = await supabase.from('cmv_operations').insert({
-        user_id: session!.user.id, moeda: ccy, janela: w.f.key, volume_real: calc.sales, cmv_real: calc.finalUnit, direcao: 'compra',
+        user_id: session!.user.id, moeda: ccy, janela: w.f.key, volume_real: calc.sales, cmv_real: calc.finalUnit, direcao: buys ? 'compra' : 'venda',
         data_operacao: new Date().toLocaleDateString('sv-SE'), cotacao_spot_congelada: w.projUnit, score_congelado: w.score, economia_calculada: w.saving,
       })
       if (error) throw error
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ['cmv-operations'] }); toast('Resultado salvo em Resultados registrados') },
-    onError: () => toast('Não foi possível salvar os dados'),
+    onError: (e: { code?: string; message?: string }) => {
+      console.error('cmv_operations insert', e)
+      toast(e?.code === 'PGRST205' || e?.code === '42P01'
+        ? 'Não foi possível salvar o resultado: o armazenamento de resultados ainda não está disponível.'
+        : `Não foi possível salvar o resultado${e?.message ? `: ${e.message}` : ''}`)
+    },
   })
 
   const del = useMutation({
@@ -150,19 +169,22 @@ export default function Cmp() {
         title="Custo médio,"
         accent="sob controle."
         sub="Informe o custo por unidade (e as unidades vendidas, para os totais). Projetamos o seu custo médio ponderado em cada janela do mapa de calor."
-        actions={<Seg value={ccy} onChange={setCcy} options={CCY.map((c) => ({ value: c, label: <><span>{quotes?.[c]?.flag}</span>{c}</> }))} />}
+        actions={<div className="row gap-8 wrap">
+          <Select style={{ width: 130, flex: 'none' }} value={disp} onChange={setDisp} options={COST_CCY.map((c) => ({ value: c, label: `Exibir em ${c}` }))} />
+          <Seg value={ccy} onChange={setCcy} options={CCY.map((c) => ({ value: c, label: <><span>{quotes?.[c]?.flag}</span>{c}</> }))} />
+        </div>}
       />
 
       <div className="grid g-main cmp-layout" style={{ alignItems: 'start' }}>
-        <div className="stack gap-16">
-          <div className="card feature">
+        <div className="stack gap-16 cmp-col">
+          <div className="card feature cmp-hero">
             <div className="card-b">
               <div className="row between wrap gap-16">
                 <div>
                   <div className="small muted">CMP atual · {inp.periodType === 'week' ? 'semana' : inp.periodType === 'year' ? 'ano' : 'mês'}</div>
-                  <div className="big-px mono" style={{ marginTop: 10 }}>{ready ? <><small>R$</small>{num(calc.cmvTotal!, 0)}</> : <span className="faint">—</span>}</div>
+                  <div className="big-px mono" style={{ marginTop: 10 }}>{ready ? <>{fx(calc.cmvTotal!, 0)}</> : <span className="faint">—</span>}</div>
                   <div className="small muted" style={{ marginTop: 8 }}>
-                    {ready ? <>{num(calc.sales, 0)} un. × <span className="mono">{money(calc.finalUnit)}</span> por unidade</> : 'Preencha vendas e custo por unidade ao lado.'}
+                    {ready ? <>{num(calc.sales, 0)} un. × <span className="mono">{fx(calc.finalUnit)}</span> por unidade</> : 'Preencha vendas e custo por unidade ao lado.'}
                   </div>
                 </div>
                 {best && (
@@ -170,7 +192,7 @@ export default function Cmp() {
                     <div className="tiny faint" style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}>{best.saving >= 0 ? 'Melhor janela agora' : 'Menor pressão agora'}</div>
                     <div style={{ fontWeight: 600, fontSize: 16, marginTop: 4 }}>{best.f.label}</div>
                     <div className={`mono ${best.saving >= 0 ? 'up' : 'down'}`} style={{ fontSize: 22, fontWeight: 550, marginTop: 2 }}>
-                      {best.saving >= 0 ? '+' : '−'}{brl0(Math.abs(best.saving))}
+                      {best.saving >= 0 ? '+' : '−'}{fx0(Math.abs(best.saving))}
                     </div>
                     <div className="tiny faint">{num(best.pct, 2)}% do CMP</div>
                   </div>
@@ -184,15 +206,15 @@ export default function Cmp() {
           ) : (
             <div className="cmp-windows">
               {windows.map((w) => (
-                <WindowCard key={w.f.key} w={w} ready={ready} hasSales={hasSales} flag={quotes?.[ccy]?.flag} onSave={() => (session ? save.mutate(w) : toast('Entre na sua conta para salvar'))} saving={save.isPending} best={best?.f.key === w.f.key} />
+                <WindowCard key={w.f.key} w={w} ready={ready} hasSales={hasSales} flag={quotes?.[ccy]?.flag} fx={fx} fx0={fx0} onSave={() => (session ? save.mutate(w) : toast('Entre na sua conta para salvar'))} saving={save.isPending} best={best?.f.key === w.f.key} />
               ))}
             </div>
           )}
 
-          <div className="card">
+          <div className="card cmp-results">
             <div className="card-h">
               <h3><BarChart3 /> Resultados registrados</h3>
-              {!!ops.data?.length && <span className="pill tone" style={{ ['--c' as string]: total >= 0 ? 'var(--up)' : 'var(--down)' }}>Economia Treend {money(total)}</span>}
+              {!!ops.data?.length && <span className="pill tone" style={{ ['--c' as string]: total >= 0 ? 'var(--up)' : 'var(--down)' }}>Economia Treend {fx(total)}</span>}
             </div>
             <Gate what="seus resultados registrados">
               {ops.isLoading ? <div className="card-b"><Skel h={120} /></div> : !ops.data?.length ? (
@@ -210,7 +232,7 @@ export default function Cmp() {
                           <td className="r mono">{num(o.volume_real, 0)}</td>
                           <td className="r mono">{num(o.cmv_real, 2)}</td>
                           <td className="r mono" style={{ color: signal(o.score_congelado ?? 50).color }}>{o.score_congelado != null ? Math.round(o.score_congelado) : '—'}</td>
-                          <td className={`r mono ${o.economia_calculada >= 0 ? 'up' : 'down'}`} style={{ fontWeight: 550 }}>{money(o.economia_calculada)}</td>
+                          <td className={`r mono ${o.economia_calculada >= 0 ? 'up' : 'down'}`} style={{ fontWeight: 550 }}>{fx(Number(o.economia_calculada))}</td>
                           <td className="r"><button className="icon-btn" title="Excluir" onClick={() => del.mutate(o.id)}><Trash2 /></button></td>
                         </tr>
                       ))}
@@ -223,8 +245,8 @@ export default function Cmp() {
         </div>
 
         <div className="card cmp-form">
-          <div className="card-h"><h3>Meus dados de CMP</h3></div>
-          <div className="card-b stack gap-16">
+          <div className="card-h cmp-form-h"><h3>Meus dados de CMP</h3><div className="cmp-profile"><span className="tiny faint">Perfil</span><FxProfileSwitch value={profile} onChange={setProfile} /></div></div>
+          <div className="card-b stack gap-16 cmp-form-b">
             <div className="field">
               <label>Unidades vendidas</label>
               <div className="row gap-8">
@@ -243,7 +265,7 @@ export default function Cmp() {
             </div>
 
             <div className="divider" />
-            <div className="tiny faint" style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}>Custos adicionais por unidade</div>
+            <div className="tiny faint cmp-extra-h" style={{ textTransform: 'uppercase', letterSpacing: '0.1em' }}>Custos adicionais por unidade</div>
             <div className="grid cost-grid">
               {([['freight', 'Frete'], ['taxes', 'Impostos'], ['bankSpread', 'Spread bancário'], ['otherCosts', 'Outros']] as const).map(([k, label]) => (
                 <div key={k} className="field">
@@ -258,16 +280,16 @@ export default function Cmp() {
 
             <div className="cmp-summary">
               <div className="kv"><span>Custo base (BRL)</span><b className="mono">{money(calc.unitBrl)}</b></div>
-              <div className="kv"><span>Custo adicional</span><b className="mono">{money(calc.additional)}</b></div>
-              <div className="kv"><span>CMP unitário final</span><b className="mono" style={{ fontSize: 18 }}>{money(calc.finalUnit)}</b></div>
+              <div className="kv"><span>Custo adicional</span><b className="mono">{fx(calc.additional)}</b></div>
+              <div className="kv"><span>CMP unitário final</span><b className="mono" style={{ fontSize: 18 }}>{fx(calc.finalUnit)}</b></div>
             </div>
 
-            <button className="row between" onClick={() => setMore(!more)} style={{ background: 'none', border: 0, padding: 0, color: 'var(--text-2)', fontSize: 13, fontWeight: 550 }}>
+            <button className="row between cmp-more-t" onClick={() => setMore(!more)} style={{ background: 'none', border: 0, padding: 0, color: 'var(--text-2)', fontSize: 13, fontWeight: 550 }}>
               Exposição de compras e estoque
               <ChevronDown size={16} style={{ transform: more ? 'rotate(180deg)' : undefined, transition: 'transform .2s' }} />
             </button>
             {more && (
-              <div className="stack gap-12">
+              <div className="stack gap-12 cmp-more">
                 <div className="grid g-2" style={{ gap: 12 }}>
                   <div className="field"><label>Unidades compradas</label><input className="input mono" inputMode="decimal" placeholder="0" value={inp.purchaseUnits} onChange={(e) => set('purchaseUnits', e.target.value)} /></div>
                   <div className="field"><label>Estoque inicial</label><input className="input mono" inputMode="decimal" placeholder="0" value={inp.initialInventory} onChange={(e) => set('initialInventory', e.target.value)} /></div>
@@ -282,12 +304,12 @@ export default function Cmp() {
                 <div className="cmp-summary">
                   <div className="kv"><span>Compras em BRL</span><b className="mono">{calc.purchaseBrl != null ? money(calc.purchaseBrl) : '—'}</b></div>
                   <div className="kv"><span>Estoque gerado</span><b className={`mono ${calc.inventory < 0 ? 'down' : ''}`}>{num(calc.inventory, 0)} un.</b></div>
-                  <div className="kv"><span>Valor do estoque</span><b className="mono">{money(calc.inventoryValue)}</b></div>
+                  <div className="kv"><span>Valor do estoque</span><b className="mono">{fx(calc.inventoryValue)}</b></div>
                 </div>
                 <div className="tiny faint">Compras e estoque não entram no cálculo do CMP.</div>
               </div>
             )}
-            <button className="btn ghost sm" onClick={() => setInp(DEFAULTS)}>Limpar dados</button>
+            <button className="btn ghost sm cmp-clear" onClick={() => setInp(DEFAULTS)}>Limpar dados</button>
           </div>
         </div>
       </div>
@@ -295,12 +317,13 @@ export default function Cmp() {
   )
 }
 
-function WindowCard({ w, ready, hasSales, flag, onSave, saving, best }: {
-  w: { f: (typeof FREQUENCIES)[number]; s?: HeatScore; score: number; projUnit: number; saving: number; pct: number; monthly: number }
-  ready: boolean; hasSales: boolean; flag?: string; onSave: () => void; saving: boolean; best: boolean
+function WindowCard({ w, fx, fx0, ready, hasSales, flag, onSave, saving, best }: {
+  w: { f: (typeof FREQUENCIES)[number]; s?: HeatScore; score: number; projUnit: number; saving: number; badSaving: number; edge: number; pct: number }
+  fx: Fmt; fx0: Fmt; ready: boolean; hasSales: boolean; flag?: string; onSave: () => void; saving: boolean; best: boolean
 }) {
   const sg = signal(w.score)
-  const Up = w.saving >= 0 ? TrendingDown : TrendingUp
+  const tone = (v: number) => (Math.abs(v) < 0.5 ? '' : v > 0 ? 'up' : 'down')
+  const sign = (v: number) => (Math.abs(v) < 0.5 ? '' : v > 0 ? '+ ' : '− ')
   return (
     <div className={`card cmp-win ${best ? 'best' : ''}`} style={{ ['--c' as string]: sg.color }}>
       <div className="row between">
@@ -312,11 +335,14 @@ function WindowCard({ w, ready, hasSales, flag, onSave, saving, best }: {
       </div>
       {ready ? (
         <div className="stack gap-4">
-          <div className="kv"><span>CMP projetado / un.</span><b className="mono">{money(w.projUnit)}</b></div>
+          <div className="kv"><span>CMP projetado / un.</span><b className="mono">{fx(w.projUnit)}</b></div>
           {hasSales ? (
             <>
-              <div className="kv"><span>Economia no CMP</span><b className={`mono ${w.saving >= 0 ? 'up' : 'down'}`}><Up size={12} style={{ verticalAlign: -1 }} /> {brl0(Math.abs(w.saving))}</b></div>
-              <div className="kv"><span>Projeção {FACTOR[w.f.key].label}</span><b className={`mono ${w.monthly >= 0 ? 'up' : 'down'}`}>{brl0(w.monthly)}</b></div>
+              <div className="kv"><span>Neste score ({Math.round(w.score)})</span><b className={`mono ${tone(w.saving)}`}>{sign(w.saving)}{fx0(Math.abs(w.saving))}</b></div>
+              <div className="kv"><span>Se o score estivesse em {BAD_SCORE}</span><b className={`mono ${tone(w.badSaving)}`}>{sign(w.badSaving)}{fx0(Math.abs(w.badSaving))}</b></div>
+              {w.score > BAD_SCORE
+                ? <div className="cmp-edge"><span>Escolher o momento vale</span><b className="mono">{fx0(w.edge)}</b></div>
+                : <div className="cmp-edge warn"><span>Esperar o score voltar a 50 evita</span><b className="mono">{fx0(Math.abs(w.saving))}</b></div>}
             </>
           ) : (
             <div className="tiny faint">Informe as unidades vendidas para ver a economia do período.</div>

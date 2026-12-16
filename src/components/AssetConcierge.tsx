@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isCoffee } from '../lib/coffeeMode'
+import { isCoffee, isSteel } from '../lib/coffeeMode'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, BellRing, CheckCircle2, CornerDownLeft, ExternalLink, Newspaper, ShieldAlert, Target, TrendingUp } from 'lucide-react'
 import { CLASSES, fiiRead, type ClassKey } from '../lib/classes'
@@ -50,11 +50,15 @@ export const ASSET_EXAMPLES: Record<Exclude<ClassKey, 'fx'>, string[]> = {
   ],
 }
 
+const STEEL_EXAMPLES = [
+  'Sou distribuidor e importo bobina de aço todo mês. Antecipo a compra com o dólar de hoje?',
+  'Sou siderúrgica exportadora. Fecho o câmbio da próxima venda agora ou espero?',
+]
 const COFFEE_EXAMPLES = [
   'Sou torrefador e compro café todo mês. Antecipo a compra do próximo trimestre?',
   'Sou cafeicultor e vou vender a safra em 2 meses. Travo o preço agora?',
 ]
-const examplesOf = (cls: Exclude<ClassKey, 'fx'>) => (cls === 'commod' && isCoffee() ? COFFEE_EXAMPLES : ASSET_EXAMPLES[cls])
+const examplesOf = (cls: Exclude<ClassKey, 'fx'>) => (cls === 'commod' && isCoffee() ? COFFEE_EXAMPLES : cls === 'commod' && isSteel() ? STEEL_EXAMPLES : ASSET_EXAMPLES[cls])
 
 type Intent = 'buy' | 'sell' | 'average' | 'hold' | 'info'
 type Parsed = { asset: Asset; cls: ClassKey; intent: Intent; amount: number | null; units: number | null; inCur: 'R$' | 'US$' | null; days: number; horizon: string; horizonGiven: boolean; since: string | null; entry: number | null; monthly: boolean }

@@ -6,7 +6,9 @@ import { AuthProvider } from './lib/auth'
 import App from './App'
 import './styles.css'
 import { startI18n } from './lib/i18n'
+import { applyFxMode } from './lib/fxMode'
 startI18n()
+applyFxMode()
 
 const qc = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } })
 

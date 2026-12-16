@@ -1,3 +1,4 @@
+import { isSector } from '../lib/coffeeMode'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Row } from '../lib/classes'
 import { zoneOf } from '../lib/market'
@@ -8,7 +9,10 @@ import { num } from '../lib/format'
    on the chosen timeframe — red (≤ 20, stretched) → neutral → green (≥ 90, well below average).
    B3 and US stocks are grouped by sector, like classic market heatmaps. */
 
-const FRAMES = [{ key: 'h1', label: '1h' }, { key: 'h4', label: '4h' }, { key: 'd1', label: 'Diário' }, { key: 'w1', label: 'Semanal' }, { key: 'm1', label: 'Mensal' }]
+const FRAMES_STD = [{ key: 'h1', label: '1h' }, { key: 'h4', label: '4h' }, { key: 'd1', label: 'Diário' }, { key: 'w1', label: 'Semanal' }, { key: 'm1', label: 'Mensal' }]
+// Modo café: same cadence names as câmbio (candles of 1, 5, 15, 30 and 60 min).
+const COFFEE_FRAMES = { h1: 'Última hora', h4: '1x ao dia', d1: '1x na semana', w1: '2x no mês', m1: '1x ao mês' } as Record<string, string>
+const FRAMES = new Proxy(FRAMES_STD, { get: (t, k) => (isSector() ? t.map((f) => ({ ...f, label: COFFEE_FRAMES[f.key] })) : t)[k as keyof typeof t] })
 
 /** index 0..100 → colour: red at the stretched end, deep green at the other, muted in the middle */
 export function heatColor(v: number | null) {

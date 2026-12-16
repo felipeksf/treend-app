@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { Bot, Check, Copy, ExternalLink, Link2 } from 'lucide-react'
 import { Hint, toast } from './ui'
+import { useFxMode } from '../lib/fxMode'
 
 /* Step-by-step connection of the Treend MCP server to ChatGPT, Claude, Gemini and custom agents. */
 
-export const MCP_URL = (import.meta.env.VITE_MCP_URL as string | undefined) || 'https://mcp.treend.com.br'
+export const MCP_URL = (import.meta.env.VITE_MCP_URL as string | undefined) || 'https://treend-mcp.treend.workers.dev'
 const LINK_KEY = 'treend-v2-mcp-link'
 const PLACEHOLDER = `${MCP_URL}/mcp/SEU_LINK_PESSOAL`
 
@@ -39,6 +40,9 @@ const Steps = ({ items }: { items: React.ReactNode[] }) => (
 )
 
 export default function McpConnect() {
+  const [fxOnly] = useFxMode()
+  // Pergunta de exemplo dos passos: no modo câmbio, sobre moeda.
+  const ASK = fxOnly ? '“Como está o dólar em todas as janelas de operação?”' : '“Quais as 5 maiores índices Treend em Ações B3 hoje?”'
   const [tab, setTab] = useState<'gpt' | 'claude' | 'gemini' | 'grok' | 'agents'>('claude')
   const [link, setLink] = useState(() => { try { return localStorage.getItem(LINK_KEY) || '' } catch { return '' } })
   const valid = /^https:\/\/\S+\/mcp\/tr_[A-Za-z0-9_-]{10,}$/.test(link.trim())
@@ -76,7 +80,7 @@ export default function McpConnect() {
             <>No ChatGPT, abra <b>Configurações → Apps e conectores → Avançado</b> e ative o <b>Modo desenvolvedor</b>.</>,
             <>Em <b>Apps e conectores</b>, clique em <b>Criar</b> (novo conector).</>,
             <>Nome: <b>Treend</b>. URL do servidor MCP:<Code>{url}</Code>Autenticação: <b>Sem autenticação</b> (o link já é pessoal).</>,
-            <>Em uma conversa, ative o conector <b>Treend</b> e pergunte, por exemplo: “Quais as 5 maiores índices Treend em Ações B3 hoje?”.</>,
+            <>Em uma conversa, ative o conector <b>Treend</b> e pergunte, por exemplo: {ASK}”.</>,
             <span className="small muted">Conectores personalizados exigem um plano do ChatGPT que permita o modo desenvolvedor.</span>,
           ]} />
         )}
@@ -85,7 +89,7 @@ export default function McpConnect() {
             <>No Claude (web ou app), abra <b>Configurações → Conectores</b>.</>,
             <>Clique em <b>Adicionar conector personalizado</b>.</>,
             <>Nome: <b>Treend</b>. URL do servidor MCP remoto:<Code>{url}</Code></>,
-            <>Salve, ative o conector <b>Treend</b> na conversa e pergunte: “Analise PETR4 em todos os tempos gráficos”.</>,
+            <>Salve, ative o conector <b>Treend</b> na conversa e pergunte: {fxOnly ? '“Como está o dólar em todas as janelas de operação?”' : '“Analise PETR4 em todos os tempos gráficos”'}.</>,
             <span className="small muted">Conectores personalizados estão disponíveis nos planos pagos do Claude.</span>,
           ]} />
         )}
@@ -93,22 +97,24 @@ export default function McpConnect() {
           <Steps items={[
             <>Instale o <b>Gemini CLI</b> (ferramenta oficial do Google que aceita servidores MCP).</>,
             <>Abra o arquivo <code>~/.gemini/settings.json</code> e adicione:<Code>{JSON.stringify({ mcpServers: { treend: { httpUrl: url } } }, null, 2)}</Code></>,
-            <>Inicie o Gemini CLI, digite <code>/mcp</code> para confirmar a conexão e pergunte: “Visão geral do mercado de cripto hoje”.</>,
+            <>Inicie o Gemini CLI, digite <code>/mcp</code> para confirmar a conexão e pergunte: {fxOnly ? '“Visão geral do câmbio hoje”' : '“Visão geral do mercado de cripto hoje”'}.</>,
           ]} />
         )}
         {tab === 'grok' && (
           <Steps items={[
             <>O Grok aceita servidores MCP remotos pela <b>API da xAI</b> (ferramenta <code>mcp</code> nas chamadas ao modelo).</>,
-            <>Crie uma chave em <b>console.x.ai</b> e inclua a Treend como ferramenta remota:<Code>{JSON.stringify({ model: 'grok-4', tools: [{ type: 'mcp', server_label: 'treend', server_url: url }], input: 'Quais as 5 maiores índices Treend em Ações B3 hoje?' }, null, 2)}</Code></>,
-            <>O Grok chama as ferramentas da Treend (<b>analisar_ativo</b>, <b>ranking_oportunidades</b>…) e responde com os índices na conversa.</>,
+            <>Crie uma chave em <b>console.x.ai</b> e inclua a Treend como ferramenta remota:<Code>{JSON.stringify({ model: 'grok-4', tools: [{ type: 'mcp', server_label: 'treend', server_url: url }], input: fxOnly ? 'Como está o dólar em todas as janelas de operação?' : 'Quais as 5 maiores índices Treend em Ações B3 hoje?' }, null, 2)}</Code></>,
+            <>O Grok chama as ferramentas da Treend ({fxOnly ? <><b>projecoes_cambio</b>, <b>concierge_cambio</b></> : <><b>analisar_ativo</b>, <b>ranking_oportunidades</b></>}…) e responde com os índices na conversa.</>,
             <span className="small muted">Conexão via API: o app do Grok (grok.com) ainda não permite adicionar conectores MCP personalizados.</span>,
           ]} />
         )}
         {tab === 'agents' && (
           <Steps items={[
             <>Qualquer cliente compatível com MCP (Streamable HTTP) se conecta pelo mesmo link. Configuração padrão:<Code>{JSON.stringify({ mcpServers: { treend: { type: 'http', url } } }, null, 2)}</Code></>,
-            <>Para testar direto no terminal:<Code>{`curl -s -X POST ${url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analisar_ativo","arguments":{"ativo":"VALE3"}}}'`}</Code></>,
-            <>Ferramentas disponíveis: <b>listar_classes</b>, <b>buscar_ativo</b>, <b>analisar_ativo</b>, <b>ranking_oportunidades</b> e <b>visao_geral_mercado</b> — para Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.</>,
+            <>Para testar direto no terminal:<Code>{`curl -s -X POST ${url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analisar_ativo","arguments":{"ativo":"${fxOnly ? 'USD' : 'VALE3'}"}}}'`}</Code></>,
+            fxOnly
+              ? <>Ferramentas de câmbio: <b>analisar_ativo</b>, <b>projecoes_cambio</b>, <b>concierge_cambio</b>, <b>visao_geral_mercado</b> e <b>noticias</b> — para dólar, euro, libra, yuan, iene e as demais moedas.</>
+              : <>Ferramentas disponíveis: <b>listar_classes</b>, <b>buscar_ativo</b>, <b>analisar_ativo</b>, <b>ranking_oportunidades</b> e <b>visao_geral_mercado</b> — para Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.</>,
           ]} />
         )}
         <a className="tiny faint row gap-4" href={`${MCP_URL}/health`} target="_blank" rel="noreferrer"><ExternalLink size={12} /> Status do servidor</a>

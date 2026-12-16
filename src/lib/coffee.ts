@@ -1,3 +1,4 @@
+import { SUPABASE_URL, SUPABASE_KEY } from './supabase'
 import type { Row } from './classes'
 import { indexFromRsi } from './market'
 
@@ -92,6 +93,61 @@ async function scan(tickers: string[], signal?: AbortSignal): Promise<Contract[]
   })
 }
 
+/** Same cadence logic as câmbio: Última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min,
+ * 2x no mês = 30 min, 1x ao mês = 60 min. Computed server-side (supabase/functions/coffee-tf),
+ * because the scanner has no intraday RSI for coffee futures. On failure, the cells stay empty. */
+type TfCache = { at: number; data: Record<string, Record<string, number>>; empty: string[]; emptyAt: number }
+const TF_KEY = 'treend-v2-coffee-tf'
+const readTf = (): TfCache | null => { try { return JSON.parse(localStorage.getItem(TF_KEY) ?? 'null') } catch { return null } }
+const inflight = new Map<string, Promise<TfCache | null>>()
+
+/** Asks the server for the 5 frequencies. Contracts that had no intraday trades are skipped for 30 min, so the
+ * call does not wait on them; results are kept in localStorage so the screens open instantly next time. */
+function refreshTf(symbols: string[]): Promise<TfCache | null> {
+  const key = symbols.join(',')
+  const running = inflight.get(key)
+  if (running) return running
+  const old = readTf()
+  const skipEmpty = old && Date.now() - old.emptyAt < 30 * 60_000 ? new Set(old.empty) : new Set<string>()
+  const ask = symbols.filter((s) => !skipEmpty.has(s)).slice(0, 40)
+  if (!ask.length) return Promise.resolve(old)
+  const p = fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    body: JSON.stringify({ symbols: ask }),
+  }).then(async (r) => {
+    if (!r.ok) return old
+    const { data } = (await r.json()) as { data: Record<string, Record<string, number>> }
+    const empty = ask.filter((s) => !data[s] || !Object.keys(data[s]).length)
+    const next: TfCache = {
+      at: Date.now(), data: { ...(old?.data ?? {}), ...data },
+      empty: skipEmpty.size ? [...skipEmpty, ...empty] : empty, emptyAt: skipEmpty.size ? old!.emptyAt : Date.now(),
+    }
+    try { localStorage.setItem(TF_KEY, JSON.stringify(next)) } catch { /* storage full */ }
+    return next
+  }).catch(() => old).finally(() => { inflight.delete(key) })
+  inflight.set(key, p)
+  return p
+}
+
+/** Same cadence logic as câmbio: Última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min,
+ * 2x no mês = 30 min, 1x ao mês = 60 min. Computed server-side (supabase/functions/coffee-tf),
+ * because the scanner has no intraday RSI for coffee futures. Uses the cached values right away and
+ * refreshes in the background; only the very first visit waits for the server. */
+async function withFrequencies(list: Contract[]) {
+  const symbols = list.map((c) => c.symbol)
+  let cache = readTf()
+  if (!cache) cache = await refreshTf(symbols)
+  else if (Date.now() - cache.at > 60_000) void refreshTf(symbols)
+  for (const c of list) {
+    const row = cache?.data[c.symbol] ?? {}
+    c.scores = RSI_COLS.flatMap(([frequency]) => {
+      const rsi = row[frequency]
+      return rsi == null ? [] : [{ frequency, rsi, heat_x: indexFromRsi(rsi) as number, heat_y: 55, change_pct: 0, volatility_pct: 0, momentum: 0 }]
+    })
+  }
+}
+
 /** The four continuous series already on the platform plus, when the source has them, conilon and every open maturity. */
 export async function scanCoffee(signal?: AbortSignal): Promise<Contract[]> {
   const cont = (r: Root) => `${r.ex}:${r.root}1!`
@@ -100,6 +156,30 @@ export async function scanCoffee(signal?: AbortSignal): Promise<Contract[]> {
     scan([...ROOTS.filter((r) => r.root === 'CNL').map(cont), ...maturities()], signal).catch(() => [] as Contract[]),
   ])
   const order = (c: Contract) => ROOTS.indexOf(c.root) * 1e6 + (c.maturity ? c.maturity.year * 12 + c.maturity.month : 0)
-  return [...main, ...extra].filter((c) => c.price != null)
-    .sort((a, b) => Number(!!a.maturity) - Number(!!b.maturity) || order(a) - order(b))
+  const list = [...main, ...extra].filter((c) => c.price != null)
+  await withFrequencies(list)
+  return list.sort((a, b) => Number(!!a.maturity) - Number(!!b.maturity) || order(a) - order(b))
+}
+
+/** RSI per window for one coffee contract (analysis screen): cached value first, else asks the server. */
+export async function coffeeTfFor(symbol: string): Promise<Record<string, number> | null> {
+  const c = readTf()
+  if (c?.data[symbol] && Object.keys(c.data[symbol]).length) { if (Date.now() - c.at > 60_000) void refreshTf([symbol]); return c.data[symbol] }
+  const r = await fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
+    method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+    body: JSON.stringify({ symbols: [symbol] }),
+  }).catch(() => null)
+  if (!r?.ok) return null
+  const { data } = (await r.json()) as { data: Record<string, Record<string, number>> }
+  return data?.[symbol] ?? null
+}
+
+/** Server-side 1–60 min RSI for any futures symbols (used by Modo aço too): cached first, refreshed in background. */
+export async function intradayRsi(symbols: string[]): Promise<Record<string, Record<string, number>>> {
+  let cache = readTf()
+  const skip = new Set(cache && Date.now() - cache.emptyAt < 30 * 60_000 ? cache.empty : [])
+  const missing = symbols.filter((s) => !cache?.data[s] && !skip.has(s))
+  if (!cache || missing.length) cache = (await refreshTf(symbols)) ?? cache
+  else if (Date.now() - cache.at > 60_000) void refreshTf(symbols)
+  return cache?.data ?? {}
 }

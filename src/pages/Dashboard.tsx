@@ -1,3 +1,5 @@
+import FxProfileSwitch from '../components/FxProfileSwitch'
+import { useProfile } from '../lib/fxProfile'
 import { LANG, NEWS_SUFFIX } from '../lib/i18n'
 import { useOverviewSearch } from '../components/OverviewSearch'
 import { useGreeting } from '../lib/greet'
@@ -17,30 +19,14 @@ import AlertModal from '../components/AlertModal'
 import { MarketSwitch, Overview } from './Modos'
 import { useMarkets } from '../lib/favorites'
 import type { ClassKey } from '../lib/classes'
+import { useFxMode } from '../lib/fxMode'
 import { BrandsSlider, QuotesSlider } from '../components/Sliders'
 import { HELP } from '../lib/help'
 
 const HERO_CCY = ['USD', 'EUR', 'GBP', 'CNY']
 const GRID_CCY = ['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'PTAX', 'USDT', 'BTC']
 
-export const useProfile = () => {
-  const [p, setP] = useState<string>(() => {
-    try {
-      return localStorage.getItem('treend-v2-profile') || 'importador'
-    } catch {
-      return 'importador'
-    }
-  })
-  const set = (v: string) => {
-    setP(v)
-    try {
-      localStorage.setItem('treend-v2-profile', v)
-    } catch {
-      /* ignore */
-    }
-  }
-  return [p, set] as const
-}
+export { useProfile } from '../lib/fxProfile'
 
 export type NewsItem = { title: string; link: string; pubDate: string; source: string; currency?: string; image?: string }
 
@@ -74,11 +60,12 @@ export const useNews = () => {
 /** Visão geral follows the market the user picked (Mercados or the switch on top); Câmbio keeps the original FX panel. */
 export default function VisaoGeral() {
   const { selected, select } = useMarkets()
-  if (selected !== 'fx') return <Overview k={selected} embedded />
-  return <Dashboard onMarket={select} />
+  const [fxOnly] = useFxMode()
+  if (!fxOnly && selected !== 'fx') return <Overview k={selected} embedded />
+  return <Dashboard onMarket={select} fxOnly={fxOnly} />
 }
 
-function Dashboard({ onMarket }: { onMarket: (k: ClassKey) => void }) {
+function Dashboard({ onMarket, fxOnly }: { onMarket: (k: ClassKey) => void; fxOnly: boolean }) {
   const [params, setParams] = useSearchParams()
   const ccy = HERO_CCY.includes(params.get('ccy') || '') ? params.get('ccy')! : 'USD'
   const setCcy = (c: string) => setParams({ ccy: c }, { replace: true })
@@ -111,7 +98,7 @@ function Dashboard({ onMarket }: { onMarket: (k: ClassKey) => void }) {
 
   return (
     <div className="page">
-      <MarketSwitch value="fx" onChange={onMarket} />
+      {!fxOnly && <MarketSwitch value="fx" onChange={onMarket} />}
       <PageHeader
         eyebrow={<><Activity size={13} /> Monitoramento 24h</>}
         title={hello}
@@ -121,7 +108,7 @@ function Dashboard({ onMarket }: { onMarket: (k: ClassKey) => void }) {
         actions={
           <div className="row gap-8 wrap" style={{ justifyContent: 'flex-end' }}>
             <MarketViewSwitch value={mview} onChange={setMview} />
-            {mview === 'overview' && <Seg value={profile} onChange={setProfile} options={PROFILES.map((p) => ({ value: p.key, label: p.label }))} />}
+            {mview === 'overview' && <FxProfileSwitch value={profile} onChange={setProfile} />}
           </div>
         }
       />
@@ -223,16 +210,16 @@ function Dashboard({ onMarket }: { onMarket: (k: ClassKey) => void }) {
         <div className="r">
           <div className="row between">
             <span className="small muted">Índice Treend · 1x ao dia<Hint text={HELP.index} /></span>
-            <span className="pill tone" style={{ ['--c' as string]: sig.color }}><span className="d" />{sig.label}</span>
+            <span className="pill tone" style={{ ['--c' as string]: sig.color }}><span className="d" />{daily ? sig.label : 'Sem dados'}</span>
           </div>
           <div style={{ display: 'grid', placeItems: 'center', padding: '4px 0' }}>
-            <Gauge value={daily?.heat_x ?? 50} color={sig.color} size={190} label="ÍNDICE DE CONFIANÇA" />
+            {daily ? <Gauge value={daily.heat_x} color={sig.color} size={190} label="ÍNDICE DE CONFIANÇA" /> : <span className="muted" style={{ padding: 60 }}>Sem dados</span>}
           </div>
           <div style={{ textAlign: 'center', marginTop: -6 }}>
-            <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.02em' }}>{sig.summary}</div>
+            <div style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.02em' }}>{daily ? sig.summary : 'Sem dados'}</div>
             <div className="small faint">para quem {prof.hint.toLowerCase()}</div>
           </div>
-          <Meter value={daily?.heat_x ?? 50} />
+          {daily && <Meter value={daily.heat_x} />}
           <div>
             <div className="kv"><span>Volatilidade<Hint text={HELP.volatility} /></span><b className="mono">{num(volatility(daily), 1)}%</b></div>
             <div className="kv"><span>Momentum<Hint text={HELP.momentum} /></span><b className="mono">{momentum(daily) >= 0 ? '+' : ''}{num(momentum(daily), 1)}</b></div>
@@ -263,7 +250,7 @@ function Dashboard({ onMarket }: { onMarket: (k: ClassKey) => void }) {
                   </div>
                   <div className="score mono">{s ? Math.round(s.heat_x) : '—'}<sub>/100</sub></div>
                   <div className="row between">
-                    <span className="pill tone" style={{ ['--c' as string]: g.color }}><span className="d" />{g.label}</span>
+                    <span className="pill tone" style={{ ['--c' as string]: g.color }}><span className="d" />{s ? g.label : 'Sem dados'}</span>
                   </div>
                   <div className="row between tiny faint">
                     <span>Vol <b className="mono" style={{ color: 'var(--text-2)' }}>{num(volatility(s), 1)}%</b></span>

@@ -1,3 +1,4 @@
+import { useAuth } from './auth'
 import { useQuery } from '@tanstack/react-query'
 import { SUPABASE_KEY, SUPABASE_URL, supabase } from './supabase'
 
@@ -13,35 +14,8 @@ export type HeatScore = {
   published_at: string
 }
 
-export const PROFILES = [
-  { key: 'importador', label: 'Importador', hint: 'Compra moeda estrangeira', buys: true },
-  { key: 'exportador', label: 'Exportador', hint: 'Vende moeda estrangeira', buys: false },
-  { key: 'agente_turismo', label: 'Agente de Turismo', hint: 'Compra para pacotes e viagens', buys: true },
-  { key: 'freelancer', label: 'Renda Global', hint: 'Recebe do exterior', buys: false },
-] as const
-
-export const FREQUENCIES = [
-  { key: 'hourly', label: 'Última hora', short: '1h' },
-  { key: 'daily', label: '1x ao dia', short: '1D' },
-  { key: 'weekly', label: '1x na semana', short: '1S' },
-  { key: 'biweekly', label: '2x no mês', short: '15D' },
-  { key: 'monthly', label: '1x ao mês', short: '1M' },
-] as const
-
-export const CURRENCIES = ['USD', 'EUR', 'GBP', 'CNY', 'USDT'] as const
-
-export type Signal = { label: string; tone: 'up' | 'mid' | 'warn' | 'down'; color: string; summary: string }
-
-/** Same thresholds the classic app uses for heat_x. */
-export const signal = (x: number): Signal => {
-  if (x >= 90) return { label: 'Confiança muito alta', tone: 'up', color: 'var(--up)', summary: 'Janela excepcional' }
-  if (x >= 80) return { label: 'Confiança alta', tone: 'up', color: 'var(--up)', summary: 'Cenário favorável' }
-  if (x >= 50) return { label: 'Moderada-alta', tone: 'mid', color: 'var(--lime)', summary: 'Cenário interessante' }
-  if (x >= 45) return { label: 'Moderada', tone: 'mid', color: 'var(--amber)', summary: 'Equilíbrio' }
-  if (x >= 36) return { label: 'Cautela', tone: 'warn', color: 'var(--orange)', summary: 'Aguarde confirmação' }
-  if (x >= 20) return { label: 'Atenção', tone: 'warn', color: 'var(--orange)', summary: 'Pressão no preço' }
-  return { label: 'Crítica', tone: 'down', color: 'var(--down)', summary: 'Cenário pessimista' }
-}
+export { PROFILES, FREQUENCIES, CURRENCIES, signal } from './fx'
+export type { Signal } from './fx'
 
 const latest = (rows: HeatScore[]) => {
   const m = new Map<string, HeatScore>()
@@ -52,13 +26,14 @@ const latest = (rows: HeatScore[]) => {
   return [...m.values()]
 }
 
-export const useHeatmap = () =>
-  useQuery({
-    queryKey: ['heatmap'],
+export const useHeatmap = () => {
+  const { session } = useAuth()
+  return useQuery({
+    queryKey: ['heatmap', session ? 'classic-scores' : 'public-live'],
     refetchInterval: 60_000,
     queryFn: async (): Promise<HeatScore[]> => {
-      // Public edge function — works with or without a session.
-      try {
+      // Match classic useHeatmap: signed-in app reads calibrated/admin scores; public preview uses live-heatmaps.
+      if (!session) try {
         const r = await fetch(`${SUPABASE_URL}/functions/v1/live-heatmaps`, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } })
         if (r.ok) {
           const j = await r.json()
@@ -67,10 +42,12 @@ export const useHeatmap = () =>
       } catch {
         /* fall through */
       }
-      const { data } = await supabase.from('heatmap_scores').select('*').order('published_at', { ascending: false }).limit(2000)
+      const { data, error } = await supabase.from('heatmap_scores').select('*').order('published_at', { ascending: false }).limit(5000)
+      if (error) throw error
       return latest((data ?? []) as HeatScore[])
     },
   })
+}
 
 export const pick = (rows: HeatScore[] | undefined, profile: string, currency: string, frequency: string) =>
   rows?.find((r) => r.profile_type === profile && r.currency === currency && r.frequency === frequency)

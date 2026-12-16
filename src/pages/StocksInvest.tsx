@@ -1,3 +1,5 @@
+import { COFFEE_FRAME_LABEL, isSector } from '../lib/coffeeMode'
+import { FxHeatmap } from './Heatmap'
 import Select from '../components/Select'
 import { Flame, Grid3x3, LayoutGrid } from 'lucide-react'
 import HeatTreemap from '../components/HeatTreemap'
@@ -5,12 +7,12 @@ import MyAssetButton from '../components/MyAssetButton'
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AssetAlertModal from '../components/AssetAlertModal'
-import { ALERT_FRAMES, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
+import { ALERT_FRAMES, alertLabel, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
 import { openAsset } from './Mercado'
 import { useQueryClient } from '@tanstack/react-query'
 import { Boxes, Lock, RefreshCw, Search, Trash2, TriangleAlert } from 'lucide-react'
 import { CLASSIC_URL } from '../lib/supabase'
-import { signal } from '../lib/heatmap'
+import { assetConfidence as signal } from '../lib/assetConfidence'
 import { CLASSES, priceDigits, useClassScan, type ClassKey, type Row } from '../lib/classes'
 import { useRoles } from '../lib/roles'
 import { Delta, Empty, Gauge, PageHeader, Skel, Hint, Seg } from '../components/ui'
@@ -60,6 +62,7 @@ export default function StocksInvest() {
 
 export function Access({ market = 'us' }: { market?: Market }) {
   const { hasStocksAccess, loading } = useRoles()
+  if (market === 'fx') return <FxHeatmap />
   if (market !== 'b3' && market !== 'us') return <Board market={market} />
   if (loading) return <Skel h={420} />
   if (!hasStocksAccess)
@@ -84,7 +87,11 @@ function Board({ market }: { market: Market }) {
   const [cat, setCat] = useState('all')
   const [bview, setBviewState] = useState<'map' | 'logos' | 'heat'>(() => { try { return (localStorage.getItem('treend-v2-board-view') as 'map' | 'logos' | 'heat') || 'map' } catch { return 'map' } })
   const setBview = (v: 'map' | 'logos' | 'heat') => { setBviewState(v); try { localStorage.setItem('treend-v2-board-view', v) } catch { /* ignore */ } }
-  const all = useMemo(() => data?.stocks ?? [], [data])
+  // Quero comprar / Quero vender, like the importador/exportador split in câmbio: the seller's score is the mirror
+  // of the index (a stretched price, low index, is the good moment to sell).
+  const [side, setSide] = useState<'buy' | 'sell'>('buy')
+  sideNow = side
+  const all = useMemo(() => (data?.stocks ?? []).map((s) => (side === 'buy' ? s : { ...s, scores: s.scores.map((x) => ({ ...x, heat_x: 100 - x.heat_x })) })), [data, side])
   const catOf = (s: Stock) => (s as unknown as Row).category ?? null
   const cats = useMemo(() => {
     const m = new Map<string, number>()
@@ -93,7 +100,7 @@ function Board({ market }: { market: Market }) {
   }, [all])
   const stocks = useMemo(() => all.filter((s) => (cat === 'all' || catOf(s) === cat) && (!query || `${s.ticker} ${s.name ?? ''} ${catOf(s) ?? ''}`.toLowerCase().includes(query.toLowerCase()))), [all, query, cat])
   const cur = CLASSES[market].currency
-  FREQ = FREQ_B3
+  FREQ = isSector() && market === 'commod' ? FREQ_B3.map((f) => ({ ...f, label: COFFEE_FRAME_LABEL[f.key] ?? f.label })) : FREQ_B3
   const nameOf = (s?: Stock) => (s ? s.name || NAMES[s.ticker] || s.ticker : '')
   const [sel, setSel] = useState<{ t: string; f: string }>({ t: market === 'b3' ? 'PETR4' : 'AAPL', f: 'd1' })
   const [alertFor, setAlertFor] = useState<{ t: string; f: string } | null>(null)
@@ -160,7 +167,8 @@ function Board({ market }: { market: Market }) {
         <div className="card" style={{ overflowX: 'auto' }}>
           <div className="card-h">
             <h3><Boxes /> Mapa do índice Treend</h3>
-            <div className="row gap-8">
+            <div className="row gap-8 wrap">
+              <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
               <Seg value={bview} onChange={setBview} options={[{ value: 'map', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Grid3x3 size={14} /> Mapa</span> }, { value: 'logos', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><LayoutGrid size={14} /> Logos</span> }, { value: 'heat', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Flame size={14} /> Calor</span> }]} />
               {data?.updated && <span className="tiny faint hide-m">Atualizado há {timeAgo(data.updated)}</span>}
               <button className="icon-btn" title="Atualizar" onClick={refresh}><RefreshCw className={isFetching ? 'spin' : ''} /></button>
@@ -230,7 +238,7 @@ function Board({ market }: { market: Market }) {
           {stock && score && (
             <div className="card feature" style={{ ['--c' as string]: sg.color }}>
               <div className="card-b stack gap-12">
-                <div className="row between">
+                <div className="row between insp-head">
                   <span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, stock as unknown as Row, market)}><StockLogo src={stock.logo} t={stock.ticker} size={32} /><span><b>{stock.ticker}</b><div className="tiny faint">{nameOf(stock)} · {FREQ.find((f) => f.key === score.frequency)?.label}</div></span></span>
                   <MyAssetButton compact cls={market} asset={{ symbol: (stock as unknown as Row).symbol, ticker: stock.ticker, name: nameOf(stock), logo: stock.logo ?? null, currency: (stock as unknown as Row).cur || CLASSES[market].currency, sub: CLASSES[market].label }} />
                   <span className="pill tone"><span className="d" />{sg.label}</span>
@@ -261,7 +269,7 @@ function Board({ market }: { market: Market }) {
                 {alerts.map((a) => (
                   <div key={a.id} className="list-row">
                     <StockLogo src={a.logo} t={a.ticker} size={26} />
-                    <div style={{ flex: 1 }}><b>{a.ticker}</b> <span className="tiny faint">· {ALERT_FRAMES.find((f) => f.key === a.frame)?.label} · meta ≥ {a.target}{a.lastIndex != null ? ` · agora ${Math.round(a.lastIndex)}` : ''}</span></div>
+                    <div style={{ flex: 1 }}><b>{a.ticker}</b> <span className="tiny faint">· {ALERT_FRAMES.find((f) => f.key === a.frame)?.label} · {alertLabel(a)}{a.lastIndex != null ? ` · agora ${Math.round(a.lastIndex)}` : ''}</span></div>
                     <button className="icon-btn" title="Excluir" onClick={() => removeAlert(a.id)}><Trash2 /></button>
                   </div>
                 ))}
@@ -309,5 +317,6 @@ function RsiBar({ rsi }: { rsi: number | null }) {
   )
 }
 
-const signalLabel = (x: number) => (x >= 70 ? 'Abaixo da média' : x >= 45 ? 'Neutro' : 'Esticado')
+let sideNow: 'buy' | 'sell' = 'buy'
+const signalLabel = (x: number) => (sideNow === 'sell' ? (x >= 70 ? 'Bom p/ vender' : x >= 45 ? 'Neutro' : 'Ruim p/ vender') : x >= 70 ? 'Abaixo da média' : x >= 45 ? 'Neutro' : 'Esticado')
 

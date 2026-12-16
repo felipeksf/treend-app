@@ -10,7 +10,7 @@ import { TreendLogo, Toaster, toast } from '../components/ui'
 type Step = { icon: LucideIcon; title: string; body: string; kind?: 'theme' | 'whatsapp' }
 const STEPS: Step[] = [
   { icon: Sparkles, title: 'Bem-vindo à Treend!', body: 'Somos seu consultor de timing cambial. Trazemos estatísticas de cenários de câmbio para apoiar as suas decisões.\n\nImportante: não fazemos nenhuma espécie de recomendação financeira.' },
-  { icon: Grid3x3, title: 'Entenda o Mapa de Calor', body: 'O Mapa de Calor traz cenários atualizados de Dólar, Euro e Libra. Escolha o seu perfil (Importador, Exportador, Agente de Turismo ou Renda Global), a moeda e a janela em que você decide.\n\nVerde indica boas probabilidades. Vermelho indica que talvez não seja um bom momento. A decisão final é sempre sua.' },
+  { icon: Grid3x3, title: 'Entenda o Mapa de Calor', body: 'O Mapa de Calor traz cenários atualizados de Dólar, Euro e Libra. Escolha o seu perfil (Importador, Exportador, Agente de Turismo ou Freelancer), a moeda e a janela em que você decide.\n\nVerde indica boas probabilidades. Vermelho indica que talvez não seja um bom momento. A decisão final é sempre sua.' },
   { icon: BarChart3, title: 'Entenda o CMP', body: 'O CMP mostra como o câmbio influencia o custo dos produtos da sua operação. Informe o custo de compra, a quantidade e os custos adicionais.\n\nA Treend combina esses dados com os cenários de cada moeda e janela para projetar o impacto no custo e a economia cambial.' },
   { icon: ScrollText, title: 'Reports e Cotações', body: 'Toda semana você recebe um Report Semanal com a análise completa do cenário: o que aconteceu, o que esperar e o impacto no seu perfil. No fim de cada mês, um Report Mensal consolida os principais movimentos.\n\nAlém disso, você acompanha cotações atualizadas direto no app.' },
   { icon: Bell, title: 'Alerta de Preços', body: 'Receba alertas de preço do dólar e do euro na palma da mão. Configure se quer ser avisado quando a moeda estiver mais cara ou mais barata e pare de ter dúvidas sobre a cotação.' },
@@ -35,7 +35,7 @@ export default function Onboarding() {
   const { session, loading } = useAuth()
   const nav = useNavigate()
   const [i, setI] = useState(0)
-  const [theme, setTheme] = useState(() => localStorage.getItem('treend-v2-theme') || 'light')
+  const [theme, setTheme] = useState(() => localStorage.getItem('treend-v2-theme') === 'dark' ? 'dark' : 'blue')
   const [ddi, setDdi] = useState('55')
   const [phone, setPhone] = useState('')
   const [saving, setSaving] = useState(false)
@@ -109,7 +109,7 @@ export default function Onboarding() {
 
           {step.kind === 'theme' && (
             <div className="onb-themes">
-              {[{ v: 'light', l: 'Modo claro', I: Sun }, { v: 'dark', l: 'Modo escuro', I: Moon }].map((t) => (
+              {[{ v: 'blue', l: 'Modo blue', I: Sun }, { v: 'dark', l: 'Modo escuro', I: Moon }].map((t) => (
                 <button key={t.v} className={`onb-theme ${theme === t.v ? 'on' : ''} ${t.v}`} onClick={() => pickTheme(t.v)}>
                   <span className="onb-theme-prev"><i /><i /><i /></span>
                   <span className="row gap-8"><t.I size={16} />{t.l}</span>

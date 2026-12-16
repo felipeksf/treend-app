@@ -1,11 +1,13 @@
 import LiveQuotes from '../components/LiveQuotes'
 import LangPicker from '../components/LangPicker'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
+import { trackStripeReturn } from '../lib/easyindex'
 import { TreendLogo } from '../components/ui'
+import { useFxMode } from '../lib/fxMode'
 
 export default function Login() {
   const { session } = useAuth()
@@ -15,6 +17,9 @@ export default function Login() {
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [fxOnly] = useFxMode()
+
+  useEffect(trackStripeReturn, [])
 
   if (session) return <Navigate to="/mercado" replace />
 
@@ -28,7 +33,9 @@ export default function Login() {
     else nav('/mercado')
   }
 
-  const google = () => { try { sessionStorage.setItem('treend-v2-land', '1') } catch { /* ignore */ } return supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } }) }
+  // Volta para /login: a raiz passou a ser a página pública estática e não carrega o app.
+  // Com a sessão criada, esta própria tela encaminha para /mercado.
+  const google = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/login` } })
 
   return (
     <div className="auth">
@@ -52,10 +59,12 @@ export default function Login() {
 
         <div style={{ maxWidth: 560 }}>
           <h2>
-            Decida o mercado com <span className="serif">contexto,</span> não com sorte.
+            {fxOnly ? <>Feche o câmbio com <span className="serif">contexto,</span> não com sorte.</> : <>Decida o mercado com <span className="serif">contexto,</span> não com sorte.</>}
           </h2>
           <p style={{ color: '#c3cfe6', fontSize: 16, maxWidth: 440, marginTop: 20 }}>
-            Câmbio, ações da B3 e dos EUA, cripto, commodities e FIIs: leituras em tempo real, índices por tempo gráfico e alertas automáticos para escolher o momento certo de cada decisão.
+            {fxOnly
+              ? 'Dólar, euro, libra, yuan e iene: scores calibrados pelo seu perfil, zonas de preço por janela de operação e alertas automáticos para escolher a hora de fechar.'
+              : 'Câmbio, ações da B3 e dos EUA, cripto, commodities e FIIs: leituras em tempo real, índices por tempo gráfico e alertas automáticos para escolher o momento certo de cada decisão.'}
           </p>
         </div>
 
@@ -110,6 +119,7 @@ export default function Login() {
               {busy ? 'Entrando…' : 'Entrar na plataforma'} <ArrowRight />
             </button>
           </form>
+
           <p className="tiny faint" style={{ marginTop: 22, lineHeight: 1.5 }}>A Treend não faz recomendação de investimento. As informações exibidas são estatísticas e indicativas; a decisão final é de total responsabilidade do usuário.</p>
 
           <p className="tiny faint" style={{ marginTop: 32, textAlign: 'center' }}>

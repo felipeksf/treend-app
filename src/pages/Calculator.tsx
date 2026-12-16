@@ -1,6 +1,6 @@
-import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
+import { CLASSES } from '../lib/classes'
+import { useClassTabs } from '../components/ClassTabs'
 import AssetCalculator from '../components/AssetCalculator'
-import { useSearchParams } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Calculator as CalcIcon, CheckCircle2, AlertTriangle, XCircle, Save } from 'lucide-react'
@@ -23,13 +23,7 @@ type Health = 'ok' | 'mid' | 'bad'
 const H = { ok: { c: 'var(--up)', I: CheckCircle2, t: 'Saudável' }, mid: { c: 'var(--amber)', I: AlertTriangle, t: 'Moderado' }, bad: { c: 'var(--down)', I: XCircle, t: 'Crítico' } }
 
 export default function Calculator() {
-  const [params, setParams] = useSearchParams()
-  const k = ((params.get('c') as ClassKey) in CLASSES ? params.get('c') : 'fx') as ClassKey
-  const tabs = (
-    <div className="class-switch heat-switch" role="tablist" aria-label="Classe de ativo">
-      {CLASS_LIST.map((x) => <button key={x.key} role="tab" aria-selected={k === x.key} className={k === x.key ? 'on' : ''} onClick={() => setParams(x.key === 'fx' ? {} : { c: x.key })}>{x.emoji} {x.label}</button>)}
-    </div>
-  )
+  const { k, tabs } = useClassTabs()
   if (k !== 'fx') return (
     <div className="page">
       {tabs}

@@ -1,7 +1,10 @@
+import { COFFEE_FRAME_LABEL, isSector } from '../lib/coffeeMode'
+import { FxHeatmap } from './Heatmap'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BellRing, Flame, Maximize2, Minimize2, Orbit, Search, TrendingDown, TrendingUp, X } from 'lucide-react'
 import { CLASSES, CLASS_LIST, priceDigits, useClassScan, type ClassKey, type Row } from '../lib/classes'
+import { useFxMode } from '../lib/fxMode'
 import { zoneOf, type Asset } from '../lib/market'
 import { openAsset } from './Mercado'
 import { Delta, Hint, PageHeader, Seg, Skel } from '../components/ui'
@@ -20,7 +23,8 @@ import AssetAlertModal from '../components/AssetAlertModal'
 
 type Side = 'buy' | 'sell'
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const FRAMES: [string, string][] = [['h1', '1 hora'], ['h4', '4 horas'], ['d1', 'Diário'], ['w1', 'Semanal'], ['m1', 'Mensal']]
+const FRAMES_STD: [string, string][] = [['h1', '1 hora'], ['h4', '4 horas'], ['d1', 'Diário'], ['w1', 'Semanal'], ['m1', 'Mensal']]
+const FRAMES = new Proxy(FRAMES_STD, { get: (t, k) => (isSector() ? t.map(([f, l]) => [f, COFFEE_FRAME_LABEL[f] ?? l]) : t)[k as keyof typeof t] })
 const MAX = 32
 
 type Item = { r: Row; strength: number; hits: number; top: number }
@@ -36,7 +40,20 @@ function scoreOf(r: Row, side: Side): Item | null {
 
 export default function Cenarios() {
   const [params, setParams] = useSearchParams()
-  const k = ((params.get('c') as ClassKey) in CLASSES ? params.get('c') : 'crypto') as ClassKey
+  const [fxOnly] = useFxMode()
+  if (fxOnly) return <FxHeatmap />
+  if (params.get('c') === 'fx') return <>
+    <div className="page" style={{ paddingBottom: 0 }}><div className="class-switch heat-switch" role="tablist" aria-label="Classe de ativo">
+      {CLASS_LIST.map(x => <button key={x.key} role="tab" aria-selected={x.key === 'fx'} className={x.key === 'fx' ? 'on' : ''} onClick={() => setParams({ c: x.key })}>{x.emoji} {x.label}</button>)}
+    </div></div><FxHeatmap />
+  </>
+  return <AssetCenarios />
+}
+
+function AssetCenarios() {
+  const [params, setParams] = useSearchParams()
+  const k = ((params.get('c') as ClassKey) in CLASSES ? params.get('c') : 'b3') as ClassKey
+  const zf = params.get('f') // 'opp' | 'str': exact set clicked in the overview (daily index ≥ 70 / ≤ 20)
   const side: Side = params.get('lado') === 'vender' ? 'sell' : 'buy'
   const set = (patch: Record<string, string>) => setParams({ c: k, lado: side === 'sell' ? 'vender' : 'comprar', ...patch })
   const { data, isLoading } = useClassScan(k)
@@ -53,8 +70,10 @@ export default function Cenarios() {
   useEffect(() => { setQ(''); setOpen(null) }, [k])
 
   const items = useMemo(() => {
-    const all = (data ?? []).map((r) => scoreOf(r, side)).filter((x): x is Item => !!x)
+    const dd = (r: Row) => r.scores.find((x) => x.frequency === 'd1')?.heat_x
+    const all = (data ?? []).filter((r) => { const v = dd(r); return zf === 'opp' ? v != null && v >= 70 : zf === 'str' ? v != null && v <= 20 : true }).map((r) => scoreOf(r, side)).filter((x): x is Item => !!x)
     const s = norm(q.trim())
+    if (zf && !s) return all.sort((a, b) => b.strength - a.strength)
     if (s) {
       // ticker/name first; the sector only when nothing matches directly
       const direct = all.filter((x) => norm(`${x.r.ticker} ${x.r.name}`).includes(s))
@@ -63,7 +82,7 @@ export default function Cenarios() {
       return pool.sort((a, b) => rank(a) - rank(b) || b.strength - a.strength).slice(0, MAX)
     }
     return all.sort((a, b) => b.strength - a.strength).slice(0, MAX)
-  }, [data, side, q])
+  }, [data, side, q, zf])
   const extremes = items.filter((x) => x.hits > 0).length
 
   const toggleFull = async () => {
@@ -98,7 +117,7 @@ export default function Cenarios() {
         {isLoading ? <Skel h={620} /> : (
           <div className={`cen-wrap ${full ? 'full' : ''}`} ref={wrap}>
             <div className="cen-top">
-              <span className="small muted">{q.trim() ? <>{items.length ? <><b>{items.length}</b> {items.length === 1 ? 'ativo encontrado' : 'ativos encontrados'} para “{q.trim()}”</> : <>Nenhum ativo de {CLASSES[k].label} encontrado para “{q.trim()}”</>}</> : <><b style={{ color: side === 'buy' ? 'var(--up)' : 'var(--down)' }}>{extremes}</b> de {items.length} em leitura extrema {side === 'buy' ? '(≥ 90)' : '(≤ 20)'} · {CLASSES[k].label}<Hint text="O ponto colorido indica pelo menos um tempo gráfico em extremo." /></>}</span>
+              <span className="small muted">{zf && !q.trim() ? <><b style={{ color: zf === 'opp' ? 'var(--up)' : 'var(--down)' }}>{items.length}</b> {CLASSES[k].label} {zf === 'opp' ? 'em faixa abaixo da média (diário ≥ 70)' : 'esticados (diário ≤ 20)'} · <button className="linkish" style={{ background: 'none', border: 0, color: 'var(--accent)', cursor: 'pointer', padding: 0 }} onClick={() => set({})}>ver todos</button></> : q.trim() ? <>{items.length ? <><b>{items.length}</b> {items.length === 1 ? 'ativo encontrado' : 'ativos encontrados'} para “{q.trim()}”</> : <>Nenhum ativo de {CLASSES[k].label} encontrado para “{q.trim()}”</>}</> : <><b style={{ color: side === 'buy' ? 'var(--up)' : 'var(--down)' }}>{extremes}</b> de {items.length} em leitura extrema {side === 'buy' ? '(≥ 90)' : '(≤ 20)'} · {CLASSES[k].label}<Hint text="O ponto colorido indica pelo menos um tempo gráfico em extremo." /></>}</span>
               <span className="row gap-8">
               <Seg value={mode} onChange={setMode} options={[{ value: 'bubbles', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Orbit size={14} /> Bolhas</span> }, { value: 'heat', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Flame size={14} /> Calor</span> }]} />
               <button className="icon-btn" onClick={toggleFull} title={full ? 'Sair da tela cheia' : 'Tela cheia'} aria-label="Tela cheia">{full ? <Minimize2 size={16} /> : <Maximize2 size={16} />}</button>
@@ -227,7 +246,7 @@ function AssetPop({ r, k, side, onClose }: { r: Row; k: ClassKey; side: Side; on
           <b className="mono" style={{ fontSize: 24 }}>{r.price != null ? `${asset.currency} ${num(r.price, priceDigits(r.price))}` : '—'}</b>
           {r.change_pct != null && <span className="row gap-4"><Delta v={r.change_pct} /><span className="tiny faint">hoje</span></span>}
         </div>
-        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>Diário: {z.label}</div>
+        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>{isSector() ? '1x na semana' : 'Diário'}: {z.label}</div>
         <div className="cen-frames">
           {FRAMES.map(([f, l]) => {
             const v = r.scores.find((s) => s.frequency === f)?.heat_x ?? null

@@ -1,0 +1,623 @@
+{
+  "verified": {
+    "pt": "5 de novembro de 2026",
+    "en": "5 November 2026",
+    "es": "5 de noviembre de 2026"
+  },
+  "langTag": {
+    "pt": "pt-BR",
+    "en": "en-US",
+    "es": "es"
+  },
+  "hub": "treend-pro",
+  "pages": [
+    {
+      "key": "treend-pro",
+      "type": "hub",
+      "paths": {
+        "pt": "/pt/treend-pro",
+        "en": "/en/treend-pro",
+        "es": "/es/treend-pro"
+      },
+      "titles": {
+        "pt": "O que é a Treend e como ela avisa o momento da moeda",
+        "en": "What Treend is and how it reads currency timing",
+        "es": "Qué es Treend y cómo avisa el momento de la moneda"
+      },
+      "descriptions": {
+        "pt": "A Treend diz quando uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100. US$ 199/mês.",
+        "en": "Treend tells you whether a currency or asset is cheap or expensive against its own history, with a number from 0 to 100. US$ 199 per month.",
+        "es": "Treend dice si una moneda o un activo está barato o caro frente a su propio historial, con un número de 0 a 100. US$ 199 al mes."
+      }
+    },
+    {
+      "key": "dolar-caro-ou-barato",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/dolar-caro-ou-barato",
+        "en": "/en/fx/is-the-dollar-cheap-or-expensive",
+        "es": "/es/cambio/dolar-caro-o-barato"
+      },
+      "titles": {
+        "pt": "Como saber se o dólar está caro ou barato hoje",
+        "en": "How to know if the dollar is cheap or expensive",
+        "es": "Cómo saber si el dólar está caro o barato hoy"
+      },
+      "descriptions": {
+        "pt": "O dólar só é caro ou barato comparado ao próprio histórico. Veja com qual período comparar e como calcular o custo real da operação.",
+        "en": "The dollar is only cheap or expensive against its own history. Which period to compare with, and how to work out the real cost of converting.",
+        "es": "El dólar está caro o barato solo frente a su propio historial. Con qué período comparar y cómo calcular el coste real de la operación."
+      }
+    },
+    {
+      "key": "melhor-momento-converter",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/melhor-momento-converter-dolar-em-real",
+        "en": "/en/fx/best-time-to-convert-dollars",
+        "es": "/es/cambio/mejor-momento-para-convertir-dolares"
+      },
+      "titles": {
+        "pt": "Melhor momento para converter dólares em real",
+        "en": "When is the best time to convert my dollars?",
+        "es": "Mejor momento para convertir mis dólares"
+      },
+      "descriptions": {
+        "pt": "O melhor momento é quando a cotação está alta em relação ao histórico recente. Por que o dia da conversão costuma custar mais que o spread.",
+        "en": "The best time is when the rate is high against the currency's recent history. Why the day you convert usually costs more than the fee.",
+        "es": "El mejor momento es cuando el tipo está alto frente al historial reciente. Por qué el día de la conversión cuesta más que la comisión."
+      }
+    },
+    {
+      "key": "spread-quanto-custa",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/spread-quanto-custa",
+        "en": "/en/fx/spread-cost",
+        "es": "/es/cambio/coste-del-spread"
+      },
+      "titles": {
+        "pt": "Quanto o spread do câmbio custa e como pagar menos",
+        "en": "How much the FX spread costs and how to pay less",
+        "es": "Cuánto cuesta el spread del cambio y cómo pagar menos"
+      },
+      "descriptions": {
+        "pt": "O spread vem embutido na cotação e não aparece como tarifa. Como calcular o que você paga de verdade e qual custo pesa mais que ele.",
+        "en": "The FX spread sits inside the rate and never shows as a fee. How to calculate what you really pay, and which cost weighs more than it.",
+        "es": "El spread está dentro del tipo de cambio y no aparece como cargo. Cómo calcular lo que pagás de verdad y qué coste pesa más que él."
+      }
+    },
+    {
+      "key": "de-uma-vez-ou-aos-poucos",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/converter-de-uma-vez-ou-aos-poucos",
+        "en": "/en/fx/convert-all-at-once-or-gradually",
+        "es": "/es/cambio/convertir-todo-de-una-vez-o-poco-a-poco"
+      },
+      "titles": {
+        "pt": "Converter dólar tudo de uma vez ou aos poucos?",
+        "en": "Convert dollars all at once or gradually?",
+        "es": "¿Convertir dólares todo de una vez o poco a poco?"
+      },
+      "descriptions": {
+        "pt": "Converta de uma vez o que tem data e aos poucos o excedente. Por que dividir em muitas partes não é automaticamente melhor.",
+        "en": "Convert at once whatever has a date, and gradually the surplus. Why splitting into many parts is not automatically better.",
+        "es": "Convertí de una vez lo que tiene fecha y poco a poco el excedente. Por qué dividir en muchas partes no es automáticamente mejor."
+      }
+    },
+    {
+      "key": "euro-caro-ou-barato",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/euro-caro-ou-barato",
+        "en": "/en/fx/is-the-euro-cheap-or-expensive",
+        "es": "/es/cambio/euro-caro-o-barato"
+      },
+      "titles": {
+        "pt": "Como saber se o euro está caro ou barato hoje",
+        "en": "How to know if the euro is cheap or expensive",
+        "es": "Cómo saber si el euro está caro o barato hoy"
+      },
+      "descriptions": {
+        "pt": "O euro tem a própria faixa de preço e não segue o dólar. Com qual histórico comparar antes de fechar câmbio ou converter um recebimento.",
+        "en": "The euro has its own price range and does not follow the dollar. Which history to compare against before converting or paying in euros.",
+        "es": "El euro tiene su propio rango de precios y no sigue al dólar. Con qué historial comparar antes de convertir o pagar en euros."
+      }
+    },
+    {
+      "key": "como-funciona",
+      "type": "how_it_works",
+      "paths": {
+        "pt": "/pt/treend-pro/como-funciona",
+        "en": "/en/treend-pro/how-it-works",
+        "es": "/es/treend-pro/como-funciona"
+      },
+      "titles": {
+        "pt": "Como a Treend decide que a moeda está barata ou cara",
+        "en": "How Treend decides a currency is cheap or expensive",
+        "es": "Cómo decide Treend que la moneda está barata o cara"
+      },
+      "descriptions": {
+        "pt": "A Treend compara o preço atual com o histórico do próprio ativo e devolve um número de 0 a 100, em vários tempos gráficos.",
+        "en": "Treend compares an asset's current price with that asset's own history and returns a number from 0 to 100, across several timeframes.",
+        "es": "Treend compara el precio actual con el historial del propio activo y devuelve un número de 0 a 100, en varias temporalidades."
+      }
+    },
+    {
+      "key": "vs-cotacao",
+      "type": "choosing",
+      "paths": {
+        "pt": "/pt/treend-pro/vs-acompanhar-a-cotacao",
+        "en": "/en/treend-pro/vs-watching-the-rate",
+        "es": "/es/treend-pro/vs-mirar-la-cotizacion"
+      },
+      "titles": {
+        "pt": "Treend ou acompanhar a cotação de graça?",
+        "en": "Treend or just watching the rate for free?",
+        "es": "¿Treend o basta con mirar la cotización gratis?"
+      },
+      "descriptions": {
+        "pt": "Acompanhar a cotação diz quanto a moeda vale. A Treend diz se esse valor é alto ou baixo. Quando o gratuito basta e quando não basta.",
+        "en": "Watching the rate tells you what a currency is worth. Treend tells you whether that value is high or low. When free is enough, and when not.",
+        "es": "Mirar la cotización dice cuánto vale la moneda. Treend dice si ese valor es alto o bajo. Cuándo alcanza lo gratuito y cuándo no."
+      }
+    },
+    {
+      "key": "para-quem-e",
+      "type": "requirements",
+      "paths": {
+        "pt": "/pt/treend-pro/para-quem-e",
+        "en": "/en/treend-pro/who-its-for",
+        "es": "/es/treend-pro/para-quien-es"
+      },
+      "titles": {
+        "pt": "Para quem a Treend serve e o que é preciso saber",
+        "en": "Who Treend is for and what you need to know",
+        "es": "Para quién es Treend y qué hace falta saber"
+      },
+      "descriptions": {
+        "pt": "A Treend serve para quem tem uma decisão de data para tomar com dinheiro. Não é preciso entender de mercado nem saber ler gráfico.",
+        "en": "Treend is for anyone with a date to choose involving money. No market knowledge and no chart reading required to use it.",
+        "es": "Treend es para quien tiene una fecha que elegir con dinero. No hace falta entender de mercados ni saber leer gráficos."
+      }
+    },
+    {
+      "key": "como-comecar",
+      "type": "steps",
+      "paths": {
+        "pt": "/pt/treend-pro/como-comecar",
+        "en": "/en/treend-pro/get-started",
+        "es": "/es/treend-pro/como-empezar"
+      },
+      "titles": {
+        "pt": "Como começar a usar a Treend e quanto tempo leva",
+        "en": "How to get started with Treend and how long it takes",
+        "es": "Cómo empezar con Treend y cuánto tiempo lleva"
+      },
+      "descriptions": {
+        "pt": "Formulário, pagamento no Stripe, acesso por e-mail com senha temporária e login. Depois você escolhe os ativos e define o aviso.",
+        "en": "Form, payment through Stripe, access by email with a temporary password, then sign in. After that you pick assets and set the alert.",
+        "es": "Formulario, pago en Stripe, acceso por correo con contraseña temporal e ingreso. Después elegís los activos y definís el aviso."
+      }
+    },
+    {
+      "key": "limites",
+      "type": "risks",
+      "paths": {
+        "pt": "/pt/treend-pro/limites",
+        "en": "/en/treend-pro/limits",
+        "es": "/es/treend-pro/limites"
+      },
+      "titles": {
+        "pt": "O que a Treend não faz e o que pode dar errado",
+        "en": "What Treend does not do and what can go wrong",
+        "es": "Qué no hace Treend y qué puede salir mal"
+      },
+      "descriptions": {
+        "pt": "A Treend não prevê preço, não diz o que comprar, não promete resultado e não executa operações. O que pode dar errado na prática.",
+        "en": "Treend does not forecast prices, say what to buy, promise an outcome or execute operations. What can actually go wrong in practice.",
+        "es": "Treend no pronostica precios, no dice qué comprar, no promete resultados ni ejecuta operaciones. Qué puede salir mal en la práctica."
+      }
+    },
+    {
+      "key": "perguntas",
+      "type": "faq",
+      "paths": {
+        "pt": "/pt/treend-pro/perguntas",
+        "en": "/en/treend-pro/faq",
+        "es": "/es/treend-pro/preguntas"
+      },
+      "titles": {
+        "pt": "Perguntas frequentes sobre a Treend",
+        "en": "Quick questions about Treend",
+        "es": "Preguntas frecuentes sobre Treend"
+      },
+      "descriptions": {
+        "pt": "Preço, garantia de 7 dias, moedas e ativos cobertos, cancelamento e o que a Treend faz e não faz, em respostas curtas.",
+        "en": "Price, the 7-day guarantee, which currencies and assets are covered, cancelling, and what Treend does and does not do, in short answers.",
+        "es": "Precio, garantía de 7 días, monedas y activos cubiertos, cancelación y qué hace y qué no hace Treend, en respuestas cortas."
+      }
+    },
+    {
+      "key": "quando-fechar-cambio-exportacao",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/quando-fechar-cambio-exportacao",
+        "en": "/en/fx/when-to-close-export-fx",
+        "es": "/es/cambio/cuando-cerrar-cambio-exportacion"
+      },
+      "titles": {
+        "pt": "Quando fechar o câmbio de uma exportação",
+        "en": "When should an exporter convert the proceeds?",
+        "es": "Cuándo cerrar el cambio de una exportación"
+      },
+      "descriptions": {
+        "pt": "O exportador tem meses para escolher o dia em que o dólar vira real. Como usar essa janela em vez de fechar quando o caixa pede.",
+        "en": "Exporters hold a window of weeks or months before converting. How to use it instead of converting whenever cash is needed.",
+        "es": "El exportador tiene meses para elegir el día de la conversión. Cómo usar esa ventana en vez de cerrar cuando la caja lo pide."
+      }
+    },
+    {
+      "key": "quando-comprar-dolar-pagar-fornecedor",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/quando-comprar-dolar-pagar-fornecedor",
+        "en": "/en/fx/when-to-buy-currency-supplier",
+        "es": "/es/cambio/cuando-comprar-dolares-proveedor"
+      },
+      "titles": {
+        "pt": "Quando comprar dólar para pagar fornecedor",
+        "en": "When to buy currency to pay an overseas supplier",
+        "es": "Cuándo comprar dólares para pagar al proveedor"
+      },
+      "descriptions": {
+        "pt": "Comprar no vencimento é decisão por omissão. Entre a fatura e o pagamento existe uma janela, e o dia escolhido nela muda o custo.",
+        "en": "Buying at the due date is a decision by default. Between invoice and payment there is a window, and the day chosen changes the cost.",
+        "es": "Comprar al vencimiento es decisión por omisión. Entre la factura y el pago hay una ventana, y el día elegido cambia el costo."
+      }
+    },
+    {
+      "key": "travar-agora-ou-esperar",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/travar-agora-ou-esperar",
+        "en": "/en/fx/lock-now-or-wait",
+        "es": "/es/cambio/cerrar-ahora-o-esperar"
+      },
+      "titles": {
+        "pt": "Travar o câmbio agora ou esperar?",
+        "en": "Should we lock the FX rate now or wait?",
+        "es": "¿Cerrar el cambio ahora o esperar?"
+      },
+      "descriptions": {
+        "pt": "Travar resolve previsibilidade; escolher o momento resolve preço. São perguntas diferentes, e misturá-las é o erro mais caro.",
+        "en": "Locking resolves certainty; timing resolves price. They are different questions, and merging them is the expensive mistake.",
+        "es": "Cerrar resuelve previsibilidad; elegir el momento resuelve precio. Son preguntas distintas y mezclarlas es el error más caro."
+      }
+    },
+    {
+      "key": "custo-de-fechar-no-dia-errado",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/custo-de-fechar-no-dia-errado",
+        "en": "/en/fx/cost-of-the-wrong-day",
+        "es": "/es/cambio/coste-del-dia-equivocado"
+      },
+      "titles": {
+        "pt": "Quanto custa fechar o câmbio no dia errado",
+        "en": "What executing FX on the wrong day costs",
+        "es": "Cuánto cuesta cerrar el cambio el día equivocado"
+      },
+      "descriptions": {
+        "pt": "Não há linha contábil chamada fechamos numa quinta ruim. Como calcular esse custo invisível com o volume da sua empresa.",
+        "en": "There is no ledger line called we dealt on a bad Thursday. How to size that invisible cost against your own volume.",
+        "es": "No existe una línea contable llamada cerramos un jueves malo. Cómo calcular ese costo invisible con tu propio volumen."
+      }
+    },
+    {
+      "key": "hedge-ou-escolher-o-momento",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/hedge-ou-escolher-o-momento",
+        "en": "/en/fx/hedging-or-timing",
+        "es": "/es/cambio/cobertura-o-momento"
+      },
+      "titles": {
+        "pt": "Hedge cambial ou escolher o momento?",
+        "en": "FX hedging or timing: which solves what",
+        "es": "¿Cobertura cambiaria o elegir el momento?"
+      },
+      "descriptions": {
+        "pt": "Hedge compra previsibilidade; a leitura de momento escolhe o dia. Não competem: cada um resolve uma parte diferente do fluxo.",
+        "en": "Hedging buys certainty; timing addresses the entry price. They do not compete: each serves a different part of the flow.",
+        "es": "La cobertura compra previsibilidad; el momento resuelve el precio. No compiten: cada una atiende una parte del flujo."
+      }
+    },
+    {
+      "key": "politica-de-cambio-da-empresa",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/politica-de-cambio-da-empresa",
+        "en": "/en/fx/company-fx-policy",
+        "es": "/es/cambio/politica-cambiaria-empresa"
+      },
+      "titles": {
+        "pt": "Como montar a política de câmbio da empresa",
+        "en": "How to write a company FX policy",
+        "es": "Cómo armar la política cambiaria de la empresa"
+      },
+      "descriptions": {
+        "pt": "Exposição, quem decide, limites e critério de execução. A maioria resolve os três primeiros e deixa o quarto vago, e é ele que define o preço.",
+        "en": "Exposure, who decides, limits and execution trigger. Most policies settle the first three and leave the fourth vague.",
+        "es": "Exposición, quién decide, límites y criterio de ejecución. La mayoría resuelve los tres primeros y deja vago el cuarto."
+      }
+    },
+    {
+      "key": "prazo-180-dias-exportacao",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/prazo-180-dias-exportacao",
+        "en": "/en/fx/export-fx-window",
+        "es": "/es/cambio/plazo-cambio-exportacion"
+      },
+      "titles": {
+        "pt": "Os 180 dias do câmbio de exportação",
+        "en": "The export FX window and how to use it",
+        "es": "El plazo para cerrar el cambio de exportación"
+      },
+      "descriptions": {
+        "pt": "O prazo aparece em todo lugar como regra burocrática. Ele é, na verdade, a maior janela de decisão de preço que a operação tem.",
+        "en": "The window is treated as a settlement detail. It is in fact the largest price decision the deal contains.",
+        "es": "El plazo se trata como detalle burocrático. Es en realidad la mayor ventana de decisión de precio de la operación."
+      }
+    },
+    {
+      "key": "antecipar-pagamento-fornecedor",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/antecipar-pagamento-fornecedor",
+        "en": "/en/fx/prepaying-a-supplier",
+        "es": "/es/cambio/anticipar-pago-proveedor"
+      },
+      "titles": {
+        "pt": "Antecipar pagamento ao fornecedor compensa?",
+        "en": "Is prepaying a supplier worth it?",
+        "es": "¿Conviene anticipar el pago al proveedor?"
+      },
+      "descriptions": {
+        "pt": "Desconto comercial, custo de capital e posição do câmbio são três contas que precisam ser somadas na mesma planilha, e quase nunca são.",
+        "en": "Commercial discount, cost of capital and currency level are three sums that belong in one model, and rarely are.",
+        "es": "Descuento comercial, costo de capital y posición del cambio son tres cuentas que deben sumarse juntas, y casi nunca lo son."
+      }
+    },
+    {
+      "key": "como-medir-resultado-do-cambio",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/como-medir-resultado-do-cambio",
+        "en": "/en/fx/measure-conversion-quality",
+        "es": "/es/cambio/medir-resultado-del-cambio"
+      },
+      "titles": {
+        "pt": "Sua empresa converte moeda bem ou mal?",
+        "en": "Does your company convert currency well?",
+        "es": "¿Tu empresa convierte moneda bien o mal?"
+      },
+      "descriptions": {
+        "pt": "A empresa mede frete por quilo e margem por produto, mas não avalia o câmbio. Como montar essa comparação com doze meses de operações.",
+        "en": "Companies measure freight per kilo and margin per product, but never assess FX execution. How to build that comparison.",
+        "es": "La empresa mide flete por kilo y margen por producto, pero no evalúa el cambio. Cómo armar esa comparación."
+      }
+    },
+    {
+      "key": "taxa-efetiva-vs-cotacao-de-tela",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/taxa-efetiva-vs-cotacao-de-tela",
+        "en": "/en/fx/effective-rate-vs-screen-rate",
+        "es": "/es/cambio/tasa-efectiva-vs-pantalla"
+      },
+      "titles": {
+        "pt": "Por que a empresa paga mais que a cotação",
+        "en": "Why you pay more than the rate on screen",
+        "es": "Por qué pagás más que la cotización de pantalla"
+      },
+      "descriptions": {
+        "pt": "A cotação de tela é referência de mercado, não preço de venda. Como calcular a sua taxa efetiva e o que dá para negociar.",
+        "en": "The screen rate is a market reference, not a sale price. How to calculate your effective rate and what is negotiable.",
+        "es": "La cotización de pantalla es referencia de mercado, no precio de venta. Cómo calcular tu tasa efectiva y qué se negocia."
+      }
+    },
+    {
+      "key": "pj-fatura-em-dolar-quando-converter",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/pj-fatura-em-dolar-quando-converter",
+        "en": "/en/fx/invoicing-abroad-when-to-convert",
+        "es": "/es/cambio/facturar-en-dolares-cuando-convertir"
+      },
+      "titles": {
+        "pt": "PJ que fatura em dólar: quando converter",
+        "en": "Invoicing abroad: when to convert the month",
+        "es": "Facturás en dólares: cuándo convertir el mes"
+      },
+      "descriptions": {
+        "pt": "Separe o que precisa gastar em real dos próximos meses do que é excedente. Só o excedente tem decisão de momento a tomar.",
+        "en": "Separate committed home-currency costs from surplus. Only the surplus has a timing decision to make.",
+        "es": "Separá los costos comprometidos del excedente. Solo el excedente tiene una decisión de momento que tomar."
+      }
+    },
+    {
+      "key": "conversao-em-partes",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/conversao-em-partes",
+        "en": "/en/fx/splitting-conversions",
+        "es": "/es/cambio/conversion-en-partes"
+      },
+      "titles": {
+        "pt": "Dividir a conversão em partes funciona?",
+        "en": "Does splitting conversions into tranches work?",
+        "es": "¿Funciona dividir la conversión en partes?"
+      },
+      "descriptions": {
+        "pt": "Parcelar protege contra o próprio erro de timing, mas cada parcela paga spread. Poucas e desiguais funcionam melhor que muitas e iguais.",
+        "en": "Averaging in protects against your own timing error, but each tranche pays fees. Few and uneven beats many and identical.",
+        "es": "Fraccionar protege contra el error de timing, pero cada parte paga spread. Pocas y desiguales funcionan mejor que muchas iguales."
+      }
+    },
+    {
+      "key": "importador-embarque-ou-vencimento",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/importador-embarque-ou-vencimento",
+        "en": "/en/fx/importer-shipment-or-due-date",
+        "es": "/es/cambio/importador-embarque-o-vencimiento"
+      },
+      "titles": {
+        "pt": "Importador: no embarque ou no vencimento?",
+        "en": "Importers: buy at shipment or at due date?",
+        "es": "Importador: ¿al embarque o al vencimiento?"
+      },
+      "descriptions": {
+        "pt": "Embarque e vencimento são marcos logísticos, não critérios de preço. Entre eles existe uma janela de 60 a 90 dias a ser usada.",
+        "en": "Shipment and due date are logistics milestones, not price criteria. Between them sits a 60 to 90 day window.",
+        "es": "Embarque y vencimiento son hitos logísticos, no criterios de precio. Entre ellos hay una ventana de 60 a 90 días."
+      }
+    },
+    {
+      "key": "quanto-a-volatilidade-custa",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/quanto-a-volatilidade-custa",
+        "en": "/en/fx/annual-cost-of-currency-swings",
+        "es": "/es/cambio/coste-anual-de-la-variacion"
+      },
+      "titles": {
+        "pt": "Quanto a oscilação do dólar custa no ano",
+        "en": "What currency swings cost you over a year",
+        "es": "Cuánto cuesta la variación de la moneda al año"
+      },
+      "descriptions": {
+        "pt": "O CFO não vive o dia, vive o ano. Como transformar doze decisões medianas de câmbio num único número que dá para gerenciar.",
+        "en": "A CFO lives the year, not the day. How to turn twelve mediocre FX decisions into one number you can manage.",
+        "es": "El CFO vive el año, no el día. Cómo convertir doce decisiones mediocres de cambio en un número que se pueda gestionar."
+      }
+    },
+    {
+      "key": "euro-libra-yuan-volume",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/euro-libra-yuan-volume",
+        "en": "/en/fx/euro-pound-yuan",
+        "es": "/es/cambio/euro-libra-yuan"
+      },
+      "titles": {
+        "pt": "Euro, libra e yuan: o mesmo problema",
+        "en": "Euro, pound and yuan: the same problem",
+        "es": "Euro, libra y yuan: el mismo problema"
+      },
+      "descriptions": {
+        "pt": "Quase todo conteúdo de câmbio empresarial fala só de dólar. Decidir euro olhando dólar é decidir com a régua errada.",
+        "en": "Almost all FX guidance is written about the dollar. Deciding euro by looking at the dollar is the wrong ruler.",
+        "es": "Casi todo el contenido de cambio habla solo de dólar. Decidir euro mirando el dólar es usar la regla equivocada."
+      }
+    },
+    {
+      "key": "erros-ao-fechar-cambio-com-volume",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/erros-ao-fechar-cambio-com-volume",
+        "en": "/en/fx/mistakes-large-fx-trades",
+        "es": "/es/cambio/errores-cambio-alto-valor"
+      },
+      "titles": {
+        "pt": "Erros ao fechar câmbio de valor alto",
+        "en": "Mistakes when executing large FX trades",
+        "es": "Errores al cerrar operaciones de cambio altas"
+      },
+      "descriptions": {
+        "pt": "Inércia, manchete, cotação de tela e falta de avaliação. Os quatro erros que custam dinheiro e não aparecem em extrato nenhum.",
+        "en": "Inertia, headlines, the screen rate and never reviewing. Four errors that cost money and show on no statement.",
+        "es": "Inercia, titulares, cotización de pantalla y falta de evaluación. Cuatro errores que no aparecen en ningún extracto."
+      }
+    },
+    {
+      "key": "quem-decide-o-cambio-na-empresa",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/quem-decide-o-cambio-na-empresa",
+        "en": "/en/fx/who-decides-fx-timing",
+        "es": "/es/cambio/quien-decide-el-cambio"
+      },
+      "titles": {
+        "pt": "Quem decide o câmbio na sua empresa?",
+        "en": "Who decides FX timing in your company?",
+        "es": "¿Quién decide el cambio en tu empresa?"
+      },
+      "descriptions": {
+        "pt": "A empresa tem dono para a compra, o frete e o imposto, e não tem dono para a variável que mais muda o custo final.",
+        "en": "A company has an owner for purchasing, freight and tax, and none for the variable that moves final cost most.",
+        "es": "La empresa tiene responsable para compras, flete e impuestos, y ninguno para la variable que más mueve el costo."
+      }
+    },
+    {
+      "key": "treend-para-empresas",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/treend-para-empresas",
+        "en": "/en/fx/treend-for-companies",
+        "es": "/es/cambio/treend-para-empresas"
+      },
+      "titles": {
+        "pt": "Como uma empresa usa a Treend no câmbio",
+        "en": "How a company uses Treend day to day",
+        "es": "Cómo una empresa usa Treend en el día a día"
+      },
+      "descriptions": {
+        "pt": "Uma pessoa do financeiro cadastra as moedas, define a faixa favorável e recebe o aviso. A operação continua no banco.",
+        "en": "One person in finance adds the currencies, defines the favorable range and gets the alert. Execution stays with the bank.",
+        "es": "Una persona de finanzas carga las monedas, define el rango favorable y recibe el aviso. La operación sigue en el banco."
+      }
+    },
+    {
+      "key": "treend-vs-mesa-de-cambio",
+      "type": "topic",
+      "paths": {
+        "pt": "/pt/cambio/treend-vs-mesa-de-cambio",
+        "en": "/en/fx/treend-vs-bank-fx-desk",
+        "es": "/es/cambio/treend-vs-mesa-de-cambio"
+      },
+      "titles": {
+        "pt": "Treend ou a mesa de câmbio do banco?",
+        "en": "Treend or your bank's FX desk advice?",
+        "es": "¿Treend o la mesa de cambio del banco?"
+      },
+      "descriptions": {
+        "pt": "A mesa executa e ganha no spread; a Treend não executa e não ganha com o seu fechamento. Convivem, com interesses diferentes.",
+        "en": "The desk executes and earns the spread; Treend executes nothing and earns nothing from your trade. Different incentives.",
+        "es": "La mesa ejecuta y gana con el spread; Treend no ejecuta y no gana con tu cierre. Conviven, con incentivos distintos."
+      }
+    },
+    {
+      "key": "quando-a-assinatura-se-paga",
+      "type": "pricing",
+      "paths": {
+        "pt": "/pt/treend-pro/quando-a-assinatura-se-paga",
+        "en": "/en/treend-pro/when-it-pays-for-itself",
+        "es": "/es/treend-pro/cuando-se-paga-sola"
+      },
+      "titles": {
+        "pt": "Quanto movimentar para a Treend se pagar",
+        "en": "What FX volume makes Treend pay for itself",
+        "es": "Cuánto mover para que Treend se pague sola"
+      },
+      "descriptions": {
+        "pt": "Com 1% de diferença, cerca de US$ 20 mil por mês cobrem a assinatura de US$ 199. Abaixo disso, a conta não fecha, e dizemos isso.",
+        "en": "At 1% better execution, about US$ 20,000 of monthly flow covers the US$ 199 subscription. Below that, it does not, and we say so.",
+        "es": "Con 1% de diferencia, unos US$ 20 mil mensuales cubren la suscripción de US$ 199. Por debajo, la cuenta no cierra."
+      }
+    }
+  ]
+}

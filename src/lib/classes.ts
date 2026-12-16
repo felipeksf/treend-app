@@ -1,7 +1,8 @@
 import { categoryOf } from './sectors'
 import { useQuery } from '@tanstack/react-query'
 import { indexFromRsi } from './market'
-import { isCoffee } from './coffeeMode'
+import { isCoffee, isSteel } from './coffeeMode'
+import { scanSteel } from './steel'
 import { scanCoffee } from './coffee'
 
 /* The four asset classes of the platform. Every list comes from the same market-data scanner
@@ -41,7 +42,10 @@ export async function scanClass(key: ClassKey, opts: { limit?: number; search?: 
   if (['fx'].includes(key)) throw new Error('Câmbio utiliza os scores por perfil de live-heatmaps, não o scanner de ativos.')
   if (key === 'fii') return scanFii(signal, search)
   // Modo café: "commodities" means coffee everywhere (search, map, projections, scenarios).
-  if (key === 'commod' && isCoffee()) return scanCoffee(signal)
+  // Only contracts with intraday data: illiquid ones (NYMEX KT, conilon, far maturities) have no 1–60 min candles.
+  // Modo aço: "commodities" means the steel universe (raw materials, metals, steel stocks and FX).
+  if (key === 'commod' && isSteel()) return scanSteel(signal)
+  if (key === 'commod' && isCoffee()) return (await scanCoffee(signal)).filter((c) => c.scores.length === 5)
   const market = key === 'b3' ? 'brazil' : key === 'us' ? 'america' : key === 'crypto' ? 'crypto' : key === 'commod' ? 'futures' : 'forex'
   const valueCol = key === 'crypto' ? '24h_vol|5' : key === 'commod' ? 'volume' : 'Value.Traded'
   const logoCol = key === 'crypto' ? 'base_currency_logoid' : key === 'fx' ? 'base_currency_logoid' : 'logoid'

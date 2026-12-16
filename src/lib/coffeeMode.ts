@@ -12,15 +12,48 @@ const read = (k: string) => { try { return localStorage.getItem(k) === '1' } cat
 const write = (k: string, on: boolean) => { try { if (on) localStorage.setItem(k, '1'); else localStorage.removeItem(k) } catch { /* ignore */ } }
 
 export const isCoffee = () => read(KEY)
+// Modo aço (metalurgia e siderurgia) shares this machinery; café, aço and câmbio are mutually exclusive.
+const STEEL_KEY = 'treend-v2-steel-mode'
+const STEEL_EVT = 'treend-v2-steel-mode-change'
+export const isSteel = () => read(STEEL_KEY)
+/** Any sector mode (café or aço): class screens lock on "commodities", timeframes use câmbio cadence names. */
+export const isSector = () => isCoffee() || isSteel()
 
 function paint() {
   const root = document.documentElement
   if (isCoffee()) root.dataset.coffee = '1'
   else delete root.dataset.coffee
+  if (isSteel()) root.dataset.steel = '1'
+  else delete root.dataset.steel
+}
+
+export function setSteel(on: boolean) {
+  write(STEEL_KEY, on)
+  if (on) { write(KEY, false); window.dispatchEvent(new Event(EVT)) }
+  if (on && read(FX_KEY)) {
+    write(FX_KEY, false)
+    delete document.documentElement.dataset.fx
+    window.dispatchEvent(new Event(FX_EVT))
+  }
+  paint()
+  window.dispatchEvent(new Event(STEEL_EVT))
+}
+
+export function useSteel(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(isSteel)
+  useEffect(() => {
+    const sync = () => { paint(); setOn(isSteel()) }
+    window.addEventListener(STEEL_EVT, sync)
+    window.addEventListener(EVT, sync)
+    window.addEventListener('storage', sync)
+    return () => { window.removeEventListener(STEEL_EVT, sync); window.removeEventListener(EVT, sync); window.removeEventListener('storage', sync) }
+  }, [])
+  return [on, setSteel]
 }
 
 export function setCoffee(on: boolean) {
   write(KEY, on)
+  if (on && isSteel()) { write(STEEL_KEY, false); window.dispatchEvent(new Event(STEEL_EVT)) }
   if (on && read(FX_KEY)) {
     write(FX_KEY, false)
     delete document.documentElement.dataset.fx
@@ -32,7 +65,7 @@ export function setCoffee(on: boolean) {
 
 // Turning Modo câmbio on switches Modo café off.
 if (typeof window !== 'undefined') {
-  window.addEventListener(FX_EVT, () => { if (read(FX_KEY) && isCoffee()) setCoffee(false) })
+  window.addEventListener(FX_EVT, () => { if (read(FX_KEY) && isCoffee()) setCoffee(false); if (read(FX_KEY) && isSteel()) setSteel(false) })
   paint()
 }
 
@@ -41,8 +74,9 @@ export function useCoffee(): [boolean, (on: boolean) => void] {
   useEffect(() => {
     const sync = () => { paint(); setOn(isCoffee()) }
     window.addEventListener(EVT, sync)
+    window.addEventListener(STEEL_EVT, sync)
     window.addEventListener('storage', sync)
-    return () => { window.removeEventListener(EVT, sync); window.removeEventListener('storage', sync) }
+    return () => { window.removeEventListener(EVT, sync); window.removeEventListener(STEEL_EVT, sync); window.removeEventListener('storage', sync) }
   }, [])
   return [on, setCoffee]
 }
@@ -50,9 +84,29 @@ export function useCoffee(): [boolean, (on: boolean) => void] {
 /** Screens that pick an asset class through ?c= — in Modo café they are locked on commodities (coffee only). */
 const CLASS_ROUTES = ['/mercado', '/concierge', '/projecoes', '/mapa', '/calculadora', '/simulador', '/cenarios']
 export const coffeeRedirect = (pathname: string, search: string) =>
+  pathname === '/mapa' ? '/mercados/commod' :
+  (pathname === '/mercados' || pathname.startsWith('/mercados/')) && pathname !== '/mercados/commod' ? '/mercados/commod' :
   CLASS_ROUTES.includes(pathname) && new URLSearchParams(search).get('c') !== 'commod' ? `${pathname}?c=commod` : null
 
 /** Headlines about coffee as a commodity. Bare "café" only counts inside the commodities feed ("café da manhã" is not market news). */
 export const isCoffeeNews = (title: string, commod: boolean) =>
   /caf[eé] ar[aá]bica|robusta|conilon|cafeicult|cafeeir|arabica|coffee (futures|prices?)|saca(s)? de caf[eé]/i.test(title) ||
   (commod && /\bcaf[eé]s?(?![\p{L}])(?! da manh[aã])|\bcoffee\b/iu.test(title))
+
+/** Modo café: timeframes follow the câmbio cadence names, on 1, 5, 15, 30 and 60 min candles. */
+export const COFFEE_FRAME_LABEL: Record<string, string> = { h1: 'Última hora', h4: '1x ao dia', d1: '1x na semana', w1: '2x no mês', m1: '1x ao mês' }
+export const COFFEE_FRAME_COL: Record<string, string> = { h1: 'RSI|1', h4: 'RSI|5', d1: 'RSI|15', w1: 'RSI|30', m1: 'RSI|60' }
+/** Frame list whose label (and scanner column, when present) switch while coffee mode is on. */
+export function coffeeFrames<T extends { key: string; label: string; col?: string }>(list: T[]): T[] {
+  return list.map((f) => {
+    const o = { ...f }
+    Object.defineProperty(o, 'label', { enumerable: true, get: () => (isSector() ? COFFEE_FRAME_LABEL[f.key] ?? f.label : f.label) })
+    if (f.col) Object.defineProperty(o, 'col', { enumerable: true, get: () => (isSector() ? COFFEE_FRAME_COL[f.key] ?? f.col : f.col) })
+    return o
+  })
+}
+
+export const sectorRedirect = coffeeRedirect
+/** Headlines about steel, iron ore and base metals. */
+export const isSteelNews = (title: string) =>
+  /\ba[cç]o\b|sider[uú]rg|metal[uú]rg|min[eé]rio|iron ore|\bsteel\b|gerdau|usiminas|\bcsn\b|vale\b|arcelor|nucor|cobre|copper|alum[ií]n|n[ií]quel|nickel|zinco|zinc|sucata|scrap|bobina|vergalh|rebar|tarifa.*a[cç]o/i.test(title)

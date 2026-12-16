@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, BookOpen, Check, X } from 'lucide-react'
 import { TreendLogo } from './ui'
+import { TourPlayer } from './VideoTour'
+import { SHOW_VIDEO_TUTORIALS } from '../lib/flags'
 
 /* "Playbook Treend": a chaptered popup explaining the Treend method — quantitative timing —
    and how it differs from (and complements) fundamental analysis. */
@@ -14,7 +16,7 @@ const Zone = ({ c, r, l, d }: { c: string; r: string; l: string; d: string }) =>
   <div className="pb-zone"><span style={{ background: c }} /><b className="mono">{r}</b><div><b>{l}</b><div className="small muted">{d}</div></div></div>
 )
 
-const CHAPTERS: Ch[] = [
+const ALL_CHAPTERS: Ch[] = [
   {
     k: '01', t: 'O que é a Treend',
     body: (<>
@@ -92,7 +94,7 @@ const CHAPTERS: Ch[] = [
       <div className="pb-modes">
         {([
           ['b3', 'Ações B3 · Stocks', 'Use o fundamento para escolher a empresa e a Treend para o momento. Em Stocks, o resultado em reais também depende do dólar.', '🇧🇷 🇺🇸'],
-          ['fx', 'Câmbio', 'Quem compra moeda (importador, viagem) busca índice alto; quem vende (exportador, renda global) aproveita a moeda esticada.', 'R$'],
+          ['fx', 'Câmbio', 'No câmbio, o score é calibrado por perfil: quanto maior, mais favorável para Importador, Exportador, Agente de Turismo ou Freelancer. Frequências: Última hora, 1x ao dia, 1x na semana, 2x no mês e 1x ao mês.', 'R$'],
           ['crypto', 'Cripto', 'Mercado 24/7 e volátil: as janelas curtas mudam rápido, as longas dão o contexto.', '₿'],
           ['fii', 'FIIs', 'Índice lido junto com o P/VP — aqui o timing encontra o fundamento: índice alto com P/VP abaixo de 1 é a assimetria mais interessante.', '🏢'],
           ['commod', 'Commodities', 'Contratos futuros contínuos, com leitura principal no diário. Úteis para quem compra insumos ou investe.', '🛢️'],
@@ -119,7 +121,16 @@ const CHAPTERS: Ch[] = [
       <p className="tiny faint" style={{ marginTop: 18 }}>A Treend não faz recomendação de investimento. As leituras são estatísticas e indicativas; a decisão final é sempre sua.</p>
     </>),
   },
+  {
+    k: '07', t: 'Tour em vídeo',
+    body: (<>
+      <h2>A plataforma inteira, <span className="serif">em 6 minutos.</span></h2>
+      <p className="pb-lead">Uma navegação real por todas as telas: analisar ativo, cenários, mapa, projeções, radar, concierge, notícias e mais. Clique em um capítulo para ir direto a ele.</p>
+      <TourPlayer />
+    </>),
+  },
 ]
+const CHAPTERS = SHOW_VIDEO_TUTORIALS ? ALL_CHAPTERS : ALL_CHAPTERS.filter((c) => c.t !== 'Tour em vídeo')
 
 const SEEN = 'treend-v2-playbook-seen'
 export const playbookSeen = () => { try { return localStorage.getItem(SEEN) === '1' } catch { return true } }

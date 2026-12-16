@@ -42,6 +42,8 @@ export function useAssetHistory() {
 export type Live = { price: number | null; frames: { key: string; index: number | null }[] }
 /** Current price and Treend index by timeframe for many symbols at once. */
 export async function liveFor(symbols: string[]): Promise<Record<string, Live>> {
+  // FX is displayed with profile-specific scores, never generic asset RSI.
+  symbols = symbols.filter(s => !s.startsWith('FX_IDC:'))
   if (!symbols.length) return {}
   const r = await fetch('https://scanner.tradingview.com/global/scan', {
     method: 'POST',

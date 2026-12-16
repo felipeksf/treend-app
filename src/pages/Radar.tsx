@@ -1,9 +1,10 @@
 import { CLASS_LIST, type ClassKey } from '../lib/classes'
+import { useFxMode } from '../lib/fxMode'
 import type { Asset } from '../lib/market'
 import { SearchBox } from './Mercado'
 import { addAlert } from '../lib/assetAlerts'
 import { useState } from 'react'
-import { isCoffee } from '../lib/coffeeMode'
+import { isSector } from '../lib/coffeeMode'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BellRing, Plus, Radar as RadarIcon, Trash2, Zap, Mail, Crosshair } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -12,18 +13,22 @@ import { CURRENCIES, FREQUENCIES, PROFILES, pick, signal, useHeatmap } from '../
 import { Empty, Modal, PageHeader, Seg, Skel, toast, Hint } from '../components/ui'
 import Gate from '../components/Gate'
 import { useNavigate } from 'react-router-dom'
-import { ALERT_FRAMES, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
+import { ALERT_FRAMES, alertLabel, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
 import { dateBR } from '../lib/format'
 import Select from '../components/Select'
 import { HELP } from '../lib/help'
 
+const BUYERS: string[] = ['importador', 'agente_turismo'] // perfis que compram moeda
 type Alert = { id: string; profile_type: string; currency: string; frequency: string; target_zone: string; enabled: boolean; max_alerts_per_day: number; created_at: string }
 
 export default function Radar() {
-  const [acls, setAcls] = useState<ClassKey>(isCoffee() ? 'commod' : 'fx')
+  const [fxOnly] = useFxMode()
+  const [aclsState, setAcls] = useState<ClassKey>(isSector() ? 'commod' : 'fx')
+  const acls: ClassKey = fxOnly ? 'fx' : aclsState
   const [picked, setPicked] = useState<Asset | null>(null)
   const [aframe, setAframe] = useState('d1')
   const [atarget, setAtarget] = useState(80)
+  const [aside, setAside] = useState<'buy' | 'sell'>('buy')
   const { session } = useAuth()
   const qc = useQueryClient()
   const { data: heat } = useHeatmap()
@@ -106,15 +111,18 @@ export default function Radar() {
         </div>
       </Gate>
 
-      <AssetRadars />
+      {!fxOnly && <AssetRadars />}
 
       <Modal open={open} onClose={() => setOpen(false)}>
         <h3>Novo alerta</h3>
         <p className="small muted" style={{ marginTop: 0 }}>Você será notificado quando a cotação atingir a zona escolhida.</p>
         <div className="stack gap-16" style={{ marginTop: 18 }}>
-          <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={acls} onChange={(v) => { setAcls(v as ClassKey); setPicked(null) }} options={CLASS_LIST.filter((c) => !isCoffee() || c.key === 'commod').map((c) => ({ value: c.key, label: `${c.emoji} ${c.label}` }))} /></div>
+          <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média (bom para comprar, visão do importador). Quero vender: avisa quando o preço está esticado (bom para vender, visão do exportador)." /></label>
+            <Seg value={acls === 'fx' ? (BUYERS.includes(form.profile_type) ? 'buy' : 'sell') : aside} onChange={(v) => { setAside(v as 'buy' | 'sell'); if (acls === 'fx') setForm({ ...form, profile_type: v === 'buy' ? 'importador' : 'exportador' }) }} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
+          </div>
+          {!fxOnly && <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={acls} onChange={(v) => { setAcls(v as ClassKey); setPicked(null) }} options={CLASS_LIST.filter((c) => !isSector() || c.key === 'commod').map((c) => ({ value: c.key, label: `${c.emoji} ${c.label}` }))} /></div>}
           {acls === 'fx' ? (<>
-          <div className="field"><label>Perfil<Hint text={HELP.profile} /></label><Select value={form.profile_type} onChange={(v) => setForm({ ...form, profile_type: v })} options={PROFILES.map((p) => ({ value: p.key, label: p.label }))} /></div>
+          <div className="field"><label>Perfil<Hint text={HELP.profile} /></label><Select value={form.profile_type} onChange={(v) => setForm({ ...form, profile_type: v })} options={PROFILES.filter((p) => BUYERS.includes(p.key) === (acls === 'fx' ? BUYERS.includes(form.profile_type) : aside === 'buy')).map((p) => ({ value: p.key, label: p.label }))} /></div>
           <div className="field"><label>Moeda</label><Seg value={form.currency} onChange={(v) => setForm({ ...form, currency: v })} options={CURRENCIES.map((c) => ({ value: c, label: c }))} /></div>
           <div className="field"><label>Janela<Hint text={HELP.frequency} /></label><Select value={form.frequency} onChange={(v) => setForm({ ...form, frequency: v })} options={FREQUENCIES.map((f) => ({ value: f.key, label: f.label }))} /></div>
           <div className="field"><label>Zona alvo<Hint text={HELP.zones} /></label><Seg value={form.zone} onChange={(v) => setForm({ ...form, zone: v })} options={['1', '2', '3', '4', '5', '6'].map((z) => ({ value: z, label: `Z${z}` }))} /><span className="tiny faint">Zonas mais altas são mais raras e mais vantajosas.</span></div>
@@ -134,7 +142,7 @@ export default function Radar() {
             </div>
             <div className="field"><label>Tempo gráfico<Hint text="O radar acompanha o índice Treend no tempo gráfico escolhido." /></label><Seg value={aframe} onChange={setAframe} options={ALERT_FRAMES.map((x) => ({ value: x.key, label: x.label }))} /></div>
             <div className="field">
-              <div className="row between"><label>Avise quando o índice chegar a</label><b className="mono" style={{ fontSize: 18 }}>{atarget}</b></div>
+              <div className="row between"><label>{aside === 'buy' ? 'Avise quando o índice de compra chegar a' : 'Avise quando o índice de venda chegar a'}</label><b className="mono" style={{ fontSize: 18 }}>{atarget}</b></div>
               <input type="range" min={50} max={100} step={5} value={atarget} onChange={(e) => setAtarget(+e.target.value)} />
               <div className="row between tiny faint"><span>50 · interessante</span><span>100 · máxima</span></div>
             </div>
@@ -143,7 +151,7 @@ export default function Radar() {
               <button className="btn primary" disabled={!picked} onClick={async () => {
                 if (!picked) return
                 if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission() } catch { /* ignore */ } }
-                addAlert({ symbol: picked.symbol, ticker: picked.ticker, name: picked.name, logo: picked.logo, cls: acls, frame: aframe, target: atarget, notify: true })
+                addAlert({ symbol: picked.symbol, ticker: picked.ticker, name: picked.name, logo: picked.logo, cls: acls, frame: aframe, target: aside === 'sell' ? -atarget : atarget, notify: true })
                 toast('Radar criado — avisaremos quando a meta for atingida'); setOpen(false); setPicked(null)
               }}>Criar alerta</button>
             </div>
@@ -165,7 +173,7 @@ function AssetRadars() {
           <span className="asset-logo" style={{ width: 34, height: 34 }}>{a.logo ? <img src={a.logo} alt="" /> : <b style={{ fontSize: 11 }}>{a.ticker.slice(0, 2)}</b>}</span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 600 }}>{a.ticker} <span className="tiny faint">· {a.name}</span></div>
-            <div className="tiny faint">{ALERT_FRAMES.find((f) => f.key === a.frame)?.label} · meta ≥ {a.target}{a.lastIndex != null ? ` · índice agora ${Math.round(a.lastIndex)}` : ''}{a.lastFired ? ` · disparou em ${dateBR(`${a.lastFired}T12:00`)}` : ''}</div>
+            <div className="tiny faint">{ALERT_FRAMES.find((f) => f.key === a.frame)?.label} · {alertLabel(a)}{a.lastIndex != null ? ` · índice agora ${Math.round(a.lastIndex)}` : ''}{a.lastFired ? ` · disparou em ${dateBR(`${a.lastFired}T12:00`)}` : ''}</div>
           </div>
           <button className="icon-btn" title="Excluir radar" onClick={() => removeAlert(a.id)}><Trash2 /></button>
         </div>

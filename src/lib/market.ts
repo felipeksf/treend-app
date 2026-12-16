@@ -1,3 +1,4 @@
+import { coffeeFrames } from './coffeeMode'
 /* On-demand asset analysis — 100% TradingView.
    The scanner returns TradingView's own RSI(14) per timeframe, so the numbers always match the chart.
    Treend index = 70/30 mapping used by the classic Stocks Invest (RSI 30 → 90, 50 → 55, 70 → 20). */
@@ -11,13 +12,13 @@ export type FrameScore = Frame & { rsi: number | null; index: number | null }
 export type Analysis = { asset: Asset; price: number | null; change: number | null; frames: FrameScore[]; at: number }
 
 /** Timeframes that TradingView itself computes (12h is not offered by the TradingView scanner). */
-export const FRAMES: Frame[] = [
+export const FRAMES: Frame[] = coffeeFrames([
   { key: 'h1', label: '1 hora', col: 'RSI|60' },
   { key: 'h4', label: '4 horas', col: 'RSI|240' },
   { key: 'd1', label: 'Diário', col: 'RSI' },
   { key: 'w1', label: 'Semanal', col: 'RSI|1W' },
   { key: 'm1', label: 'Mensal', col: 'RSI|1M' },
-]
+])
 
 export const indexFromRsi = (r: number | null) => {
   if (r == null) return null
@@ -36,12 +37,12 @@ export const zoneOf = (i: number | null) =>
 /* Curated TradingView symbols for FX (FX_IDC, the default BRL feed on TradingView) and crypto (Binance). */
 const FX: Asset[] = [
   ['USD', 'Dólar americano', 'US'], ['EUR', 'Euro', 'EU'], ['GBP', 'Libra esterlina', 'GB'], ['CNY', 'Yuan chinês', 'CN'],
-  ['JPY', 'Iene japonês', 'JP'], ['CAD', 'Dólar canadense', 'CA'], ['AUD', 'Dólar australiano', 'AU'], ['CHF', 'Franco suíço', 'CH'], ['ARS', 'Peso argentino', 'AR'], ['MXN', 'Peso mexicano', 'MX'], ['CLP', 'Peso chileno', 'CL'],
+  ['USDT', 'Tether', 'US'],
 ].map(([c, n, cc]) => ({ symbol: `FX_IDC:${c}BRL`, ticker: `${c}/BRL`, name: n, logo: tvLogo(`country/${cc}`), sub: 'Câmbio', currency: 'R$' }))
 
 
 import { CLASSES, scanClass, type ClassKey, type Row } from './classes'
-import { isCoffee } from './coffeeMode'
+import { isSector } from './coffeeMode'
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -70,7 +71,7 @@ function universe(k: ClassKey): Promise<Row[]> {
 export async function searchAssets(q: string, signal?: AbortSignal, cls?: ClassKey): Promise<Asset[]> {
   const s = norm(q.trim())
   if (s.length < 1) return []
-  if (isCoffee()) cls = 'commod'
+  if (isSector()) cls = 'commod'
   const fx = FX.filter((a) => norm(`${a.ticker} ${a.name} ${a.symbol}`).includes(s) || (s.startsWith('dol') && a.symbol === 'FX_IDC:USDBRL'))
   if (cls === 'fx') return fx
   const toAsset = (k: ClassKey) => (r: Row): Asset => ({
@@ -102,19 +103,20 @@ export async function searchAssets(q: string, signal?: AbortSignal, cls?: ClassK
 
 /** Fetch TradingView's RSI for every timeframe of one symbol. */
 export async function analyze(asset: Asset): Promise<Analysis> {
+  if (clsOf(asset) === 'fx') throw new Error('Use os scores de câmbio por perfil e frequência de operação.')
   const rows = await scan('global', { symbols: { tickers: [asset.symbol] }, columns: ['close', 'change', ...FRAMES.map((f) => f.col)] })
   const d = rows[0]?.d
   if (!d) throw new Error('Ativo sem dados disponíveis no momento')
-  return {
-    asset,
-    price: d[0] as number | null,
-    change: d[1] as number | null,
-    frames: FRAMES.map((f, i) => {
-      const r = d[2 + i] as number | null
-      return { ...f, rsi: r == null ? null : Math.round(r * 100) / 100, index: indexFromRsi(r) }
-    }),
-    at: Date.now(),
-  }
+  // Coffee futures: the scanner has no 1–60 min RSI; use the server-side calculation (coffee-tf).
+  const { parseSymbol, coffeeTfFor } = await import('./coffee')
+  const tf = parseSymbol(asset.symbol) || (isSector() && asset.symbol.endsWith('1!')) ? await coffeeTfFor(asset.symbol) : null
+  const frames = FRAMES.map((f, i) => {
+    const r = tf ? tf[f.key] ?? null : (d[2 + i] as number | null)
+    return { ...f, rsi: r == null ? null : Math.round(r * 100) / 100, index: indexFromRsi(r) }
+  })
+  // Never show an asset without readings: no window scored means no analysis.
+  if (!frames.some((f) => f.index != null)) throw new Error('Este ativo está sem índice disponível no momento. Escolha outro contrato ou ativo.')
+  return { asset, price: d[0] as number | null, change: d[1] as number | null, frames, at: Date.now() }
 }
 
 /** Asset class of an analysed asset, from its symbol (FIIs are B3 tickers flagged in their sub label). */

@@ -1,4 +1,5 @@
 import { PlaybookButton } from './Playbook'
+import { VideoTourButton } from './VideoTour'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
@@ -6,6 +7,7 @@ import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts'
 import { useLocation } from 'react-router-dom'
 import { PAGE_HELP } from '../lib/help'
 import HowTo, { HOWTO_TERMS } from './HowTo'
+import { SHOW_VIDEO_TUTORIALS as V } from '../lib/flags'
 import { num } from '../lib/format'
 
 export const Logo = ({ size = 16 }: { size?: number }) => (
@@ -40,10 +42,11 @@ export function PageHeader({ eyebrow, title, accent, sub, actions, help }: { eye
           {tip && <Hint text={tip} side="bottom" />}
         </h1>
         {sub && <p>{sub}</p>}
-        {(HOWTO_TERMS[pathname] || PLAYBOOK_ROUTES.includes(pathname)) && (
+        {((V && HOWTO_TERMS[pathname]) || PLAYBOOK_ROUTES.includes(pathname) || pathname === '/') && (
           <div className="row gap-8 wrap" style={{ marginTop: 14 }}>
-            {HOWTO_TERMS[pathname] && <HowTo term={HOWTO_TERMS[pathname]} />}
+            {V && HOWTO_TERMS[pathname] && <HowTo term={HOWTO_TERMS[pathname]} />}
             {PLAYBOOK_ROUTES.includes(pathname) && <PlaybookButton auto />}
+            {V && (PLAYBOOK_ROUTES.includes(pathname) || pathname === '/') && <VideoTourButton />}
           </div>
         )}
       </div>

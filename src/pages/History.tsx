@@ -8,6 +8,7 @@ import { Empty, PageHeader, Seg, Skel, toast, Hint } from '../components/ui'
 import Gate from '../components/Gate'
 import AssetHistory from './HistoryAssets'
 import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
+import { useFxMode } from '../lib/fxMode'
 import { useAssetHistory } from '../lib/assetHistory'
 import { compact, dateBR, money, num } from '../lib/format'
 
@@ -116,20 +117,24 @@ function FxHistory() {
 export default function History() {
   const { data } = useDecisions()
   const hist = useAssetHistory()
-  const [tab, setTab] = useState<'all' | ClassKey>(() => { try { return (localStorage.getItem('treend-v2-hist-tab') as ClassKey) || 'all' } catch { return 'all' } })
+  const [fxOnly] = useFxMode()
+  const [tabState, setTab] = useState<'all' | ClassKey>(() => { try { return (localStorage.getItem('treend-v2-hist-tab') as ClassKey) || 'all' } catch { return 'all' } })
+  const tab: 'all' | ClassKey = fxOnly ? 'fx' : tabState
   const pick = (v: string) => { setTab(v as ClassKey); try { localStorage.setItem('treend-v2-hist-tab', v) } catch { /* ignore */ } }
   const count = (k: ClassKey) => hist.filter((h) => h.cls === k).length + (k === 'fx' ? data?.length ?? 0 : 0)
   const assets = (k: ClassKey) => new Set(hist.filter((h) => h.cls === k).map((h) => h.symbol)).size
   return (
     <div className="page">
-      <PageHeader eyebrow={<><HistoryIcon size={13} /> Histórico</>} title="Cada decisão," accent="contabilizada." sub="Seu histórico organizado por classe de ativos: operações de câmbio, análises salvas e radares disparados de cada ativo." />
+      <PageHeader eyebrow={<><HistoryIcon size={13} /> Histórico</>} title="Cada decisão," accent="contabilizada." sub={fxOnly ? 'Suas operações de câmbio, as moedas analisadas e os radares disparados — com a economia acumulada.' : 'Seu histórico organizado por classe de ativos: operações de câmbio, análises salvas e radares disparados de cada ativo.'} />
       <Gate what="o seu histórico">
-        <div className="hist-tabs">
-          <button className={tab === 'all' ? 'on' : ''} onClick={() => pick('all')}><span>Todas</span><b className="mono">{(data?.length ?? 0) + hist.length}</b></button>
-          {CLASS_LIST.map((c) => (
-            <button key={c.key} className={tab === c.key ? 'on' : ''} onClick={() => pick(c.key)}><span>{c.emoji} {c.label}</span><b className="mono">{count(c.key)}</b></button>
-          ))}
-        </div>
+        {!fxOnly && (
+          <div className="hist-tabs">
+            <button className={tab === 'all' ? 'on' : ''} onClick={() => pick('all')}><span>Todas</span><b className="mono">{(data?.length ?? 0) + hist.length}</b></button>
+            {CLASS_LIST.map((c) => (
+              <button key={c.key} className={tab === c.key ? 'on' : ''} onClick={() => pick(c.key)}><span>{c.emoji} {c.label}</span><b className="mono">{count(c.key)}</b></button>
+            ))}
+          </div>
+        )}
         {tab === 'all' ? (
           <div className="stack gap-24">
             <div className="grid g-3">

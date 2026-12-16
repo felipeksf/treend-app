@@ -1,10 +1,15 @@
 import { useQuotes, ORDER } from '../lib/rates'
 import { num } from '../lib/format'
+import { useFxMode } from '../lib/fxMode'
+
+/* No modo câmbio a faixa fica só com moedas (cripto sai). */
+const CRYPTO = ['BTC', 'ETH']
 
 export default function Ticker() {
   const { data } = useQuotes()
+  const [fxOnly] = useFxMode()
   if (!data) return <div className="ticker" />
-  const items = ORDER.filter((c) => data[c]).map((c) => data[c])
+  const items = ORDER.filter((c) => data[c] && !(fxOnly && CRYPTO.includes(c))).map((c) => data[c])
   const row = items.map((q) => {
     const d = q.code === 'BTC' || q.code === 'ETH' ? 2 : q.bid < 1 ? 4 : 4
     return (

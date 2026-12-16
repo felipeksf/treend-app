@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
+import { Link } from 'react-router-dom'
+import { CLASSES } from '../lib/classes'
+import { useClassTabs } from '../components/ClassTabs'
 import AssetConcierge, { Disclaimer } from '../components/AssetConcierge'
 import { ArrowRight, CheckCircle2, CornerDownLeft, Sparkles, Target, TrendingUp } from 'lucide-react'
 import { useQuotes } from '../lib/rates'
@@ -35,13 +36,7 @@ function parse(text: string): Parsed {
 }
 
 export default function Concierge() {
-  const [params, setParams] = useSearchParams()
-  const k = ((params.get('c') as ClassKey) in CLASSES ? params.get('c') : 'fx') as ClassKey
-  const tabs = (
-    <div className="class-switch heat-switch" role="tablist" aria-label="Classe de ativo">
-      {CLASS_LIST.map((x) => <button key={x.key} role="tab" aria-selected={k === x.key} className={k === x.key ? 'on' : ''} onClick={() => setParams(x.key === 'fx' ? {} : { c: x.key })}>{x.emoji} {x.label}</button>)}
-    </div>
-  )
+  const { k, tabs } = useClassTabs()
   if (k !== 'fx') return (
     <div className="page" style={{ maxWidth: 1080 }}>
       {tabs}
@@ -70,7 +65,7 @@ function FxConcierge({ tabs }: { tabs: React.ReactNode }) {
   const a = useMemo(() => {
     if (!asked) return null
     const q = quotes?.[asked.ccy]
-    const s = pick(heat, asked.profile, asked.ccy, asked.freq) ?? pick(heat, asked.profile, asked.ccy, 'daily')
+    const s = pick(heat, asked.profile, asked.ccy, asked.freq)
     const g = signal(s?.heat_x ?? 50)
     const p = PROFILES.find((x) => x.key === asked.profile)!
     const brl = asked.amount * (q?.bid ?? 0)

@@ -16,9 +16,21 @@ const KEY = 'treend-v2-lang'
 const EVT = 'treend-v2-lang'
 const D = { ...DICT, ...CAFE } as Record<string, { en: string; es: string }>
 
+/** The browser's preferred language, when it is one we speak. Used only on a first visit:
+ *  once the picker is used, the stored choice wins. Read from the browser, not from the IP:
+ *  the country does not say which language the person reads, and this needs no network call. */
+const fromBrowser = (): Lang | null => {
+  try {
+    for (const t of navigator.languages?.length ? navigator.languages : [navigator.language]) {
+      const l = String(t).toLowerCase().slice(0, 2)
+      if (l === 'pt' || l === 'en' || l === 'es') return l as Lang
+    }
+  } catch { /* ignore */ }
+  return null
+}
 export const getLang = (): Lang => {
-  try { const v = localStorage.getItem(KEY); if (v === 'en' || v === 'es') return v } catch { /* ignore */ }
-  return 'pt'
+  try { const v = localStorage.getItem(KEY); if (v === 'pt' || v === 'en' || v === 'es') return v } catch { /* ignore */ }
+  return fromBrowser() ?? 'pt'
 }
 export const setLang = (l: Lang) => {
   try { localStorage.setItem(KEY, l) } catch { /* ignore */ }

@@ -78,3 +78,10 @@ A tabela precisa existir no backend (Lovable Cloud). Prompt para o Lovable:
 
 Arquivos em `brand/`: `treend-icon-512.png` (ícone) e `treend-logo-horizontal.png` (logo).
 Stripe Dashboard → Configurações → Marca (Branding) → enviar ícone e logo → Salvar.
+
+## Analytics do site (Admin → Comercial → Analytics do site)
+
+As páginas de treend.com.br registram cada visita na tabela `page_views` com o snippet `treend-landing/treend-analytics.js`
+(sem cookies; visitante = id anônimo no navegador; ignora robôs e "Do Not Track"). Para ativar:
+1. Crie a tabela no Lovable (o prompt está no próprio Admin, botão "Copiar prompt para o Lovable").
+2. Inclua o snippet antes de `</body>` em cada página publicada (já incluído nas landings v2, v3 e v4).

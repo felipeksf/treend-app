@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
+import { Link } from 'react-router-dom'
+import { CLASSES } from '../lib/classes'
+import { useClassTabs } from '../components/ClassTabs'
 import AssetSimulator from '../components/AssetSimulator'
 import { FlaskConical, ArrowRight, Save } from 'lucide-react'
 import { useQuotes } from '../lib/rates'
@@ -24,13 +25,7 @@ const PERIODS = [
 ]
 
 export default function Simulator() {
-  const [params, setParams] = useSearchParams()
-  const k = ((params.get('c') as ClassKey) in CLASSES ? params.get('c') : 'fx') as ClassKey
-  const tabs = (
-    <div className="class-switch heat-switch" role="tablist" aria-label="Classe de ativo">
-      {CLASS_LIST.map((x) => <button key={x.key} role="tab" aria-selected={k === x.key} className={k === x.key ? 'on' : ''} onClick={() => setParams(x.key === 'fx' ? {} : { c: x.key })}>{x.emoji} {x.label}</button>)}
-    </div>
-  )
+  const { k, tabs } = useClassTabs()
   if (k !== 'fx') return (
     <div className="page">
       {tabs}

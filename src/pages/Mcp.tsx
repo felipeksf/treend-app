@@ -9,6 +9,7 @@ import Select from '../components/Select'
 import McpConnect, { AiLabel } from '../components/McpConnect'
 const AI_ID: Record<string, string> = { ChatGPT: 'chatgpt', Claude: 'claude', Gemini: 'gemini', Grok: 'grok', 'Agente próprio': 'agents' }
 import { dateBR } from '../lib/format'
+import { useFxMode } from '../lib/fxMode'
 
 const ASSISTANTS = ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Agente próprio']
 const EXAMPLES = [
@@ -16,11 +17,18 @@ const EXAMPLES = [
   { q: 'Analise o HGLG11 considerando o P/VP.', a: 'O fundo está com P/VP de 0,96 e o índice Treend em zona neutra no diário e no semanal: cota levemente descontada, sem assimetria forte no momento.' },
   { q: 'Como está o Bitcoin em todos os tempos gráficos?', a: 'O Bitcoin aparece neutro no diário e no semanal, com o 4 horas mais pressionado. Veja a melhor janela antes de decidir.' },
 ]
+const FX_EXAMPLES = [
+  { q: 'Sou importador e preciso pagar US$ 80 mil até o fim do mês. Fecho agora?', a: 'No perfil Importador, o score do dólar está na zona neutra no diário e mais favorável na janela mensal: a leitura sugere escalonar o fechamento em vez de levar tudo de uma vez.' },
+  { q: 'Quais as zonas de preço do euro na janela semanal?', a: 'As zonas projetadas do euro saem do score por perfil e frequência: cada zona traz o preço de referência para compra e para venda naquela janela.' },
+  { q: 'Como está o dólar, o euro e a libra hoje?', a: 'A leitura de câmbio compara as moedas por janela de operação e aponta qual está mais favorável para o seu perfil neste momento.' },
+]
 const TITLE = 'Solicitação de acesso ao Treend MCP'
 
 /** MCP access requests go through support_tickets, so the team sees them in Admin → Suporte and the user gets the e-mail confirmation. */
 export default function Mcp() {
   const { session } = useAuth()
+  const [fxOnly] = useFxMode()
+  const examples = fxOnly ? FX_EXAMPLES : EXAMPLES
   const qc = useQueryClient()
   const [ex, setEx] = useState(0)
   const [form, setForm] = useState({ assistant: 'Claude', company: '', use: '', size: '1-5' })
@@ -48,7 +56,7 @@ export default function Mcp() {
 
   return (
     <div className="page">
-      <PageHeader title="A Treend dentro da" accent="sua inteligência artificial." sub="Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte o índice Treend de qualquer ativo — Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs — direto na conversa." />
+      <PageHeader title="A Treend dentro da" accent="sua inteligência artificial." sub={fxOnly ? 'Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte os scores de câmbio, as zonas de preço por perfil e o concierge da sua operação direto na conversa.' : 'Conecte a Treend ao ChatGPT, Claude, Gemini, Grok ou ao seu agente via MCP e consulte o índice Treend de qualquer ativo — Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs — direto na conversa.'} />
 
       <div className="grid g-main" style={{ alignItems: 'start', marginBottom: 16 }}>
         <div className="card mcp-hero">
@@ -58,10 +66,10 @@ export default function Mcp() {
               <ArrowRight size={16} className="faint" />
               <span className="pill tone" style={{ ['--c' as string]: 'var(--brand)' }}><Plug size={12} /> Treend MCP</span>
             </div>
-            <Seg value={String(ex)} onChange={(v) => setEx(+v)} options={EXAMPLES.map((_, i) => ({ value: String(i), label: `Exemplo ${i + 1}` }))} />
+            <Seg value={String(ex)} onChange={(v) => setEx(+v)} options={examples.map((_, i) => ({ value: String(i), label: `Exemplo ${i + 1}` }))} />
             <div className="chat-demo">
-              <div className="bubble-q">{EXAMPLES[ex].q}</div>
-              <div className="bubble-a"><span className="tiny" style={{ color: 'var(--brand)', fontWeight: 600 }}><Sparkles size={12} /> Contexto via Treend MCP</span><p>{EXAMPLES[ex].a}</p></div>
+              <div className="bubble-q">{examples[ex].q}</div>
+              <div className="bubble-a"><span className="tiny" style={{ color: 'var(--brand)', fontWeight: 600 }}><Sparkles size={12} /> Contexto via Treend MCP</span><p>{examples[ex].a}</p></div>
             </div>
             <div className="tiny faint">Demonstração ilustrativa. Não representa uma consulta ao vivo nem recomendação financeira.</div>
           </div>
@@ -93,7 +101,7 @@ export default function Mcp() {
       <div className="grid g-3" style={{ marginBottom: 16 }}>
         {[
           { i: Plug, t: 'Conecte', d: 'Seu time e a Treend configuram o assistente ou agente compatível com MCP.' },
-          { i: MessageSquareText, t: 'Pergunte', d: 'Peça o índice de qualquer ativo, rankings do índice Treend e visões gerais de mercado em linguagem natural.' },
+          { i: MessageSquareText, t: 'Pergunte', d: fxOnly ? 'Peça o score da moeda, as zonas de preço por perfil e a leitura da sua operação em linguagem natural.' : 'Peça o índice de qualquer ativo, rankings do índice Treend e visões gerais de mercado em linguagem natural.' },
           { i: LineChart, t: 'Decida', d: 'Leve o contexto Treend para o financeiro, a tesouraria e o comércio exterior.' },
         ].map((s, n) => (
           <div key={s.t} className="card pad stack gap-8">

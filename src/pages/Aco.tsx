@@ -1,0 +1,148 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useQuery } from '@tanstack/react-query'
+import { BellRing, Factory, Zap } from 'lucide-react'
+import { scanSteel, STEEL_GROUPS, type SteelGroup, type SteelRow } from '../lib/steel'
+import { isSteelNews } from '../lib/coffeeMode'
+import { priceDigits } from '../lib/classes'
+import { zoneOf } from '../lib/market'
+import { useQuotes } from '../lib/rates'
+import { num, timeAgo } from '../lib/format'
+import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
+import AssetAlertModal from '../components/AssetAlertModal'
+import Gate from '../components/Gate'
+import { useNewsFeed } from './Dashboard'
+import { openAsset } from './Mercado'
+
+/* Painel do aço — metalurgia e siderurgia: matérias-primas, aço, metais, siderúrgicas e o câmbio que
+ * define o poder de compra (importador) e de venda (exportador) do setor. */
+
+type Side = 'buy' | 'sell'
+const TFS = [['h1', 'Última hora'], ['h4', '1x ao dia'], ['d1', '1x na semana'], ['w1', '2x no mês'], ['m1', '1x ao mês']] as const
+const idx = (r: { scores: { frequency: string; heat_x: number }[] }, f: string) => r.scores.find((s) => s.frequency === f)?.heat_x ?? null
+const flip = (list: SteelRow[] | undefined, side: Side) => (side === 'buy' || !list ? list : list.map((r) => ({ ...r, scores: r.scores.map((x) => ({ ...x, heat_x: 100 - x.heat_x })) })))
+const zoneFor = (v: number | null, side: Side) => {
+  const z = zoneOf(v)
+  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Ótimo para vender' : v >= 60 ? 'Bom para vender' : v >= 45 ? 'Neutro para vender' : 'Ruim para vender' }
+}
+const pct = (v: number | null) => (v == null ? '—' : <span style={{ color: v >= 0 ? 'var(--up)' : 'var(--down)' }}>{v >= 0 ? '+' : ''}{num(v, 1)}%</span>)
+// Headline cards: the references that set the price of steel and the exchange rate of the sector.
+const KEY = ['SGX:FEF1!', 'BMFBOVESPA:WDO1!', 'COMEX:HRC1!', 'COMEX:HG1!', 'COMEX:ALI1!', 'FX_IDC:USDBRL', 'BMFBOVESPA:GGBR4', 'BMFBOVESPA:VALE3', 'BMFBOVESPA:USIM5', 'NYSE:NUE', 'FX_IDC:USDCNY']
+
+export default function Aco() {
+  return (
+    <div className="page">
+      <PageHeader eyebrow={<><Factory size={13} /> Modo aço</>} title="Metalurgia e siderurgia," accent="do minério ao câmbio." sub="Minério de ferro, aço, metais, siderúrgicas e as moedas que definem o poder de compra e de venda do setor, com o índice Treend em cada frequência de operação." />
+      <Gate what="o mercado do aço"><Board /></Gate>
+    </div>
+  )
+}
+
+function Board() {
+  const nav = useNavigate()
+  const { data: raw, isLoading, error, refetch, dataUpdatedAt } = useQuery({ queryKey: ['steel'], queryFn: ({ signal }) => scanSteel(signal), staleTime: 60_000, refetchInterval: 2 * 60_000 })
+  const { data: quotes } = useQuotes()
+  const usd = quotes?.USD?.bid ?? null
+  const [side, setSide] = useState<Side>('buy')
+  const [g, setG] = useState<SteelGroup>('fut')
+  const [radar, setRadar] = useState<SteelRow | null>(null)
+  const data = useMemo(() => flip(raw, side), [raw, side])
+
+  if (isLoading) return <Skel h={420} />
+  if (error || !data?.length) return <div className="card pad">Não foi possível carregar os ativos do aço agora. <button className="btn sm" onClick={() => refetch()}>Tentar de novo</button></div>
+
+  const cards = KEY.map((s) => data.find((r) => r.symbol === s)).filter((r): r is SteelRow => !!r).slice(0, 5)
+  const groups = STEEL_GROUPS.filter((x) => data.some((r) => r.group === x.key))
+  const group = groups.find((x) => x.key === g) ?? groups[0]
+  const rows = data.filter((r) => r.group === group.key)
+  const brlOf = (r: SteelRow) => (r.cur === 'USD' && r.price != null && usd ? r.price * usd : null)
+
+  return (
+    <>
+      <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
+        <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
+        <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média, bom para comprar (visão do importador e do comprador de insumos).' : 'Índice alto = preço esticado, bom para vender (visão do exportador e da siderúrgica).'}</span>
+      </div>
+      <div className="row between wrap small muted" style={{ gap: 8, marginBottom: 12 }}>
+        <span>Dólar usado na conversão: <b className="mono">{usd ? `R$ ${num(usd, 4)}` : '—'}</b></span>
+        <span className="tiny faint">Atualizado há {timeAgo(new Date(dataUpdatedAt).toISOString())}</span>
+      </div>
+
+      <div className="cafe-grid">
+        {cards.map((c) => {
+          const i = idx(c, 'd1'), z = zoneFor(i, side), brl = brlOf(c)
+          return (
+            <div key={c.symbol} className="card pad cafe-card">
+              <div className="row between cafe-head" style={{ alignItems: 'flex-start' }}>
+                <div style={{ minWidth: 0 }}><b className="cafe-name" title={c.name}>{c.name}</b><div className="tiny faint cafe-note" title={c.note}>{c.ticker} · {c.note}</div></div>
+                {c.change_pct != null && <Delta v={c.change_pct} />}
+              </div>
+              <div>
+                <div className="cafe-px">{num(c.price ?? 0, priceDigits(c.price))} <small>{c.cur}</small></div>
+                {brl != null && <div className="small muted">R$ {num(brl, 2)}</div>}
+              </div>
+              <div style={{ display: 'grid', placeItems: 'center' }}><Gauge value={i ?? 0} color={z.c} size={140} label="ÍNDICE · 1X NA SEMANA" /></div>
+              <div style={{ textAlign: 'center', color: z.c, fontWeight: 600 }}>{z.label}</div>
+              <div className="cafe-tfs">{TFS.map(([k, l]) => { const v = idx(c, k); return <span key={k} style={{ color: zoneOf(v).c }}><i>{l}</i><b>{v != null ? Math.round(v) : '—'}</b></span> })}</div>
+              <div className="row gap-8">
+                <button className="btn sm" onClick={() => setRadar(c)}><BellRing /> Radar</button>
+                <button className="btn sm primary" style={{ flex: 1 }} onClick={() => openAsset(nav, c, 'commod')}>Analisar</button>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="card" style={{ marginTop: 16 }}>
+        <div className="card-h row between wrap" style={{ gap: 12 }}>
+          <h3>Ativos do aço<Hint text={group.hint} /></h3>
+          <Seg value={group.key} onChange={setG} options={groups.map((x) => ({ value: x.key, label: x.label }))} />
+        </div>
+        <div style={{ overflowX: 'auto' }}>
+          <table className="cafe-table">
+            <thead><tr><th>Ativo</th><th>Preço</th><th>Dia</th><th>Semana</th><th>Mês</th><th>12 meses</th>{TFS.map(([k, l]) => <th key={k}>{l}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r) => {
+                const brl = brlOf(r)
+                return (
+                  <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod')}>
+                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod') }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
+                    <td className="mono">{r.cur ? `${r.cur} ` : ''}{num(r.price ?? 0, priceDigits(r.price))}{brl != null && <div className="tiny faint">R$ {num(brl, 2)}</div>}{r.cur === 'BRL' && r.price != null && usd ? <div className="tiny faint">US$ {num(r.price / usd, 2)}</div> : null}</td>
+                    <td>{r.change_pct != null ? <Delta v={r.change_pct} /> : '—'}</td>
+                    <td className="mono">{pct(r.perf.w)}</td>
+                    <td className="mono">{pct(r.perf.m)}</td>
+                    <td className="mono">{pct(r.perf.y)}</td>
+                    {TFS.map(([k]) => { const v = idx(r, k); return <td key={k} className="mono" style={{ color: zoneOf(v).c }}>{v != null ? Math.round(v) : '—'}</td> })}
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <Headlines />
+      {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={idx(radar, 'd1')} onClose={() => setRadar(null)} />}
+    </>
+  )
+}
+
+function Headlines() {
+  const { data } = useNewsFeed()
+  const news = useMemo(() => (data?.news ?? []).filter((n) => isSteelNews(n.title)).slice(0, 8), [data])
+  return (
+    <div className="card" style={{ marginTop: 16 }}>
+      <div className="card-h"><h3>Manchetes do aço e dos metais</h3></div>
+      {!news.length && <div className="list-row small faint">Sem manchetes recentes deste mercado.</div>}
+      {news.map((n) => (
+        <a key={n.link} href={n.link} target="_blank" rel="noreferrer" className="list-row" style={{ alignItems: 'flex-start' }}>
+          <Zap size={14} style={{ color: 'var(--brand)', marginTop: 3, flex: 'none' }} />
+          <div style={{ minWidth: 0 }}>
+            <div data-no-tr style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.4 }}>{n.title}</div>
+            <div className="tiny faint" style={{ marginTop: 4 }}>{n.source} · {timeAgo(new Date(n.pubDate).toISOString())}</div>
+          </div>
+        </a>
+      ))}
+    </div>
+  )
+}

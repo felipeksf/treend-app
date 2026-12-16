@@ -51,7 +51,7 @@ export default function AlertModal({ currency, frequency = 'daily', profile, onC
         <div>
           <h3 style={{ margin: 0 }}>Radar · {form.currency}</h3>
           <div className="small muted">
-            {q ? <>R$ {num(q.bid, 4)} · </> : null}índice atual <b style={{ color: sg.color }}>{s ? Math.round(s.heat_x) : '—'}</b> ({sg.label.toLowerCase()})
+            {q ? <>R$ {num(q.bid, 4)} · </> : null}índice atual <b style={{ color: sg.color }}>{s ? Math.round(s.heat_x) : '—'}</b> ({s ? sg.label.toLowerCase() : 'sem dados'})
           </div>
         </div>
       </div>

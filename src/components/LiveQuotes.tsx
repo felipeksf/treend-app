@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useQuotes } from '../lib/rates'
 import { CLASSES, CLASS_LIST, priceDigits, useClassScan, type ClassKey } from '../lib/classes'
 import { num } from '../lib/format'
+import { useFxMode } from '../lib/fxMode'
 
 /** Live quotes for the navy panels (login, offer): pick an asset class, see a few of its assets in real time. */
 const FX = ['USD', 'EUR', 'GBP', 'CNY', 'USDT', 'BTC']
@@ -29,13 +30,17 @@ function ClassRow({ k }: { k: ClassKey }) {
 }
 
 export default function LiveQuotes() {
-  const [k, setK] = useState<ClassKey>('fx')
+  const [kState, setK] = useState<ClassKey>('fx')
+  const [fxOnly] = useFxMode()
+  const k: ClassKey = fxOnly ? 'fx' : kState
   const { data: q } = useQuotes()
   return (
     <div className="lq">
-      <div className="lq-tabs" role="tablist">
-        {ORDER.map((c) => { const x = CLASS_LIST.find((y) => y.key === c)!; return <button key={c} role="tab" aria-selected={k === c} className={k === c ? 'on' : ''} onClick={() => setK(c)}>{x.emoji} {x.label}</button> })}
-      </div>
+      {!fxOnly && (
+        <div className="lq-tabs" role="tablist">
+          {ORDER.map((c) => { const x = CLASS_LIST.find((y) => y.key === c)!; return <button key={c} role="tab" aria-selected={k === c} className={k === c ? 'on' : ''} onClick={() => setK(c)}>{x.emoji} {x.label}</button> })}
+        </div>
+      )}
       {k === 'fx' ? (
         <div className="login-quotes">
           {FX.map((c) => (q?.[c] ? <Item key={c} label={q[c].short} price={`${q[c].prefix} ${num(q[c].bid, c === 'BTC' ? 0 : 4)}`} change={q[c].pctChange} /> : null))}

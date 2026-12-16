@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowUpRight, BookOpenText, ExternalLink, LayoutGrid, List, Maximize2, Minimize2, Moon, Newspaper, Rows3, Search, Square, Sun, X } from 'lucide-react'
+import { ArrowUpRight, BookOpenText, ExternalLink, LayoutGrid, List, Maximize2, Minimize2, Moon, Newspaper, Rows3, Search, Sun, X } from 'lucide-react'
 import SummarySheet from '../components/SummarySheet'
 import { Magazine } from '../components/AssetNews'
 import NewsFeed from '../components/NewsFeed'
@@ -13,7 +13,8 @@ import AssetNews from '../components/AssetNews'
 import { useAssetNewsStore } from '../lib/assetNews'
 import { CLASSES, type ClassKey } from '../lib/classes'
 import { clsOf, type Asset } from '../lib/market'
-import { isCoffeeNews, useCoffee } from '../lib/coffeeMode'
+import { isCoffeeNews, isSteelNews, useCoffee, useSteel } from '../lib/coffeeMode'
+import { isFxMode, useFxMode } from '../lib/fxMode'
 
 /* Notícias — editorial, newsletter-style edition of the headlines that move every market. */
 
@@ -49,13 +50,16 @@ const fb = (n: NewsItem) => { const s = n as Story; return { logo: LOGO(s.cls ==
 export default function News() {
   const nav = useNavigate()
   const [coffee] = useCoffee()
+  const [steel] = useSteel()
   const { data: feed, isLoading } = useNewsFeed()
   const { data: store } = useAssetNewsStore()
-  const [tab, setTab] = useState<Tab>('all')
+  const [fxOnly] = useFxMode()
+  const [tabState, setTab] = useState<Tab>(() => (isFxMode() ? 'fx' : 'all'))
+  const tab: Tab = fxOnly ? 'fx' : tabState
   const [fx, setFx] = useState('all')
   const [q, setQ] = useState('')
   // page-only theme (Claro / Escuro / Branco), restored when leaving the page
-  const [ntheme, setNthemeState] = useState<string>(() => { try { return document.documentElement.dataset.theme || 'light' } catch { return 'light' } })
+  const [ntheme, setNthemeState] = useState<string>(() => { try { return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'blue' } catch { return 'blue' } })
   const setNtheme = (t: string) => { setNthemeState(t); try { localStorage.setItem('treend-v2-theme', t) } catch { /* ignore */ } }
   useEffect(() => {
     const root = document.documentElement
@@ -86,9 +90,10 @@ export default function News() {
     const seen = new Set<string>()
     return out
       .filter((n) => !coffee || isCoffeeNews(n.title, n.cls === 'commod'))
+      .filter((n) => !steel || isSteelNews(n.title))
       .filter((n) => { const k = keyOf(clean(n.title)); if (seen.has(k)) return false; seen.add(k); return true })
       .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
-  }, [feed, store, coffee])
+  }, [feed, store, coffee, steel])
 
   const counts = useMemo(() => {
     const m: Record<string, number> = { all: stories.length }
@@ -110,7 +115,7 @@ export default function News() {
 
   return (
     <div className={`page tn ${reading ? 'reading' : ''} ${full ? 'tn-full' : ''}`} ref={pageRef}>
-      <PageHeader eyebrow={<><Newspaper size={13} /> Notícias</>} title="O que move o mercado," accent="agora." sub="Câmbio, ações da B3 e dos EUA, cripto, commodities e FIIs: as manchetes que importam, atualizadas continuamente e organizadas por mercado." />
+      <PageHeader eyebrow={<><Newspaper size={13} /> Notícias</>} title="O que move o mercado," accent="agora." sub={fxOnly ? 'Câmbio: as manchetes de dólar, euro, libra, yuan e iene que movem a sua operação, atualizadas continuamente.' : 'Câmbio, ações da B3 e dos EUA, cripto, commodities e FIIs: as manchetes que importam, atualizadas continuamente e organizadas por mercado.'} />
 
       <div className="tn-mast">
         <div>
@@ -128,12 +133,12 @@ export default function News() {
         <Seg value={view} onChange={setView} options={[{ value: 'edition', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><List size={14} /> Edição</span> }, { value: 'magazine', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><LayoutGrid size={14} /> Revista</span> }, { value: 'feed', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Rows3 size={14} /> Feed</span> }]} />
         </div>
         <div className="row gap-8 wrap tn-tools">
-          <Seg value={ntheme} onChange={setNtheme} options={[{ value: 'light', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Sun size={14} /> Claro</span> }, { value: 'dark', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Moon size={14} /> Escuro</span> }, { value: 'white', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Square size={14} /> Branco</span> }]} />
+          <Seg value={ntheme} onChange={setNtheme} options={[{ value: 'blue', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Sun size={14} /> Blue</span> }, { value: 'dark', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Moon size={14} /> Escuro</span> }]} />
           <button className={`btn sm ${reading ? 'primary' : ''}`} onClick={() => setReading(!reading)} title="Modo leitura: desfoca o resto da tela e destaca a notícia sob o cursor"><BookOpenText size={15} /> Modo leitura</button>
           <button className="btn sm" onClick={toggleFull} title={full ? 'Sair da tela cheia' : 'Tela cheia'}>{full ? <Minimize2 size={15} /> : <Maximize2 size={15} />} {full ? 'Sair' : 'Tela cheia'}</button>
         </div>
       </div>
-      <div className="tn-tabs" role="tablist">
+      <div className="tn-tabs" role="tablist" hidden={fxOnly}>
         {TABS.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'on' : ''} onClick={() => setTab(t.key)}>
             <span>{t.emoji}</span>{t.label}<b className="mono">{counts[t.key] ?? 0}</b>

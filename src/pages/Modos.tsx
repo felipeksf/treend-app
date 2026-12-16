@@ -1,3 +1,4 @@
+import { FxHeatmap } from './Heatmap'
 import Gate from '../components/Gate'
 import { Access } from './StocksInvest'
 import { useOverviewSearch } from '../components/OverviewSearch'
@@ -10,6 +11,7 @@ import { ArrowRight, Coins, Gauge, Grid3x3, TrendingDown, TrendingUp } from 'luc
 import DividendsBoard from '../components/DividendsBoard'
 import { CLASSES, CLASS_LIST, priceDigits, useClassScan, type ClassKey, type Row } from '../lib/classes'
 import { zoneOf } from '../lib/market'
+import { useFxMode } from '../lib/fxMode'
 import { Delta, Hint, PageHeader, Seg, Skel } from '../components/ui'
 import { num, timeAgo } from '../lib/format'
 import { useNewsFeed } from './Dashboard'
@@ -29,6 +31,8 @@ export const ART: Record<ClassKey, string> = {
 
 export default function Modos() {
   const { cls } = useParams()
+  const [fxOnly] = useFxMode()
+  if (fxOnly) return <Overview k="fx" />
   if (cls && cls in CLASSES) return <Overview k={cls as ClassKey} />
   return <Picker />
 }
@@ -36,7 +40,7 @@ export default function Modos() {
 function Picker() {
   const { favs, isFav, toggleFav, select } = useMarkets()
   const nav = useNavigate()
-  const open = (k: ClassKey) => { select(k); nav('/') }
+  const open = (k: ClassKey) => { select(k); nav(`/mercados/${k}`) }
   const star = (e: MouseEvent, k: ClassKey) => { e.preventDefault(); e.stopPropagation(); toggleFav(k) }
   const Card = ({ k }: { k: ClassKey }) => {
     const c = CLASSES[k]
@@ -110,6 +114,11 @@ function AssetRow({ r, k, right }: { r: Row; k: ClassKey; right: React.ReactNode
 }
 
 export function Overview({ k, embedded }: { k: ClassKey; embedded?: boolean }) {
+  if (k === 'fx') return <FxHeatmap />
+  return <AssetOverview k={k} embedded={embedded} />
+}
+
+function AssetOverview({ k, embedded }: { k: ClassKey; embedded?: boolean }) {
   const c = CLASSES[k]
   const nav = useNavigate()
   const { select } = useMarkets()
@@ -161,8 +170,8 @@ export function Overview({ k, embedded }: { k: ClassKey; embedded?: boolean }) {
 
       <div className="insights" style={{ marginBottom: 16 }}>
         <div className="ins"><span className="ins-k">Ativos monitorados</span><span className="ins-v">{isLoading ? '—' : num(s.total, 0)}</span><span className="ins-s">{c.desc}</span></div>
-        <div className="ins"><span className="ins-k">Em faixa abaixo da média<Hint text="Ativos com índice Treend diário de 70 ou mais." /></span><span className="ins-v up">{isLoading ? '—' : s.opp}</span><span className="ins-s">no tempo gráfico diário</span></div>
-        <div className="ins"><span className="ins-k">Esticados<Hint text="Ativos com índice Treend diário de 20 ou menos." /></span><span className="ins-v down">{isLoading ? '—' : s.stretched}</span><span className="ins-s">no tempo gráfico diário</span></div>
+        <div className="ins" role="button" style={{ cursor: 'pointer' }} title="Ver em Cenários" onClick={() => nav(`/cenarios?c=${k}&lado=comprar&f=opp`)}><span className="ins-k">Em faixa abaixo da média<Hint text="Ativos com índice Treend diário de 70 ou mais." /></span><span className="ins-v up">{isLoading ? '—' : s.opp}</span><span className="ins-s">no tempo gráfico diário</span></div>
+        <div className="ins" role="button" style={{ cursor: 'pointer' }} title="Ver em Cenários" onClick={() => nav(`/cenarios?c=${k}&lado=vender&f=str`)}><span className="ins-k">Esticados<Hint text="Ativos com índice Treend diário de 20 ou menos." /></span><span className="ins-v down">{isLoading ? '—' : s.stretched}</span><span className="ins-s">no tempo gráfico diário</span></div>
         <Link to={`/mercado?c=${k}`} className="ins ins-cta"><span className="ins-k">Analisar ativo</span><span className="ins-v">Buscar {c.short}</span><span className="ins-s">{num(s.breadth, 0)}% dos ativos em alta hoje</span><ArrowRight className="ins-go" /></Link>
       </div>
 

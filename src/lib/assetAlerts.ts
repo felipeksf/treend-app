@@ -1,9 +1,17 @@
+import { coffeeFrames } from './coffeeMode'
 import { useEffect, useState } from 'react'
 import { indexFromRsi } from './market'
+import { supabase } from './supabase'
 
 /* Radar for any asset of any class, on any timeframe.
    Alerts live in this browser; a watcher in the app shell checks them every 2 minutes against the
    market-data scanner and fires an in-app + browser notification when the target index is reached. */
+
+/** Quero comprar / Quero vender: a sell radar is stored with a negative target (no schema change). */
+export const alertSide = (a: { target: number }) => (a.target < 0 ? 'sell' : 'buy') as 'buy' | 'sell'
+export const alertGoal = (a: { target: number }) => Math.abs(a.target)
+export const sideIndex = (a: { target: number }, idx: number) => (a.target < 0 ? 100 - idx : idx)
+export const alertLabel = (a: { target: number }) => `${a.target < 0 ? 'Quero vender' : 'Quero comprar'} · meta ≥ ${Math.abs(a.target)}`
 
 export type AssetAlert = {
   id: string
@@ -13,20 +21,20 @@ export type AssetAlert = {
   logo?: string | null
   cls: string
   frame: string // h1 | h4 | d1 | w1 | m1
-  target: number // fire when index >= target
+  target: number // fire when index >= target; negative = Quero vender (fires when 100 − index >= |target|)
   notify: boolean
   createdAt: string
   lastFired?: string
   lastIndex?: number | null
 }
 
-export const ALERT_FRAMES = [
+export const ALERT_FRAMES = coffeeFrames([
   { key: 'h1', label: '1 hora', col: 'RSI|60' },
   { key: 'h4', label: '4 horas', col: 'RSI|240' },
   { key: 'd1', label: 'Diário', col: 'RSI' },
   { key: 'w1', label: 'Semanal', col: 'RSI|1W' },
   { key: 'm1', label: 'Mensal', col: 'RSI|1M' },
-]
+])
 
 const KEY = 'treend-v2-asset-alerts'
 const EVT = 'treend-v2-asset-alerts'
@@ -48,10 +56,39 @@ export const loadAlerts = (): AssetAlert[] => {
     return []
   }
 }
-export const saveAlerts = (a: AssetAlert[]) => {
-  try { localStorage.setItem(KEY, JSON.stringify(a)) } catch { /* ignore */ }
+const STAMP = 'treend-v2-asset-alerts-at'
+const writeLocal = (a: AssetAlert[], at: string) => {
+  try { localStorage.setItem(KEY, JSON.stringify(a)); localStorage.setItem(STAMP, at) } catch { /* ignore */ }
   window.dispatchEvent(new Event(EVT))
 }
+// Alerts are also kept on the signed-in account (auth user_metadata), so they survive cleared storage and other devices.
+const pushRemote = async (a: AssetAlert[], at: string) => {
+  const { data } = await supabase.auth.getSession()
+  if (!data.session) return
+  await supabase.auth.updateUser({ data: { treend_alerts: a, treend_alerts_at: at } }).catch(() => undefined)
+  // mirror into public.asset_alerts for reporting; failures never affect the user's alerts
+  const uid = data.session.user.id
+  try {
+    await supabase.from('asset_alerts').delete().eq('user_id', uid)
+    if (a.length) await supabase.from('asset_alerts').insert(a.map((x) => ({ user_id: uid, symbol: x.symbol, ticker: x.ticker, name: x.name, cls: x.cls, frame: x.frame, target: x.target, notify: x.notify, created_at: x.createdAt, last_fired: x.lastFired ?? null })))
+  } catch { /* table not available */ }
+}
+export const saveAlerts = (a: AssetAlert[]) => { const at = new Date().toISOString(); writeLocal(a, at); void pushRemote(a, at) }
+
+/** Reconcile the account copy with this browser: the newest edit wins; an empty browser never wipes the account. */
+export async function syncAlerts() {
+  const { data } = await supabase.auth.getUser()
+  const meta = data.user?.user_metadata ?? {}
+  const remote = (meta.treend_alerts ?? null) as AssetAlert[] | null
+  const rAt = (meta.treend_alerts_at as string) || ''
+  const local = loadAlerts()
+  let lAt = ''
+  try { lAt = localStorage.getItem(STAMP) || '' } catch { /* ignore */ }
+  if (!remote) { if (local.length) await pushRemote(local, lAt || new Date().toISOString()); return }
+  if (!local.length || rAt >= lAt) writeLocal(remote, rAt)
+  else await pushRemote(local, lAt)
+}
+supabase.auth.onAuthStateChange((e) => { if (e === 'SIGNED_IN' || e === 'INITIAL_SESSION') void syncAlerts() })
 export const addAlert = (a: Omit<AssetAlert, 'id' | 'createdAt'>) => saveAlerts([{ ...a, id: crypto.randomUUID(), createdAt: new Date().toISOString() }, ...loadAlerts()])
 export const removeAlert = (id: string) => saveAlerts(loadAlerts().filter((x) => x.id !== id))
 
@@ -70,7 +107,9 @@ export function useAssetAlerts() {
 export async function checkAlerts(): Promise<{ alert: AssetAlert; index: number }[]> {
   const list = loadAlerts()
   if (!list.length) return []
-  const symbols = [...new Set(list.map((a) => a.symbol))]
+  // FX alerts use radar_alerts with profile + frequency; never evaluate old generic FX alerts.
+  const symbols = [...new Set(list.filter(a => a.cls !== 'fx').map((a) => a.symbol))]
+  if (!symbols.length) return []
   const r = await fetch('https://scanner.tradingview.com/global/scan', {
     method: 'POST',
     headers: { 'content-type': 'text/plain;charset=UTF-8' },
@@ -84,14 +123,17 @@ export async function checkAlerts(): Promise<{ alert: AssetAlert; index: number 
   const next = list.map((a) => {
     const d = bySym.get(a.symbol)
     const i = ALERT_FRAMES.findIndex((f) => f.key === a.frame)
-    const idx = d && i >= 0 ? indexFromRsi(d[i] ?? null) : null
+    const raw = d && i >= 0 ? indexFromRsi(d[i] ?? null) : null
+    const idx = raw == null ? null : sideIndex(a, raw)
     const upd = { ...a, lastIndex: idx }
-    if (idx != null && idx >= a.target && a.lastFired !== today) {
+    if (idx != null && idx >= alertGoal(a) && a.lastFired !== today) {
       fired.push({ alert: a, index: idx })
       upd.lastFired = today
     }
     return upd
   })
-  saveAlerts(next)
+  // routine index refresh stays local; only a fired alert (lastFired) is worth syncing to the account
+  if (fired.length) saveAlerts(next)
+  else { let at = ''; try { at = localStorage.getItem(STAMP) || '' } catch { /* ignore */ } writeLocal(next, at) }
   return fired
 }

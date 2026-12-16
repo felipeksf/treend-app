@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { ArrowUpRight, LayoutGrid, List, Newspaper } from 'lucide-react'
+import { ArrowUpRight, LayoutGrid, List, Newspaper, Rows3 } from 'lucide-react'
 import { useAssetNews } from '../lib/assetNews'
 import type { Asset } from '../lib/market'
 import { timeAgo } from '../lib/format'
 import type { NewsItem } from '../pages/Dashboard'
 import { Empty, Hint, Seg, Skel } from './ui'
 import SummarySheet from './SummarySheet'
+import NewsFeed from './NewsFeed'
 
 const clean = (t: string) => t.replace(/ - [^-]+$/, '')
 
@@ -13,9 +14,10 @@ const clean = (t: string) => t.replace(/ - [^-]+$/, '')
 export default function AssetNews({ asset, title, compact = false }: { asset: Pick<Asset, 'symbol' | 'ticker' | 'name'> & { logo?: string | null }; title?: string; compact?: boolean }) {
   const { items, isLoading } = useAssetNews(asset)
   const [open, setOpen] = useState<NewsItem | null>(null)
-  const [view, setViewState] = useState<'list' | 'portal'>(() => { try { return (localStorage.getItem('treend-v2-news-view') as 'list' | 'portal') || 'list' } catch { return 'list' } })
-  const setView = (v: 'list' | 'portal') => { setViewState(v); try { localStorage.setItem('treend-v2-news-view', v) } catch { /* ignore */ } }
+  const [view, setViewState] = useState<'list' | 'portal' | 'feed'>(() => { try { return (localStorage.getItem('treend-v2-news-view') as 'list' | 'portal' | 'feed') || 'list' } catch { return 'list' } })
+  const setView = (v: 'list' | 'portal' | 'feed') => { setViewState(v); try { localStorage.setItem('treend-v2-news-view', v) } catch { /* ignore */ } }
   const [lead, ...rest] = items
+  const cover = () => ({ logo: (asset as { logo?: string | null }).logo ?? null, label: asset.ticker, kind: kindOf(asset.symbol) })
   return (
     <section className={`card tn tn-asset ${compact ? 'compact' : ''}`}>
       <div className="tn-asset-h">
@@ -23,12 +25,12 @@ export default function AssetNews({ asset, title, compact = false }: { asset: Pi
           <div className="tn-kicker">☕ {title ?? 'notícias sobre'} <span data-no-tr>{asset.ticker}</span><Hint text="Manchetes recentes que citam este ativo, reunidas de portais de notícias e atualizadas continuamente. As notícias são de terceiros e abrem no site de origem." /></div>
           {!compact && <div className="tn-asset-title" data-no-tr>{asset.name}</div>}
         </div>
-        {items.length > 0 && !compact && <Seg value={view} onChange={setView} options={[{ value: 'list', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><List size={14} /> Lista</span> }, { value: 'portal', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><LayoutGrid size={14} /> Revista</span> }]} />}
+        {items.length > 0 && !compact && <Seg value={view} onChange={setView} options={[{ value: 'list', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><List size={14} /> Lista</span> }, { value: 'portal', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><LayoutGrid size={14} /> Revista</span> }, { value: 'feed', label: <span style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><Rows3 size={14} /> Feed</span> }]} />}
         {items.length > 0 && <div className="tn-mast-stats"><span><b className="mono">{items.length}</b> manchetes</span>{!compact && <span><b className="mono">{Math.max(1, Math.round(items.length * 0.35))} min</b> de leitura</span>}</div>}
       </div>
       {isLoading ? <Skel h={160} /> : !items.length ? (
         <Empty icon={<Newspaper size={20} />} title="Sem notícias recentes sobre este ativo">Quando surgirem manchetes citando {asset.ticker}, elas aparecem aqui.</Empty>
-      ) : view === 'portal' && !compact ? <Magazine items={items} onSummary={setOpen} fallback={() => ({ logo: (asset as { logo?: string | null }).logo ?? null, label: asset.ticker, kind: kindOf(asset.symbol) })} /> : (
+      ) : view === 'portal' && !compact ? <Magazine items={items} onSummary={setOpen} fallback={cover} /> : view === 'feed' && !compact ? <NewsFeed items={items.slice(0, 20)} fallback={cover} /> : (
         <>
           <article className="tn-lead">
             <div className="tn-tag"><span data-no-tr>{lead.source}</span> · {timeAgo(lead.pubDate)}</div>

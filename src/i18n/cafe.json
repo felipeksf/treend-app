@@ -98,5 +98,257 @@
  "Sou cafeicultor e vou vender a safra em 2 meses. Travo o preço agora?": {
   "en": "I grow coffee and will sell my crop in 2 months. Do I lock the price now?",
   "es": "Soy caficultor y venderé la cosecha en 2 meses. ¿Fijo el precio ahora?"
+ },
+ "Ativos": {
+  "en": "Assets",
+  "es": "Activos"
+ },
+ "Telas": {
+  "en": "Screens",
+  "es": "Pantallas"
+ },
+ "MCP": {
+  "en": "MCP",
+  "es": "MCP"
+ },
+ "Menu": {
+  "en": "Menu",
+  "es": "Menú"
+ },
+ "Alertas automáticos de cenário": {
+  "en": "Automatic scenario alerts",
+  "es": "Alertas automáticas de escenario"
+ },
+ "Análise guiada da sua operação": {
+  "en": "Guided analysis of your operation",
+  "es": "Análisis guiado de tu operación"
+ },
+ "Bolhas do café": {
+  "en": "Coffee bubbles",
+  "es": "Burbujas del café"
+ },
+ "Calculadora do café": {
+  "en": "Coffee calculator",
+  "es": "Calculadora del café"
+ },
+ "Contratos de café em extremo para comprar ou vender": {
+  "en": "Coffee contracts at extremes to buy or sell",
+  "es": "Contratos de café en extremo para comprar o vender"
+ },
+ "Cotações, índices e contexto do dia": {
+  "en": "Quotes, indices and today's context",
+  "es": "Cotizaciones, índices y contexto del día"
+ },
+ "Custos, receita e margem por saca para exportador e importador": {
+  "en": "Costs, revenue and margin per bag for exporters and importers",
+  "es": "Costos, ingresos y margen por saco para exportador e importador"
+ },
+ "Deixe a plataforma focada só em câmbio": {
+  "en": "Keep the platform focused on FX only",
+  "es": "Deja la plataforma enfocada solo en cambio"
+ },
+ "Economia, spread e saúde da operação": {
+  "en": "Savings, spread and operation health",
+  "es": "Ahorro, spread y salud de la operación"
+ },
+ "Feed de câmbio em tempo real": {
+  "en": "Real-time FX feed",
+  "es": "Feed de cambio en tiempo real"
+ },
+ "Mapa do café": {
+  "en": "Coffee map",
+  "es": "Mapa del café"
+ },
+ "Quanto você perde sem inteligência": {
+  "en": "How much you lose without intelligence",
+  "es": "Cuánto pierdes sin inteligencia"
+ },
+ "Suas decisões e economia acumulada": {
+  "en": "Your decisions and accumulated savings",
+  "es": "Tus decisiones y ahorro acumulado"
+ },
+ "Visão geral e mapa só dos contratos de café": {
+  "en": "Overview and map of coffee contracts only",
+  "es": "Visión general y mapa solo de los contratos de café"
+ },
+ "Zonas de preço por perfil": {
+  "en": "Price zones by profile",
+  "es": "Zonas de precio por perfil"
+ },
+ "Índice de todas as moedas e janelas": {
+  "en": "Index for every currency and window",
+  "es": "Índice de todas las monedas y ventanas"
+ },
+ "Alternar entre modo blue e modo escuro": {
+  "en": "Switch between blue and dark mode",
+  "es": "Alternar entre modo azul y modo oscuro"
+ },
+ "Para onde vamos? Tente “dólar”, “tsla”, “Petrobras”, “radar”…": {
+  "en": "Where to? Try “dollar”, “tsla”, “Petrobras”, “radar”…",
+  "es": "¿A dónde vamos? Prueba “dólar”, “tsla”, “Petrobras”, “radar”…"
+ },
+ "Café": {
+  "en": "Coffee",
+  "es": "Café"
+ },
+ "Última hora": {
+  "en": "Last hour",
+  "es": "Última hora"
+ },
+ "1x ao dia": {
+  "en": "Once a day",
+  "es": "1 vez al día"
+ },
+ "1x na semana": {
+  "en": "Once a week",
+  "es": "1 vez por semana"
+ },
+ "2x no mês": {
+  "en": "Twice a month",
+  "es": "2 veces al mes"
+ },
+ "1x ao mês": {
+  "en": "Once a month",
+  "es": "1 vez al mes"
+ },
+ "Quero comprar": {
+  "en": "I want to buy",
+  "es": "Quiero comprar"
+ },
+ "Quero vender": {
+  "en": "I want to sell",
+  "es": "Quiero vender"
+ },
+ "Ótimo para vender": {
+  "en": "Great to sell",
+  "es": "Excelente para vender"
+ },
+ "Bom para vender": {
+  "en": "Good to sell",
+  "es": "Bueno para vender"
+ },
+ "Neutro para vender": {
+  "en": "Neutral to sell",
+  "es": "Neutral para vender"
+ },
+ "Ruim para vender": {
+  "en": "Poor to sell",
+  "es": "Malo para vender"
+ },
+ "Índice alto = preço abaixo da média, bom para comprar (visão do importador).": {
+  "en": "High index = price below average, good to buy (importer view).",
+  "es": "Índice alto = precio por debajo del promedio, bueno para comprar (visión del importador)."
+ },
+ "Índice alto = preço esticado, bom para vender (visão do exportador e do produtor).": {
+  "en": "High index = stretched price, good to sell (exporter and producer view).",
+  "es": "Índice alto = precio estirado, bueno para vender (visión del exportador y del productor)."
+ },
+ "Modo aço": {
+  "en": "Steel mode",
+  "es": "Modo acero"
+ },
+ "Aço": {
+  "en": "Steel",
+  "es": "Acero"
+ },
+ "Painel do aço": {
+  "en": "Steel dashboard",
+  "es": "Panel del acero"
+ },
+ "Calculadora do aço": {
+  "en": "Steel calculator",
+  "es": "Calculadora del acero"
+ },
+ "Bolhas do aço": {
+  "en": "Steel bubbles",
+  "es": "Burbujas del acero"
+ },
+ "Mapa do aço": {
+  "en": "Steel map",
+  "es": "Mapa del acero"
+ },
+ "Minério, aço, metais, siderúrgicas e câmbio do setor": {
+  "en": "Iron ore, steel, metals, steelmakers and the sector's FX",
+  "es": "Mineral, acero, metales, siderúrgicas y cambio del sector"
+ },
+ "Custos, receita e margem por tonelada para exportador e importador": {
+  "en": "Costs, revenue and margin per tonne for exporters and importers",
+  "es": "Costos, ingresos y margen por tonelada para exportador e importador"
+ },
+ "Ativos do aço em extremo para comprar ou vender": {
+  "en": "Steel assets at extremes to buy or sell",
+  "es": "Activos del acero en extremo para comprar o vender"
+ },
+ "Visão geral e mapa só dos ativos do aço": {
+  "en": "Overview and map of steel assets only",
+  "es": "Visión general y mapa solo de los activos del acero"
+ },
+ "Metalurgia e siderurgia,": {
+  "en": "Metallurgy and steelmaking,",
+  "es": "Metalurgia y siderurgia,"
+ },
+ "do minério ao câmbio.": {
+  "en": "from ore to FX.",
+  "es": "del mineral al cambio."
+ },
+ "Ativos do aço": {
+  "en": "Steel assets",
+  "es": "Activos del acero"
+ },
+ "Manchetes do aço e dos metais": {
+  "en": "Steel and metals headlines",
+  "es": "Titulares del acero y los metales"
+ },
+ "Matérias-primas e aço": {
+  "en": "Raw materials and steel",
+  "es": "Materias primas y acero"
+ },
+ "Metais não ferrosos": {
+  "en": "Non-ferrous metals",
+  "es": "Metales no ferrosos"
+ },
+ "Siderurgia e mineração Brasil": {
+  "en": "Brazil steel and mining",
+  "es": "Siderurgia y minería Brasil"
+ },
+ "Siderúrgicas globais": {
+  "en": "Global steelmakers",
+  "es": "Siderúrgicas globales"
+ },
+ "ETFs do setor": {
+  "en": "Sector ETFs",
+  "es": "ETFs del sector"
+ },
+ "Câmbio do aço": {
+  "en": "Steel FX",
+  "es": "Cambio del acero"
+ },
+ "Qual ativo do aço deseja analisar?": {
+  "en": "Which steel asset do you want to analyze?",
+  "es": "¿Qué activo del acero deseas analizar?"
+ },
+ "Calculadora do aço,": {
+  "en": "Steel calculator,",
+  "es": "Calculadora del acero,"
+ },
+ "tonelada a tonelada.": {
+  "en": "tonne by tonne.",
+  "es": "tonelada a tonelada."
+ },
+ "Dólar e juros futuros (B3)": {
+  "en": "Dollar and rate futures (B3)",
+  "es": "Dólar y tasas futuras (B3)"
+ },
+ "Seu objetivo": {
+  "en": "Your goal",
+  "es": "Tu objetivo"
+ },
+ "Avise quando o índice de compra chegar a": {
+  "en": "Alert me when the buy index reaches",
+  "es": "Avísame cuando el índice de compra llegue a"
+ },
+ "Avise quando o índice de venda chegar a": {
+  "en": "Alert me when the sell index reaches",
+  "es": "Avísame cuando el índice de venta llegue a"
  }
 }

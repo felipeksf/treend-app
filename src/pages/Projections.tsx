@@ -1,5 +1,5 @@
-import AssetProjections, { ViewSwitch, useProjView } from '../components/AssetProjections'
-import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
+import AssetProjections from '../components/AssetProjections'
+import { useClassTabs } from '../components/ClassTabs'
 import { useSearchParams, Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { Bell, Info, TrendingDown, TrendingUp } from 'lucide-react'
@@ -17,13 +17,7 @@ type Proj = { id: string; profile_type: string; currency: string; frequency: str
 const BUYERS = new Set(['importador', 'agente_turismo', 'importador_usdt'])
 
 export default function Projections() {
-  const [params0, setParams0] = useSearchParams()
-  const k = ((params0.get('c') as ClassKey) in CLASSES ? params0.get('c') : 'fx') as ClassKey
-  const tabs = (
-    <div className="class-switch heat-switch" role="tablist" aria-label="Classe de ativo">
-      {CLASS_LIST.map((x) => <button key={x.key} role="tab" aria-selected={k === x.key} className={k === x.key ? 'on' : ''} onClick={() => setParams0(x.key === 'fx' ? {} : { c: x.key })}>{x.emoji} {x.label}</button>)}
-    </div>
-  )
+  const { k, tabs } = useClassTabs()
   if (k !== 'fx') return (
     <div className="page">
       {tabs}
@@ -35,10 +29,9 @@ export default function Projections() {
 }
 
 function FxProjections({ tabs }: { tabs: React.ReactNode }) {
-  const [view, setView] = useProjView()
   const [params, setParams] = useSearchParams()
   const ccy = params.get('ccy') && (CURRENCIES as readonly string[]).includes(params.get('ccy')!) ? params.get('ccy')! : 'USD'
-  const freq = params.get('f') || 'daily'
+  const freq = FREQUENCIES.find(f => f.key === params.get('f'))?.key ?? 'daily'
   const set = (k: string, v: string) => { const n = new URLSearchParams(params); n.set(k, v); setParams(n, { replace: true }) }
   const { session } = useAuth()
   const { data: quotes } = useQuotes()
@@ -68,10 +61,10 @@ function FxProjections({ tabs }: { tabs: React.ReactNode }) {
         actions={<Link to="/radar" className="btn btn-alert"><Bell /> Criar alerta</Link>}
       />
 
-      {view === 'list' ? <Gate what="as projeções de preço"><AssetProjections cls="fx" onView={setView} /></Gate> : (<>
+      {(<>
       <div className="row between wrap" style={{ marginBottom: 20, gap: 12 }}>
         <Seg value={ccy} onChange={(v) => set('ccy', v)} options={CURRENCIES.map((c) => ({ value: c, label: <>{quotes?.[c]?.flag} {c}</> }))} />
-        <div className="row gap-8 wrap"><Seg value={freq} onChange={(v) => set('f', v)} options={FREQUENCIES.map((f) => ({ value: f.key, label: f.label }))} /><ViewSwitch value={view} onChange={setView} /></div>
+        <div className="row gap-8 wrap"><Seg value={freq} onChange={(v) => set('f', v)} options={FREQUENCIES.map((f) => ({ value: f.key, label: f.label }))} /></div>
       </div>
 
       <Gate what="as projeções de preço">
