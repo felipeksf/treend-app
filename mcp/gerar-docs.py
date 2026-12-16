@@ -63,11 +63,11 @@ S=[
 ]
 URL='https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL'
 j=lambda o:json.dumps(o,ensure_ascii=False,indent=2)
-def code(t,l): return f'<div class="code"><div class="cap"><span>{l}</span><button type="button">Copiar</button></div><pre tabindex="0">{esc(t)}</pre></div>'
+def code(t,l): return f'<div class="code"><div class="cap"><span>{l}</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{esc(t)}</pre></div>'
 K={'r':'Consulta','w':'Altera a conta','d':'Altera ou exclui'}
 def tool(t,soon):
     sig=[]
-    h=f'<article class="tool" id="{t["name"]}"><h3><code>{t["name"]}</code><span class="tag {t["kind"]}">{K[t["kind"]]}</span>{"<span class=\'tag soon\'>Em implantação</span>" if soon else ""}</h3><p>{esc(t["desc"])}</p>'
+    h=f'<article class="tool" id="{t["name"]}"><h3><code>{t["name"]}</code><span class="tag {t["kind"]}">{K[t["kind"]]}</span>{"<span class=\'tag soon\'>Em implantação</span>" if soon else ""}</h3><div class="cols"><div class="txt"><p>{esc(t["desc"])}</p>'
     if t['params']:
         h+='<table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody>'
         for n,ty,rq,d,v,df in t['params']:
@@ -81,9 +81,12 @@ def tool(t,soon):
     else: h+='<p class="mut">Sem parâmetros.</p>'
     if t['note']: h+=f'<p class="note">{esc(t["note"])}</p>'
     h+=f'<p><b>Pergunte assim:</b> “{esc(t["ask"])}”</p><p><b>Retorno:</b> {esc(t["ret"])}</p>'
-    h+=code('{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",\n  "params": {\n    "name": "'+t["name"]+'",\n    "arguments": '+j(t["args"]).replace("\n","\n    ")+'\n  }\n}','Chamada')
+    h+='</div><div class="ex">'
+    call='{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",\n  "params": {\n    "name": "'+t["name"]+'",\n    "arguments": '+j(t["args"]).replace("\n","\n    ")+'\n  }\n}'
+    curl="curl -s -X POST "+URL+" \\\n  -H 'content-type: application/json' \\\n  -H 'accept: application/json, text/event-stream' \\\n  -d '"+call+"'"
+    h+=f'<div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{esc(call)}</pre><pre tabindex="0" hidden>{esc(curl)}</pre></div>'
     if t['resp']: h+=code(j(t['resp']),'Resposta (resumida)')
-    return h+'</article>'
+    return h+'</div></div></article>'
 live=sum(len(s[4]) for s in S if not s[3]); soon=sum(len(s[4]) for s in S if s[3])
 nav='<a href="#inicio">Início</a><a href="#conectar">Conectar</a><a href="#indice">Como ler o índice</a><a href="#erros">Erros e limites</a>'
 body=''
@@ -112,7 +115,7 @@ aside{{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid v
 aside input{{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--l);border-radius:8px;margin-bottom:12px;background:#fff;color:var(--t)}}
 nav a{{display:block;padding:5px 8px;border-radius:6px;color:var(--t2);text-decoration:none;font-size:14px;overflow-wrap:anywhere}}nav a:hover{{background:#e6edfb;color:var(--b)}}
 .grp{{font-size:14px;font-weight:700;margin:16px 8px 4px}}.grp i,.seg i{{font-weight:400;color:var(--t2)}}
-main{{max-width:860px;width:100%;padding:56px 40px 96px;margin:0 auto}}
+main{{max-width:1240px;width:100%;padding:56px 40px 96px}}#inicio,#conectar,#indice,#erros{{max-width:800px}}.cols{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start}}.ex{{position:sticky;top:20px;min-width:0}}.ex pre{{max-height:calc(60vh - 60px)}}.ex .code:first-child{{margin-top:8px}}.tabs{{display:flex;gap:4px}}.tabs button[aria-pressed=false]{{background:none;color:#a9bada}}.cap button:focus-visible{{outline-color:#9db6ff}}@media(max-width:1180px){{.cols{{display:block}}.ex{{position:static}}.ex pre{{max-height:none}}}}
 h1{{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}}h2{{font-size:28px;letter-spacing:-.02em;margin:72px 0 8px}}h3{{font-size:18px;margin:32px 0 8px}}
 .lead{{font-size:18px;color:var(--t2);max-width:60ch}}.mut,small{{color:var(--t2)}}small{{display:block;font-size:13px}}
 .btn{{display:inline-block;background:var(--b);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}}
@@ -126,16 +129,17 @@ table{{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}}th{{tex
 pre{{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}}
 @media(max-width:860px){{.wrap{{display:block}}aside{{position:static;height:auto;border:0;border-bottom:1px solid var(--l);padding:16px 20px}}nav{{max-height:220px;overflow:auto}}main{{padding:32px 20px 64px}}h1{{font-size:32px}}td:first-child{{width:42%}}.cap button{{min-height:36px}}}}
 @media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
-@media print{{aside,.btn,.cap button{{display:none!important}}.wrap{{display:block}}body{{font-size:11pt}}main{{padding:0;max-width:none}}h2{{margin-top:40px}}.tool{{margin-top:12px;padding-bottom:8px}}.tool h3{{margin-top:16px}}table{{margin:8px 0}}td,th{{padding:6px 10px 6px 0}}#conectar h2,#seg-mercado h2{{break-before:page;margin-top:0}}.tool p{{break-inside:avoid}}h2,h3{{break-after:avoid}}tr,.note{{break-inside:avoid}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}}.code{{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}}.tag{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{font-size:10.5pt}}}}
+@media print{{aside,.btn,.cap button{{display:none!important}}.cols{{display:block}}.ex{{position:static}}.ex pre{{max-height:none}}.tool .cap:has(.tabs)::before{{content:'Chamada'}}.wrap{{display:block}}body{{font-size:11pt}}main{{padding:0;max-width:none}}h2{{margin-top:40px}}.tool{{margin-top:12px;padding-bottom:8px}}.tool h3{{margin-top:16px}}table{{margin:8px 0}}td,th{{padding:6px 10px 6px 0}}#conectar h2,#seg-mercado h2{{break-before:page;margin-top:0}}.tool p{{break-inside:avoid}}h2,h3{{break-after:avoid}}tr,.note{{break-inside:avoid}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}}.code{{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}}.tag{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}table{{font-size:10.5pt}}}}
 </style></head><body><div class="wrap"><aside><a class="brand" href="/">Treend</a><input type="search" id="q" aria-label="Filtrar funções" placeholder="Filtrar funções"><nav aria-label="Documentação">{nav}</nav></aside>
 <main><section id="inicio"><h1>Documentação do MCP da Treend</h1><p class="lead">Conecte a Treend à sua IA e consulte preços, índices, projeções e alertas em linguagem natural.</p><p>São {live} funções disponíveis e {soon} em implantação, voltadas a café e aço.</p><p><a class="btn" href="/mcp-docs/treend-mcp.pdf">Baixar em PDF</a></p>
 <h3>Todas as funções</h3>{idx}</section>
 <section id="conectar"><h2>Conectar</h2><p>O acesso usa um link pessoal, enviado por e-mail depois da aprovação. <a href="https://novo.treend.com.br/mcp">Solicite o seu na plataforma</a>.</p><p class="note"><b>Trate o link como uma senha.</b> Quem tiver o link consulta e altera seus ativos, alertas, radares e histórico. Não compartilhe nem publique.</p>{code(URL,'Endereço')}{conn}</section>
-<section id="indice"><h2>Como ler o índice</h2><p>O índice Treend vai de 0 a 100. Quanto maior, mais descontado está o preço em relação ao próprio comportamento recente.</p><table><thead><tr><th>Índice</th><th>Zona</th></tr></thead><tbody><tr><td>90 ou mais</td><td>Oportunidade forte</td></tr><tr><td>70 a 89</td><td>Oportunidade</td></tr><tr><td>45 a 69</td><td>Neutro</td></tr><tr><td>21 a 44</td><td>Atenção</td></tr><tr><td>20 ou menos</td><td>Esticado</td></tr></tbody></table><p>Nos FIIs, a leitura cruza o índice com o P/VP.</p></section>
+<section id="indice"><h2>Como ler o índice</h2><p>O índice Treend vai de 0 a 100. Quanto maior, mais descontado está o preço em relação ao próprio comportamento recente.</p><table><thead><tr><th>Índice</th><th>Zona</th></tr></thead><tbody><tr><td>90 ou mais</td><td>Oportunidade forte</td></tr><tr><td>70 a 89</td><td>Oportunidade</td></tr><tr><td>45 a 69</td><td>Neutro</td></tr><tr><td>21 a 44</td><td>Atenção</td></tr><tr><td>20 ou menos</td><td>Esticado</td></tr></tbody></table><h3>Frequências de operação em café e aço</h3><p>Os painéis de café e aço usam as mesmas frequências da plataforma: última hora, 1x ao dia, 1x na semana, 2x no mês e 1x ao mês. Elas indicam com que frequência você opera, não o tempo gráfico. Por isso, “1x na semana” não é igual ao índice <code>semanal</code> das outras funções.</p><p>Nos FIIs, a leitura cruza o índice com o P/VP.</p></section>
 <section id="erros"><h2>Erros e limites</h2><table><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody><tr><td>Campo <code>erro</code> na resposta</td><td>Leia a mensagem. Em geral, o ativo não foi encontrado ou falta dado para o tempo gráfico pedido.</td></tr><tr><td>Campo <code>observacao</code></td><td>O resultado pode ser de outro ativo ou estar vazio. Confira o <code>simbolo</code>.</td></tr><tr><td>Índice <code>null</code></td><td>Não há dado para aquele tempo gráfico. Nos contratos futuros de commodities, hoje só o diário é preenchido.</td></tr><tr><td>Fonte ou banco indisponível</td><td>Falha temporária. Tente de novo em alguns minutos.</td></tr></tbody></table><p>As funções que alteram a conta agem de verdade. Peça à sua IA para confirmar antes de criar, desligar ou excluir.</p><p>Os exemplos de resposta são de 16/12/2026 e servem só para mostrar o formato. Conteúdo informativo: a Treend não faz recomendação de investimento.</p></section>
 {body}</main></div>
 <script>
-document.querySelectorAll('.cap button').forEach(b=>b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='Copiado'}}catch{{b.textContent='Selecione o texto'}}setTimeout(()=>b.textContent='Copiar',1600)}}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{{const l=[...b.parentNode.children],i=l.indexOf(b);l.forEach((x,n)=>x.setAttribute('aria-pressed',n===i));b.closest('.code').querySelectorAll('pre').forEach((x,n)=>x.hidden=n!==i)}}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre:not([hidden])').textContent);b.textContent='Copiado'}}catch{{b.textContent='Selecione o texto'}}setTimeout(()=>b.textContent='Copiar',1600)}}));
 const q=document.getElementById('q'),n=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
 q.addEventListener('input',()=>{{const v=n(q.value.trim());let g=null,c=0;const end=()=>{{if(g)g.hidden=!!v&&!c}};document.querySelectorAll('nav>*').forEach(e=>{{if(e.classList.contains('grp')){{end();g=e;c=0}}else{{const ok=!v||n(e.textContent+(g?g.textContent:'')).includes(v);e.hidden=!ok;e.style.display=ok?'':'none';if(ok)c++}}}});end()}});
 </script></body></html>'''

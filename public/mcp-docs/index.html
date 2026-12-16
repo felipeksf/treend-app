@@ -14,7 +14,7 @@ aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid va
 aside input{width:100%;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--l);border-radius:8px;margin-bottom:12px;background:#fff;color:var(--t)}
 nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--t2);text-decoration:none;font-size:14px;overflow-wrap:anywhere}nav a:hover{background:#e6edfb;color:var(--b)}
 .grp{font-size:14px;font-weight:700;margin:16px 8px 4px}.grp i,.seg i{font-weight:400;color:var(--t2)}
-main{max-width:860px;width:100%;padding:56px 40px 96px;margin:0 auto}
+main{max-width:1240px;width:100%;padding:56px 40px 96px}#inicio,#conectar,#indice,#erros{max-width:800px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:start}.ex{position:sticky;top:20px;min-width:0}.ex pre{max-height:calc(60vh - 60px)}.ex .code:first-child{margin-top:8px}.tabs{display:flex;gap:4px}.tabs button[aria-pressed=false]{background:none;color:#a9bada}.cap button:focus-visible{outline-color:#9db6ff}@media(max-width:1180px){.cols{display:block}.ex{position:static}.ex pre{max-height:none}}
 h1{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 8px}h3{font-size:18px;margin:32px 0 8px}
 .lead{font-size:18px;color:var(--t2);max-width:60ch}.mut,small{color:var(--t2)}small{display:block;font-size:13px}
 .btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
@@ -28,17 +28,17 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}th{text-a
 pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
 @media(max-width:860px){.wrap{display:block}aside{position:static;height:auto;border:0;border-bottom:1px solid var(--l);padding:16px 20px}nav{max-height:220px;overflow:auto}main{padding:32px 20px 64px}h1{font-size:32px}td:first-child{width:42%}.cap button{min-height:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{aside,.btn,.cap button{display:none!important}.wrap{display:block}body{font-size:11pt}main{padding:0;max-width:none}h2{margin-top:40px}.tool{margin-top:12px;padding-bottom:8px}.tool h3{margin-top:16px}table{margin:8px 0}td,th{padding:6px 10px 6px 0}#conectar h2,#seg-mercado h2{break-before:page;margin-top:0}.tool p{break-inside:avoid}h2,h3{break-after:avoid}tr,.note{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}.code{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{font-size:10.5pt}}
+@media print{aside,.btn,.cap button{display:none!important}.cols{display:block}.ex{position:static}.ex pre{max-height:none}.tool .cap:has(.tabs)::before{content:'Chamada'}.wrap{display:block}body{font-size:11pt}main{padding:0;max-width:none}h2{margin-top:40px}.tool{margin-top:12px;padding-bottom:8px}.tool h3{margin-top:16px}table{margin:8px 0}td,th{padding:6px 10px 6px 0}#conectar h2,#seg-mercado h2{break-before:page;margin-top:0}.tool p{break-inside:avoid}h2,h3{break-after:avoid}tr,.note{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9pt}.code{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}table{font-size:10.5pt}}
 </style></head><body><div class="wrap"><aside><a class="brand" href="/">Treend</a><input type="search" id="q" aria-label="Filtrar funções" placeholder="Filtrar funções"><nav aria-label="Documentação"><a href="#inicio">Início</a><a href="#conectar">Conectar</a><a href="#indice">Como ler o índice</a><a href="#erros">Erros e limites</a><div class="grp">Mercado e ativos</div><a class="fn" href="#listar_classes">listar_classes</a><a class="fn" href="#buscar_ativo">buscar_ativo</a><a class="fn" href="#analisar_ativo">analisar_ativo</a><a class="fn" href="#ranking_oportunidades">ranking_oportunidades</a><a class="fn" href="#visao_geral_mercado">visao_geral_mercado</a><div class="grp">Projeções</div><a class="fn" href="#projecoes_ativo">projecoes_ativo</a><div class="grp">Câmbio</div><a class="fn" href="#projecoes_cambio">projecoes_cambio</a><a class="fn" href="#concierge_cambio">concierge_cambio</a><div class="grp">Notícias</div><a class="fn" href="#noticias">noticias</a><div class="grp">Meus ativos</div><a class="fn" href="#meus_ativos">meus_ativos</a><a class="fn" href="#adicionar_meu_ativo">adicionar_meu_ativo</a><a class="fn" href="#remover_meu_ativo">remover_meu_ativo</a><div class="grp">Alertas e radares</div><a class="fn" href="#meus_alertas">meus_alertas</a><a class="fn" href="#criar_alerta">criar_alerta</a><a class="fn" href="#remover_alerta">remover_alerta</a><a class="fn" href="#meus_radares">meus_radares</a><a class="fn" href="#criar_radar">criar_radar</a><a class="fn" href="#alterar_radar">alterar_radar</a><div class="grp">Histórico</div><a class="fn" href="#meu_historico">meu_historico</a><a class="fn" href="#remover_historico">remover_historico</a><div class="grp">Café <i>em implantação</i></div><a class="fn" href="#painel_cafe">painel_cafe</a><a class="fn" href="#calculadora_cafe">calculadora_cafe</a><div class="grp">Aço <i>em implantação</i></div><a class="fn" href="#painel_aco">painel_aco</a><a class="fn" href="#calculadora_aco">calculadora_aco</a><a class="fn" href="#noticias_setor">noticias_setor</a></nav></aside>
 <main><section id="inicio"><h1>Documentação do MCP da Treend</h1><p class="lead">Conecte a Treend à sua IA e consulte preços, índices, projeções e alertas em linguagem natural.</p><p>São 20 funções disponíveis e 5 em implantação, voltadas a café e aço.</p><p><a class="btn" href="/mcp-docs/treend-mcp.pdf">Baixar em PDF</a></p>
 <h3>Todas as funções</h3><table class="idx"><thead><tr><th>Função</th><th>O que faz</th></tr></thead><tbody><tr class="seg"><td colspan="2">Mercado e ativos</td></tr><tr><td><a href="#listar_classes"><code>listar_classes</code></a></td><td>Lista as classes monitoradas e explica como ler o índice Treend.</td></tr><tr><td><a href="#buscar_ativo"><code>buscar_ativo</code></a></td><td>Busca ativos por nome ou código e devolve símbolo, preço e índice.</td></tr><tr><td><a href="#analisar_ativo"><code>analisar_ativo</code></a></td><td>Análise completa de um ativo: preço, variação do dia e índice por tempo gráfico. Para FIIs, inclui P/VP, dividend yield e a leitura Treend.</td></tr><tr><td><a href="#ranking_oportunidades"><code>ranking_oportunidades</code></a></td><td>Ordena os ativos mais negociados de uma classe pelo índice Treend.</td></tr><tr><td><a href="#visao_geral_mercado"><code>visao_geral_mercado</code></a></td><td>Resumo de uma classe: total monitorado, quantos ativos em oportunidade ou esticados e maiores altas e baixas do dia.</td></tr><tr class="seg"><td colspan="2">Projeções</td></tr><tr><td><a href="#projecoes_ativo"><code>projecoes_ativo</code></a></td><td>Seis zonas de compra abaixo e seis de venda acima do preço atual, espaçadas pela amplitude média do tempo gráfico.</td></tr><tr class="seg"><td colspan="2">Câmbio</td></tr><tr><td><a href="#projecoes_cambio"><code>projecoes_cambio</code></a></td><td>Seis zonas de intensidade por perfil, com preço atual e preço projetado em cada uma.</td></tr><tr><td><a href="#concierge_cambio"><code>concierge_cambio</code></a></td><td>Cruza cotação, índice do perfil e projeções para uma operação de câmbio.</td></tr><tr class="seg"><td colspan="2">Notícias</td></tr><tr><td><a href="#noticias"><code>noticias</code></a></td><td>Notícias recentes de um ativo, de uma classe ou de uma moeda.</td></tr><tr class="seg"><td colspan="2">Meus ativos</td></tr><tr><td><a href="#meus_ativos"><code>meus_ativos</code></a></td><td>Lista os ativos acompanhados, com o índice atual de cada um.</td></tr><tr><td><a href="#adicionar_meu_ativo"><code>adicionar_meu_ativo</code></a></td><td>Adiciona um ativo à lista.</td></tr><tr><td><a href="#remover_meu_ativo"><code>remover_meu_ativo</code></a></td><td>Remove um ativo da lista, pelo código ou símbolo.</td></tr><tr class="seg"><td colspan="2">Alertas e radares</td></tr><tr><td><a href="#meus_alertas"><code>meus_alertas</code></a></td><td>Lista os alertas de ativos do usuário.</td></tr><tr><td><a href="#criar_alerta"><code>criar_alerta</code></a></td><td>Avisa quando o índice Treend atingir o alvo no tempo gráfico escolhido.</td></tr><tr><td><a href="#remover_alerta"><code>remover_alerta</code></a></td><td>Remove um alerta pelo id.</td></tr><tr><td><a href="#meus_radares"><code>meus_radares</code></a></td><td>Lista os radares de câmbio do usuário.</td></tr><tr><td><a href="#criar_radar"><code>criar_radar</code></a></td><td>Cria um radar de câmbio. Zonas mais altas são mais raras e mais vantajosas.</td></tr><tr><td><a href="#alterar_radar"><code>alterar_radar</code></a></td><td>Liga, desliga ou remove um radar.</td></tr><tr class="seg"><td colspan="2">Histórico</td></tr><tr><td><a href="#meu_historico"><code>meu_historico</code></a></td><td>Lista os registros do histórico do usuário.</td></tr><tr><td><a href="#remover_historico"><code>remover_historico</code></a></td><td>Exclui um registro do histórico.</td></tr><tr class="seg"><td colspan="2">Café <i>em implantação</i></td></tr><tr><td><a href="#painel_cafe"><code>painel_cafe</code></a></td><td>Arábica, robusta e conilon em Nova York, Londres e B3, com preço por saca de 60 kg em US$ e R$.</td></tr><tr><td><a href="#calculadora_cafe"><code>calculadora_cafe</code></a></td><td>Custo, resultado, margem e preço de equilíbrio por saca.</td></tr><tr class="seg"><td colspan="2">Aço <i>em implantação</i></td></tr><tr><td><a href="#painel_aco"><code>painel_aco</code></a></td><td>Minério, aço, metais, dólar e juros futuros, siderúrgicas, ETFs e moedas do setor.</td></tr><tr><td><a href="#calculadora_aco"><code>calculadora_aco</code></a></td><td>Custo, resultado, margem e preço de equilíbrio por tonelada de minério, aço ou metal.</td></tr><tr><td><a href="#noticias_setor"><code>noticias_setor</code></a></td><td>Notícias filtradas só para café ou só para aço, metalurgia e mineração.</td></tr></tbody></table></section>
-<section id="conectar"><h2>Conectar</h2><p>O acesso usa um link pessoal, enviado por e-mail depois da aprovação. <a href="https://novo.treend.com.br/mcp">Solicite o seu na plataforma</a>.</p><p class="note"><b>Trate o link como uma senha.</b> Quem tiver o link consulta e altera seus ativos, alertas, radares e histórico. Não compartilhe nem publique.</p><div class="code"><div class="cap"><span>Endereço</span><button type="button">Copiar</button></div><pre tabindex="0">https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL</pre></div><h3>Claude</h3><p>Em Configurações, abra Conectores e adicione um conector personalizado. Cole o seu link como URL do servidor. Exige plano pago.</p><h3>ChatGPT</h3><p>Ative o modo desenvolvedor nas configurações avançadas de Apps e conectores. Crie um conector com o seu link e escolha “Sem autenticação”. Exige um plano com modo desenvolvedor.</p><h3>Gemini CLI</h3><p>Adicione ao arquivo <code>~/.gemini/settings.json</code>:</p><div class="code"><div class="cap"><span>settings.json</span><button type="button">Copiar</button></div><pre tabindex="0">{
+<section id="conectar"><h2>Conectar</h2><p>O acesso usa um link pessoal, enviado por e-mail depois da aprovação. <a href="https://novo.treend.com.br/mcp">Solicite o seu na plataforma</a>.</p><p class="note"><b>Trate o link como uma senha.</b> Quem tiver o link consulta e altera seus ativos, alertas, radares e histórico. Não compartilhe nem publique.</p><div class="code"><div class="cap"><span>Endereço</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL</pre></div><h3>Claude</h3><p>Em Configurações, abra Conectores e adicione um conector personalizado. Cole o seu link como URL do servidor. Exige plano pago.</p><h3>ChatGPT</h3><p>Ative o modo desenvolvedor nas configurações avançadas de Apps e conectores. Crie um conector com o seu link e escolha “Sem autenticação”. Exige um plano com modo desenvolvedor.</p><h3>Gemini CLI</h3><p>Adicione ao arquivo <code>~/.gemini/settings.json</code>:</p><div class="code"><div class="cap"><span>settings.json</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;mcpServers&quot;: {
     &quot;treend&quot;: {
       &quot;httpUrl&quot;: &quot;https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL&quot;
     }
   }
-}</pre></div><h3>Grok, pela API da xAI</h3><p>Inclua a Treend como ferramenta remota na chamada ao modelo:</p><div class="code"><div class="cap"><span>JSON</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre></div><h3>Grok, pela API da xAI</h3><p>Inclua a Treend como ferramenta remota na chamada ao modelo:</p><div class="code"><div class="cap"><span>JSON</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;tools&quot;: [
     {
       &quot;type&quot;: &quot;mcp&quot;,
@@ -46,25 +46,33 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;server_url&quot;: &quot;https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL&quot;
     }
   ]
-}</pre></div><h3>Agentes e outros clientes</h3><p>Qualquer cliente compatível com MCP por Streamable HTTP usa o mesmo link:</p><div class="code"><div class="cap"><span>JSON</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre></div><h3>Agentes e outros clientes</h3><p>Qualquer cliente compatível com MCP por Streamable HTTP usa o mesmo link:</p><div class="code"><div class="cap"><span>JSON</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;mcpServers&quot;: {
     &quot;treend&quot;: {
       &quot;type&quot;: &quot;http&quot;,
       &quot;url&quot;: &quot;https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL&quot;
     }
   }
-}</pre></div><p>Para testar no terminal:</p><div class="code"><div class="cap"><span>curl</span><button type="button">Copiar</button></div><pre tabindex="0">curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+}</pre></div><p>Para testar no terminal:</p><div class="code"><div class="cap"><span>curl</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
   -H &#x27;content-type: application/json&#x27; \
   -H &#x27;accept: application/json, text/event-stream&#x27; \
   -d &#x27;{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;analisar_ativo&quot;, &quot;arguments&quot;: {&quot;ativo&quot;: &quot;VALE3&quot;}}}&#x27;</pre></div></section>
-<section id="indice"><h2>Como ler o índice</h2><p>O índice Treend vai de 0 a 100. Quanto maior, mais descontado está o preço em relação ao próprio comportamento recente.</p><table><thead><tr><th>Índice</th><th>Zona</th></tr></thead><tbody><tr><td>90 ou mais</td><td>Oportunidade forte</td></tr><tr><td>70 a 89</td><td>Oportunidade</td></tr><tr><td>45 a 69</td><td>Neutro</td></tr><tr><td>21 a 44</td><td>Atenção</td></tr><tr><td>20 ou menos</td><td>Esticado</td></tr></tbody></table><p>Nos FIIs, a leitura cruza o índice com o P/VP.</p></section>
+<section id="indice"><h2>Como ler o índice</h2><p>O índice Treend vai de 0 a 100. Quanto maior, mais descontado está o preço em relação ao próprio comportamento recente.</p><table><thead><tr><th>Índice</th><th>Zona</th></tr></thead><tbody><tr><td>90 ou mais</td><td>Oportunidade forte</td></tr><tr><td>70 a 89</td><td>Oportunidade</td></tr><tr><td>45 a 69</td><td>Neutro</td></tr><tr><td>21 a 44</td><td>Atenção</td></tr><tr><td>20 ou menos</td><td>Esticado</td></tr></tbody></table><h3>Frequências de operação em café e aço</h3><p>Os painéis de café e aço usam as mesmas frequências da plataforma: última hora, 1x ao dia, 1x na semana, 2x no mês e 1x ao mês. Elas indicam com que frequência você opera, não o tempo gráfico. Por isso, “1x na semana” não é igual ao índice <code>semanal</code> das outras funções.</p><p>Nos FIIs, a leitura cruza o índice com o P/VP.</p></section>
 <section id="erros"><h2>Erros e limites</h2><table><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody><tr><td>Campo <code>erro</code> na resposta</td><td>Leia a mensagem. Em geral, o ativo não foi encontrado ou falta dado para o tempo gráfico pedido.</td></tr><tr><td>Campo <code>observacao</code></td><td>O resultado pode ser de outro ativo ou estar vazio. Confira o <code>simbolo</code>.</td></tr><tr><td>Índice <code>null</code></td><td>Não há dado para aquele tempo gráfico. Nos contratos futuros de commodities, hoje só o diário é preenchido.</td></tr><tr><td>Fonte ou banco indisponível</td><td>Falha temporária. Tente de novo em alguns minutos.</td></tr></tbody></table><p>As funções que alteram a conta agem de verdade. Peça à sua IA para confirmar antes de criar, desligar ou excluir.</p><p>Os exemplos de resposta são de 16/12/2026 e servem só para mostrar o formato. Conteúdo informativo: a Treend não faz recomendação de investimento.</p></section>
-<section id="seg-mercado"><h2>Mercado e ativos</h2><p>Consulta de preço e índice Treend em todas as classes.</p><article class="tool" id="listar_classes"><h3><code>listar_classes</code><span class="tag r">Consulta</span></h3><p>Lista as classes monitoradas e explica como ler o índice Treend.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais mercados a Treend acompanha?”</p><p><b>Retorno:</b> Lista de classes, com código e nome, e o guia das zonas do índice.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+<section id="seg-mercado"><h2>Mercado e ativos</h2><p>Consulta de preço e índice Treend em todas as classes.</p><article class="tool" id="listar_classes"><h3><code>listar_classes</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Lista as classes monitoradas e explica como ler o índice Treend.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais mercados a Treend acompanha?”</p><p><b>Retorno:</b> Lista de classes, com código e nome, e o guia das zonas do índice.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;listar_classes&quot;,
     &quot;arguments&quot;: {}
   }
-}</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;listar_classes&quot;,
+    &quot;arguments&quot;: {}
+  }
+}&#x27;</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;classes&quot;: [
     {
       &quot;classe&quot;: &quot;acoes_b3&quot;,
@@ -76,7 +84,7 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
     }
   ],
   &quot;…&quot;: &quot;demais classes&quot;
-}</pre></div></article><article class="tool" id="buscar_ativo"><h3><code>buscar_ativo</code><span class="tag r">Consulta</span></h3><p>Busca ativos por nome ou código e devolve símbolo, preço e índice.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>busca</code><small>texto · obrigatório</small></td><td>Nome ou código. Ex.: Petróleo, Apple, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais contratos de café existem na Treend?”</p><p><b>Retorno:</b> Lista em resultados, com o mesmo formato de cada ativo mostrado abaixo.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre></div></div></div></article><article class="tool" id="buscar_ativo"><h3><code>buscar_ativo</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Busca ativos por nome ou código e devolve símbolo, preço e índice.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>busca</code><small>texto · obrigatório</small></td><td>Nome ou código. Ex.: Petróleo, Apple, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais contratos de café existem na Treend?”</p><p><b>Retorno:</b> Lista em resultados, com o mesmo formato de cada ativo mostrado abaixo.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;buscar_ativo&quot;,
     &quot;arguments&quot;: {
@@ -84,7 +92,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;classe&quot;: &quot;commodities&quot;
     }
   }
-}</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;buscar_ativo&quot;,
+    &quot;arguments&quot;: {
+      &quot;busca&quot;: &quot;café&quot;,
+      &quot;classe&quot;: &quot;commodities&quot;
+    }
+  }
+}&#x27;</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;resultados&quot;: [
     {
       &quot;classe&quot;: &quot;commodities&quot;,
@@ -109,7 +128,7 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;…&quot;: &quot;RC1!, ICF1!, KT1!&quot;
     }
   ]
-}</pre></div></article><article class="tool" id="analisar_ativo"><h3><code>analisar_ativo</code><span class="tag r">Consulta</span></h3><p>Análise completa de um ativo: preço, variação do dia e índice por tempo gráfico. Para FIIs, inclui P/VP, dividend yield e a leitura Treend.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p class="note">Se o código não existir, a resposta pode trazer o ativo mais parecido, com o campo observacao. Confira sempre o campo simbolo antes de usar o resultado.</p><p><b>Pergunte assim:</b> “Analise o café arábica de Nova York.”</p><p><b>Retorno:</b> Dados do ativo, índice por tempo gráfico e guia de leitura.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre></div></div></div></article><article class="tool" id="analisar_ativo"><h3><code>analisar_ativo</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Análise completa de um ativo: preço, variação do dia e índice por tempo gráfico. Para FIIs, inclui P/VP, dividend yield e a leitura Treend.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p class="note">Se o código não existir, a resposta pode trazer o ativo mais parecido, com o campo observacao. Confira sempre o campo simbolo antes de usar o resultado.</p><p><b>Pergunte assim:</b> “Analise o café arábica de Nova York.”</p><p><b>Retorno:</b> Dados do ativo, índice por tempo gráfico e guia de leitura.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;analisar_ativo&quot;,
     &quot;arguments&quot;: {
@@ -117,7 +136,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;classe&quot;: &quot;commodities&quot;
     }
   }
-}</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;analisar_ativo&quot;,
+    &quot;arguments&quot;: {
+      &quot;ativo&quot;: &quot;KC1!&quot;,
+      &quot;classe&quot;: &quot;commodities&quot;
+    }
+  }
+}&#x27;</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;classe&quot;: &quot;commodities&quot;,
   &quot;simbolo&quot;: &quot;ICEUS:KC1!&quot;,
   &quot;ticker&quot;: &quot;KC1!&quot;,
@@ -135,7 +165,7 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
     &quot;semanal&quot;: null,
     &quot;mensal&quot;: null
   }
-}</pre></div></article><article class="tool" id="ranking_oportunidades"><h3><code>ranking_oportunidades</code><span class="tag r">Consulta</span></h3><p>Ordena os ativos mais negociados de uma classe pelo índice Treend.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>classe</code><small>opção · obrigatório</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr><tr><td><code>ordem</code><small>opção · opcional</small></td><td>Índices mais altos ou mais baixos primeiro.<div class="vals"><code>oportunidades</code> <code>esticados</code></div><small>Padrão: <code>oportunidades</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de ativos.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais as 5 commodities com maior índice no diário?”</p><p><b>Retorno:</b> Lista em ativos, já ordenada.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre></div></div></div></article><article class="tool" id="ranking_oportunidades"><h3><code>ranking_oportunidades</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Ordena os ativos mais negociados de uma classe pelo índice Treend.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>classe</code><small>opção · obrigatório</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr><tr><td><code>ordem</code><small>opção · opcional</small></td><td>Índices mais altos ou mais baixos primeiro.<div class="vals"><code>oportunidades</code> <code>esticados</code></div><small>Padrão: <code>oportunidades</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de ativos.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais as 5 commodities com maior índice no diário?”</p><p><b>Retorno:</b> Lista em ativos, já ordenada.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;ranking_oportunidades&quot;,
     &quot;arguments&quot;: {
@@ -143,14 +173,35 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;limite&quot;: 5
     }
   }
-}</pre></div></article><article class="tool" id="visao_geral_mercado"><h3><code>visao_geral_mercado</code><span class="tag r">Consulta</span></h3><p>Resumo de uma classe: total monitorado, quantos ativos em oportunidade ou esticados e maiores altas e baixas do dia.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>classe</code><small>opção · obrigatório</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Como está o mercado de commodities hoje?”</p><p><b>Retorno:</b> Contagens, percentual em alta e listas de altas e baixas.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;ranking_oportunidades&quot;,
+    &quot;arguments&quot;: {
+      &quot;classe&quot;: &quot;commodities&quot;,
+      &quot;limite&quot;: 5
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="visao_geral_mercado"><h3><code>visao_geral_mercado</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Resumo de uma classe: total monitorado, quantos ativos em oportunidade ou esticados e maiores altas e baixas do dia.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>classe</code><small>opção · obrigatório</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Como está o mercado de commodities hoje?”</p><p><b>Retorno:</b> Contagens, percentual em alta e listas de altas e baixas.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;visao_geral_mercado&quot;,
     &quot;arguments&quot;: {
       &quot;classe&quot;: &quot;commodities&quot;
     }
   }
-}</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;visao_geral_mercado&quot;,
+    &quot;arguments&quot;: {
+      &quot;classe&quot;: &quot;commodities&quot;
+    }
+  }
+}&#x27;</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;classe&quot;: &quot;commodities&quot;,
   &quot;ativos_monitorados&quot;: 230,
   &quot;em_oportunidade_diario&quot;: 142,
@@ -167,7 +218,7 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
   &quot;maiores_baixas&quot;: [
     &quot;…&quot;
   ]
-}</pre></div></article></section><section id="seg-projecoes"><h2>Projeções</h2><p>Zonas de preço calculadas para cada ativo ou perfil.</p><article class="tool" id="projecoes_ativo"><h3><code>projecoes_ativo</code><span class="tag r">Consulta</span></h3><p>Seis zonas de compra abaixo e seis de venda acima do preço atual, espaçadas pela amplitude média do tempo gráfico.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais as zonas de preço do café arábica?”</p><p><b>Retorno:</b> Preço atual, amplitude média, mínima e máxima de 52 semanas e as 12 zonas.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre></div></div></div></article></section><section id="seg-projecoes"><h2>Projeções</h2><p>Zonas de preço calculadas para cada ativo ou perfil.</p><article class="tool" id="projecoes_ativo"><h3><code>projecoes_ativo</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Seis zonas de compra abaixo e seis de venda acima do preço atual, espaçadas pela amplitude média do tempo gráfico.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais as zonas de preço do café arábica?”</p><p><b>Retorno:</b> Preço atual, amplitude média, mínima e máxima de 52 semanas e as 12 zonas.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;projecoes_ativo&quot;,
     &quot;arguments&quot;: {
@@ -175,7 +226,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;classe&quot;: &quot;commodities&quot;
     }
   }
-}</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button">Copiar</button></div><pre tabindex="0">{
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;projecoes_ativo&quot;,
+    &quot;arguments&quot;: {
+      &quot;ativo&quot;: &quot;KC1!&quot;,
+      &quot;classe&quot;: &quot;commodities&quot;
+    }
+  }
+}&#x27;</pre></div><div class="code"><div class="cap"><span>Resposta (resumida)</span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{
   &quot;simbolo&quot;: &quot;ICEUS:KC1!&quot;,
   &quot;preco_atual&quot;: 273.25,
   &quot;amplitude_media&quot;: 8.58,
@@ -201,7 +263,7 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;…&quot;: &quot;até a zona 6&quot;
     }
   ]
-}</pre></div></article></section><section id="seg-cambio"><h2>Câmbio</h2><p>Ferramentas para importador, exportador, agente de turismo e freelancer.</p><article class="tool" id="projecoes_cambio"><h3><code>projecoes_cambio</code><span class="tag r">Consulta</span></h3><p>Seis zonas de intensidade por perfil, com preço atual e preço projetado em cada uma.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · opcional</small></td><td>Perfil da operação.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div></td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda da operação.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>USDT</code></div><small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Sou exportador. Quais as zonas do dólar para esta semana?”</p><p><b>Retorno:</b> Preço atual e preço projetado por zona.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre></div></div></div></article></section><section id="seg-cambio"><h2>Câmbio</h2><p>Ferramentas para importador, exportador, agente de turismo e freelancer.</p><article class="tool" id="projecoes_cambio"><h3><code>projecoes_cambio</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Seis zonas de intensidade por perfil, com preço atual e preço projetado em cada uma.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · opcional</small></td><td>Perfil da operação.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div></td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda da operação.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>USDT</code></div><small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Sou exportador. Quais as zonas do dólar para esta semana?”</p><p><b>Retorno:</b> Preço atual e preço projetado por zona.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;projecoes_cambio&quot;,
     &quot;arguments&quot;: {
@@ -210,7 +272,19 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;janela&quot;: &quot;weekly&quot;
     }
   }
-}</pre></div></article><article class="tool" id="concierge_cambio"><h3><code>concierge_cambio</code><span class="tag r">Consulta</span></h3><p>Cruza cotação, índice do perfil e projeções para uma operação de câmbio.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Importador e agente de turismo compram moeda; exportador e freelancer vendem.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div></td></tr><tr><td><code>valor</code><small>número · obrigatório</small></td><td>Valor na moeda estrangeira. Ex.: 80000.</td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda da operação.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>USDT</code></div><small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Preciso pagar US$ 80 mil em um mês. Como está o momento?”</p><p><b>Retorno:</b> Leitura da operação, simulação de parcelas e economias estimadas.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;projecoes_cambio&quot;,
+    &quot;arguments&quot;: {
+      &quot;perfil&quot;: &quot;exportador&quot;,
+      &quot;moeda&quot;: &quot;USD&quot;,
+      &quot;janela&quot;: &quot;weekly&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="concierge_cambio"><h3><code>concierge_cambio</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Cruza cotação, índice do perfil e projeções para uma operação de câmbio.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Importador e agente de turismo compram moeda; exportador e freelancer vendem.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div></td></tr><tr><td><code>valor</code><small>número · obrigatório</small></td><td>Valor na moeda estrangeira. Ex.: 80000.</td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda da operação.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>USDT</code></div><small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Preciso pagar US$ 80 mil em um mês. Como está o momento?”</p><p><b>Retorno:</b> Leitura da operação, simulação de parcelas e economias estimadas.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;concierge_cambio&quot;,
     &quot;arguments&quot;: {
@@ -219,7 +293,19 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;janela&quot;: &quot;monthly&quot;
     }
   }
-}</pre></div></article></section><section id="seg-noticias"><h2>Notícias</h2><p>Manchetes usadas na plataforma.</p><article class="tool" id="noticias"><h3><code>noticias</code><span class="tag r">Consulta</span></h3><p>Notícias recentes de um ativo, de uma classe ou de uma moeda.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · opcional</small></td><td>Código do ativo. Ex.: VALE3, AAPL, BTC.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>fiis</code></div></td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>JPY</code></div></td></tr><tr><td><code>idioma</code><small>opção · opcional</small></td><td>Idioma das notícias.<div class="vals"><code>pt</code> <code>en</code> <code>es</code></div><small>Padrão: <code>pt</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de notícias.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “O que saiu hoje sobre commodities?”</p><p><b>Retorno:</b> Título, link, data e fonte de cada notícia.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;concierge_cambio&quot;,
+    &quot;arguments&quot;: {
+      &quot;perfil&quot;: &quot;importador&quot;,
+      &quot;valor&quot;: 80000,
+      &quot;janela&quot;: &quot;monthly&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-noticias"><h2>Notícias</h2><p>Manchetes usadas na plataforma.</p><article class="tool" id="noticias"><h3><code>noticias</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Notícias recentes de um ativo, de uma classe ou de uma moeda.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · opcional</small></td><td>Código do ativo. Ex.: VALE3, AAPL, BTC.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>fiis</code></div></td></tr><tr><td><code>moeda</code><small>opção · opcional</small></td><td>Moeda.<div class="vals"><code>USD</code> <code>EUR</code> <code>GBP</code> <code>CNY</code> <code>JPY</code></div></td></tr><tr><td><code>idioma</code><small>opção · opcional</small></td><td>Idioma das notícias.<div class="vals"><code>pt</code> <code>en</code> <code>es</code></div><small>Padrão: <code>pt</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de notícias.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “O que saiu hoje sobre commodities?”</p><p><b>Retorno:</b> Título, link, data e fonte de cada notícia.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;noticias&quot;,
     &quot;arguments&quot;: {
@@ -227,31 +313,78 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;limite&quot;: 5
     }
   }
-}</pre></div></article></section><section id="seg-conta"><h2>Meus ativos</h2><p>A lista pessoal de acompanhamento do usuário.</p><article class="tool" id="meus_ativos"><h3><code>meus_ativos</code><span class="tag r">Consulta</span></h3><p>Lista os ativos acompanhados, com o índice atual de cada um.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Como estão meus ativos hoje?”</p><p><b>Retorno:</b> Lista pessoal de ativos.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;noticias&quot;,
+    &quot;arguments&quot;: {
+      &quot;classe&quot;: &quot;commodities&quot;,
+      &quot;limite&quot;: 5
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-conta"><h2>Meus ativos</h2><p>A lista pessoal de acompanhamento do usuário.</p><article class="tool" id="meus_ativos"><h3><code>meus_ativos</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Lista os ativos acompanhados, com o índice atual de cada um.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Como estão meus ativos hoje?”</p><p><b>Retorno:</b> Lista pessoal de ativos.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;meus_ativos&quot;,
     &quot;arguments&quot;: {}
   }
-}</pre></div></article><article class="tool" id="adicionar_meu_ativo"><h3><code>adicionar_meu_ativo</code><span class="tag w">Altera a conta</span></h3><p>Adiciona um ativo à lista.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Adicione VALE3 aos meus ativos.”</p><p><b>Retorno:</b> Confirmação da inclusão.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;meus_ativos&quot;,
+    &quot;arguments&quot;: {}
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="adicionar_meu_ativo"><h3><code>adicionar_meu_ativo</code><span class="tag w">Altera a conta</span></h3><div class="cols"><div class="txt"><p>Adiciona um ativo à lista.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Adicione VALE3 aos meus ativos.”</p><p><b>Retorno:</b> Confirmação da inclusão.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;adicionar_meu_ativo&quot;,
     &quot;arguments&quot;: {
       &quot;ativo&quot;: &quot;VALE3&quot;
     }
   }
-}</pre></div></article><article class="tool" id="remover_meu_ativo"><h3><code>remover_meu_ativo</code><span class="tag d">Altera ou exclui</span></h3><p>Remove um ativo da lista, pelo código ou símbolo.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Tire VALE3 da minha lista.”</p><p><b>Retorno:</b> Confirmação da remoção.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;adicionar_meu_ativo&quot;,
+    &quot;arguments&quot;: {
+      &quot;ativo&quot;: &quot;VALE3&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="remover_meu_ativo"><h3><code>remover_meu_ativo</code><span class="tag d">Altera ou exclui</span></h3><div class="cols"><div class="txt"><p>Remove um ativo da lista, pelo código ou símbolo.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Tire VALE3 da minha lista.”</p><p><b>Retorno:</b> Confirmação da remoção.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;remover_meu_ativo&quot;,
     &quot;arguments&quot;: {
       &quot;ativo&quot;: &quot;VALE3&quot;
     }
   }
-}</pre></div></article></section><section id="seg-alertas"><h2>Alertas e radares</h2><p>Avisos automáticos: alertas valem para ativos; radares, para câmbio.</p><article class="tool" id="meus_alertas"><h3><code>meus_alertas</code><span class="tag r">Consulta</span></h3><p>Lista os alertas de ativos do usuário.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais alertas eu tenho?”</p><p><b>Retorno:</b> Alertas, com o id de cada um.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;remover_meu_ativo&quot;,
+    &quot;arguments&quot;: {
+      &quot;ativo&quot;: &quot;VALE3&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-alertas"><h2>Alertas e radares</h2><p>Avisos automáticos: alertas valem para ativos; radares, para câmbio.</p><article class="tool" id="meus_alertas"><h3><code>meus_alertas</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Lista os alertas de ativos do usuário.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais alertas eu tenho?”</p><p><b>Retorno:</b> Alertas, com o id de cada um.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;meus_alertas&quot;,
     &quot;arguments&quot;: {}
   }
-}</pre></div></article><article class="tool" id="criar_alerta"><h3><code>criar_alerta</code><span class="tag w">Altera a conta</span></h3><p>Avisa quando o índice Treend atingir o alvo no tempo gráfico escolhido.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>alvo</code><small>número · opcional</small></td><td>Índice alvo, de 0 a 100.<small>Padrão: <code>80</code></small></td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Me avise quando o café arábica chegar a 80.”</p><p><b>Retorno:</b> Confirmação do alerta.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;meus_alertas&quot;,
+    &quot;arguments&quot;: {}
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="criar_alerta"><h3><code>criar_alerta</code><span class="tag w">Altera a conta</span></h3><div class="cols"><div class="txt"><p>Avisa quando o índice Treend atingir o alvo no tempo gráfico escolhido.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>ativo</code><small>texto · obrigatório</small></td><td>Código ou nome do ativo. Ex.: PETR4, NVDA, BTC, USD/BRL, HGLG11.</td></tr><tr><td><code>alvo</code><small>número · opcional</small></td><td>Índice alvo, de 0 a 100.<small>Padrão: <code>80</code></small></td></tr><tr><td><code>classe</code><small>opção · opcional</small></td><td>Restringe a uma classe de ativos.<div class="vals"><code>acoes_b3</code> <code>stocks</code> <code>cripto</code> <code>commodities</code> <code>cambio</code> <code>fiis</code></div></td></tr><tr><td><code>tempo_grafico</code><small>opção · opcional</small></td><td>Tempo gráfico do índice.<div class="vals"><code>1h</code> <code>4h</code> <code>diario</code> <code>semanal</code> <code>mensal</code></div><small>Padrão: <code>diario</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Me avise quando o café arábica chegar a 80.”</p><p><b>Retorno:</b> Confirmação do alerta.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;criar_alerta&quot;,
     &quot;arguments&quot;: {
@@ -260,19 +393,49 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;alvo&quot;: 80
     }
   }
-}</pre></div></article><article class="tool" id="remover_alerta"><h3><code>remover_alerta</code><span class="tag d">Altera ou exclui</span></h3><p>Remove um alerta pelo id.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meus_alertas.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Apague o alerta do café.”</p><p><b>Retorno:</b> Confirmação da remoção.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;criar_alerta&quot;,
+    &quot;arguments&quot;: {
+      &quot;ativo&quot;: &quot;KC1!&quot;,
+      &quot;classe&quot;: &quot;commodities&quot;,
+      &quot;alvo&quot;: 80
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="remover_alerta"><h3><code>remover_alerta</code><span class="tag d">Altera ou exclui</span></h3><div class="cols"><div class="txt"><p>Remove um alerta pelo id.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meus_alertas.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Apague o alerta do café.”</p><p><b>Retorno:</b> Confirmação da remoção.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;remover_alerta&quot;,
     &quot;arguments&quot;: {
       &quot;id&quot;: &quot;ID_DO_ALERTA&quot;
     }
   }
-}</pre></div></article><article class="tool" id="meus_radares"><h3><code>meus_radares</code><span class="tag r">Consulta</span></h3><p>Lista os radares de câmbio do usuário.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais radares de câmbio estão ligados?”</p><p><b>Retorno:</b> Radares, com perfil, moeda, janela, zona e id.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;remover_alerta&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;ID_DO_ALERTA&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="meus_radares"><h3><code>meus_radares</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Lista os radares de câmbio do usuário.</p><p class="mut">Sem parâmetros.</p><p><b>Pergunte assim:</b> “Quais radares de câmbio estão ligados?”</p><p><b>Retorno:</b> Radares, com perfil, moeda, janela, zona e id.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;meus_radares&quot;,
     &quot;arguments&quot;: {}
   }
-}</pre></div></article><article class="tool" id="criar_radar"><h3><code>criar_radar</code><span class="tag w">Altera a conta</span></h3><p>Cria um radar de câmbio. Zonas mais altas são mais raras e mais vantajosas.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · opcional</small></td><td>Perfil da operação.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div><small>Padrão: <code>importador</code></small></td></tr><tr><td><code>moeda</code><small>texto · opcional</small></td><td>Moeda da operação.<small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr><tr><td><code>zona</code><small>número · opcional</small></td><td>Zona alvo, de 1 a 6.<small>Padrão: <code>3</code></small></td></tr><tr><td><code>max_por_dia</code><small>número · opcional</small></td><td>Máximo de avisos por dia.<small>Padrão: <code>3</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Crie um radar de dólar para exportador na zona 4.”</p><p><b>Retorno:</b> Confirmação do radar.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;meus_radares&quot;,
+    &quot;arguments&quot;: {}
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="criar_radar"><h3><code>criar_radar</code><span class="tag w">Altera a conta</span></h3><div class="cols"><div class="txt"><p>Cria um radar de câmbio. Zonas mais altas são mais raras e mais vantajosas.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · opcional</small></td><td>Perfil da operação.<div class="vals"><code>importador</code> <code>exportador</code> <code>agente_turismo</code> <code>freelancer</code></div><small>Padrão: <code>importador</code></small></td></tr><tr><td><code>moeda</code><small>texto · opcional</small></td><td>Moeda da operação.<small>Padrão: <code>USD</code></small></td></tr><tr><td><code>janela</code><small>opção · opcional</small></td><td>Prazo da operação.<div class="vals"><code>hourly</code> <code>daily</code> <code>weekly</code> <code>biweekly</code> <code>monthly</code></div><small>Padrão: <code>daily</code></small></td></tr><tr><td><code>zona</code><small>número · opcional</small></td><td>Zona alvo, de 1 a 6.<small>Padrão: <code>3</code></small></td></tr><tr><td><code>max_por_dia</code><small>número · opcional</small></td><td>Máximo de avisos por dia.<small>Padrão: <code>3</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Crie um radar de dólar para exportador na zona 4.”</p><p><b>Retorno:</b> Confirmação do radar.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;criar_radar&quot;,
     &quot;arguments&quot;: {
@@ -281,7 +444,19 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;zona&quot;: 4
     }
   }
-}</pre></div></article><article class="tool" id="alterar_radar"><h3><code>alterar_radar</code><span class="tag d">Altera ou exclui</span></h3><p>Liga, desliga ou remove um radar.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meus_radares.</td></tr><tr><td><code>acao</code><small>opção · obrigatório</small></td><td>O que fazer com o radar.<div class="vals"><code>ligar</code> <code>desligar</code> <code>remover</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Desligue o radar do dólar.”</p><p><b>Retorno:</b> Confirmação da mudança.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;criar_radar&quot;,
+    &quot;arguments&quot;: {
+      &quot;perfil&quot;: &quot;exportador&quot;,
+      &quot;moeda&quot;: &quot;USD&quot;,
+      &quot;zona&quot;: 4
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="alterar_radar"><h3><code>alterar_radar</code><span class="tag d">Altera ou exclui</span></h3><div class="cols"><div class="txt"><p>Liga, desliga ou remove um radar.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meus_radares.</td></tr><tr><td><code>acao</code><small>opção · obrigatório</small></td><td>O que fazer com o radar.<div class="vals"><code>ligar</code> <code>desligar</code> <code>remover</code></div></td></tr></tbody></table><p><b>Pergunte assim:</b> “Desligue o radar do dólar.”</p><p><b>Retorno:</b> Confirmação da mudança.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;alterar_radar&quot;,
     &quot;arguments&quot;: {
@@ -289,7 +464,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;acao&quot;: &quot;desligar&quot;
     }
   }
-}</pre></div></article></section><section id="seg-historico"><h2>Histórico</h2><p>Decisões de câmbio e resultados de CMV salvos.</p><article class="tool" id="meu_historico"><h3><code>meu_historico</code><span class="tag r">Consulta</span></h3><p>Lista os registros do histórico do usuário.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · opcional</small></td><td>Tipo de registro.<div class="vals"><code>todos</code> <code>decisoes_cambio</code> <code>resultados_cmv</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de registros.<small>Padrão: <code>50</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais foram minhas últimas decisões de câmbio?”</p><p><b>Retorno:</b> Registros, com o id de cada um.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;alterar_radar&quot;,
+    &quot;arguments&quot;: {
+      &quot;id&quot;: &quot;ID_DO_RADAR&quot;,
+      &quot;acao&quot;: &quot;desligar&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-historico"><h2>Histórico</h2><p>Decisões de câmbio e resultados de CMV salvos.</p><article class="tool" id="meu_historico"><h3><code>meu_historico</code><span class="tag r">Consulta</span></h3><div class="cols"><div class="txt"><p>Lista os registros do histórico do usuário.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · opcional</small></td><td>Tipo de registro.<div class="vals"><code>todos</code> <code>decisoes_cambio</code> <code>resultados_cmv</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de registros.<small>Padrão: <code>50</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Quais foram minhas últimas decisões de câmbio?”</p><p><b>Retorno:</b> Registros, com o id de cada um.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;meu_historico&quot;,
     &quot;arguments&quot;: {
@@ -297,7 +483,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;limite&quot;: 10
     }
   }
-}</pre></div></article><article class="tool" id="remover_historico"><h3><code>remover_historico</code><span class="tag d">Altera ou exclui</span></h3><p>Exclui um registro do histórico.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · obrigatório</small></td><td>Tipo de registro.<div class="vals"><code>decisoes_cambio</code> <code>resultados_cmv</code></div></td></tr><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meu_historico.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Apague esse registro do histórico.”</p><p><b>Retorno:</b> Confirmação da exclusão.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;meu_historico&quot;,
+    &quot;arguments&quot;: {
+      &quot;tipo&quot;: &quot;decisoes_cambio&quot;,
+      &quot;limite&quot;: 10
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="remover_historico"><h3><code>remover_historico</code><span class="tag d">Altera ou exclui</span></h3><div class="cols"><div class="txt"><p>Exclui um registro do histórico.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · obrigatório</small></td><td>Tipo de registro.<div class="vals"><code>decisoes_cambio</code> <code>resultados_cmv</code></div></td></tr><tr><td><code>id</code><small>texto · obrigatório</small></td><td>Id retornado por meu_historico.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Apague esse registro do histórico.”</p><p><b>Retorno:</b> Confirmação da exclusão.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;remover_historico&quot;,
     &quot;arguments&quot;: {
@@ -305,7 +502,18 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;id&quot;: &quot;ID_DO_REGISTRO&quot;
     }
   }
-}</pre></div></article></section><section id="seg-cafe"><h2>Café</h2><p>As telas do Modo Café dentro da IA.</p><p class="note">Estas funções ainda não respondem no servidor. A documentação já descreve como elas vão funcionar.</p><article class="tool" id="painel_cafe"><h3><code>painel_cafe</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><p>Arábica, robusta e conilon em Nova York, Londres e B3, com preço por saca de 60 kg em US$ e R$.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · opcional</small></td><td>Tipo de café.<div class="vals"><code>todos</code> <code>arabica</code> <code>robusta</code> <code>conilon</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>vencimentos</code><small>sim/não · opcional</small></td><td>Inclui os vencimentos em aberto.<small>Padrão: <code>false</code></small></td></tr><tr><td><code>operacao</code><small>opção · opcional</small></td><td>Use vender para ler o índice pela ótica do produtor ou exportador.<div class="vals"><code>comprar</code> <code>vender</code></div><small>Padrão: <code>comprar</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Sou produtor. Como está o arábica por saca, em cada vencimento?”</p><p><b>Retorno:</b> Dólar usado, contratos, vencimentos e índices. Contratos sem dados aparecem em sem_dados_na_fonte.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;remover_historico&quot;,
+    &quot;arguments&quot;: {
+      &quot;tipo&quot;: &quot;decisoes_cambio&quot;,
+      &quot;id&quot;: &quot;ID_DO_REGISTRO&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-cafe"><h2>Café</h2><p>As telas do Modo Café dentro da IA.</p><p class="note">Estas funções ainda não respondem no servidor. A documentação já descreve como elas vão funcionar.</p><article class="tool" id="painel_cafe"><h3><code>painel_cafe</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><div class="cols"><div class="txt"><p>Arábica, robusta e conilon em Nova York, Londres e B3, com preço por saca de 60 kg em US$ e R$.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>tipo</code><small>opção · opcional</small></td><td>Tipo de café.<div class="vals"><code>todos</code> <code>arabica</code> <code>robusta</code> <code>conilon</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>vencimentos</code><small>sim/não · opcional</small></td><td>Inclui os vencimentos em aberto.<small>Padrão: <code>false</code></small></td></tr><tr><td><code>operacao</code><small>opção · opcional</small></td><td>Use vender para ler o índice pela ótica do produtor ou exportador.<div class="vals"><code>comprar</code> <code>vender</code></div><small>Padrão: <code>comprar</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Sou produtor. Como está o arábica por saca, em cada vencimento?”</p><p><b>Retorno:</b> Dólar usado, contratos, vencimentos e índices. Contratos sem dados aparecem em sem_dados_na_fonte.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;painel_cafe&quot;,
     &quot;arguments&quot;: {
@@ -314,7 +522,19 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;operacao&quot;: &quot;vender&quot;
     }
   }
-}</pre></div></article><article class="tool" id="calculadora_cafe"><h3><code>calculadora_cafe</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><p>Custo, resultado, margem e preço de equilíbrio por saca.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Quem faz a conta.<div class="vals"><code>exportador</code> <code>importador</code></div></td></tr><tr><td><code>quantidade</code><small>número · obrigatório</small></td><td>Quantidade em sacas.</td></tr><tr><td><code>referencia</code><small>opção · opcional</small></td><td>Contrato de bolsa usado como base.<div class="vals"><code>KC</code> <code>RC</code> <code>ICF</code> <code>CNL</code> <code>KT</code></div><small>Padrão: <code>KC</code></small></td></tr><tr><td><code>preco_usd</code><small>número · opcional</small></td><td>Preço negociado FOB, em US$ por saca. Sem ele, usa bolsa mais diferencial.</td></tr><tr><td><code>diferencial_usd</code><small>número · opcional</small></td><td>Prêmio (+) ou desconto (−) sobre a bolsa, em US$.</td></tr><tr><td><code>dolar</code><small>número · opcional</small></td><td>USD/BRL travado. Sem ele, usa a cotação ao vivo.</td></tr><tr><td><code>producao</code> <code>frete_porto</code> <code>preparo</code> <code>despacho_porto</code><small>número · exportador</small></td><td>Custos do exportador, em R$ por unidade.</td></tr><tr><td><code>financeiro_pct</code><small>número · exportador</small></td><td>Custo financeiro (ACC/ACE), em % da receita.</td></tr><tr><td><code>frete_internacional_usd</code> <code>seguro_pct</code><small>número · importador</small></td><td>Frete em US$ por unidade e seguro em % do FOB.</td></tr><tr><td><code>ii_pct</code> <code>pis_cofins_pct</code> <code>icms_pct</code><small>número · importador</small></td><td>Alíquotas, em %. Variam por NCM, estado e regime.</td></tr><tr><td><code>desembaraco</code><small>número · importador</small></td><td>Desembaraço, armazenagem e frete interno, em R$ por unidade.</td></tr><tr><td><code>revenda</code><small>número · opcional</small></td><td>Valor de revenda em R$. Necessário para calcular a margem do importador.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Vendo 1.000 sacas a US$ 300. Qual é a minha margem?”</p><p><b>Retorno:</b> Receita, custos, resultado, margem, preço de equilíbrio e contratos equivalentes.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;painel_cafe&quot;,
+    &quot;arguments&quot;: {
+      &quot;tipo&quot;: &quot;arabica&quot;,
+      &quot;vencimentos&quot;: true,
+      &quot;operacao&quot;: &quot;vender&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="calculadora_cafe"><h3><code>calculadora_cafe</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><div class="cols"><div class="txt"><p>Custo, resultado, margem e preço de equilíbrio por saca.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Quem faz a conta.<div class="vals"><code>exportador</code> <code>importador</code></div></td></tr><tr><td><code>quantidade</code><small>número · obrigatório</small></td><td>Quantidade em sacas.</td></tr><tr><td><code>referencia</code><small>opção · opcional</small></td><td>Contrato de bolsa usado como base.<div class="vals"><code>KC</code> <code>RC</code> <code>ICF</code> <code>CNL</code> <code>KT</code></div><small>Padrão: <code>KC</code></small></td></tr><tr><td><code>preco_usd</code><small>número · opcional</small></td><td>Preço negociado FOB, em US$ por saca. Sem ele, usa bolsa mais diferencial.</td></tr><tr><td><code>diferencial_usd</code><small>número · opcional</small></td><td>Prêmio (+) ou desconto (−) sobre a bolsa, em US$.</td></tr><tr><td><code>dolar</code><small>número · opcional</small></td><td>USD/BRL travado. Sem ele, usa a cotação ao vivo.</td></tr><tr><td><code>producao</code> <code>frete_porto</code> <code>preparo</code> <code>despacho_porto</code><small>número · exportador</small></td><td>Custos do exportador, em R$ por unidade.</td></tr><tr><td><code>financeiro_pct</code><small>número · exportador</small></td><td>Custo financeiro (ACC/ACE), em % da receita.</td></tr><tr><td><code>frete_internacional_usd</code> <code>seguro_pct</code><small>número · importador</small></td><td>Frete em US$ por unidade e seguro em % do FOB.</td></tr><tr><td><code>ii_pct</code> <code>pis_cofins_pct</code> <code>icms_pct</code><small>número · importador</small></td><td>Alíquotas, em %. Variam por NCM, estado e regime.</td></tr><tr><td><code>desembaraco</code><small>número · importador</small></td><td>Desembaraço, armazenagem e frete interno, em R$ por unidade.</td></tr><tr><td><code>revenda</code><small>número · opcional</small></td><td>Valor de revenda em R$. Necessário para calcular a margem do importador.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Vendo 1.000 sacas a US$ 300. Qual é a minha margem?”</p><p><b>Retorno:</b> Receita, custos, resultado, margem, preço de equilíbrio e contratos equivalentes.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;calculadora_cafe&quot;,
     &quot;arguments&quot;: {
@@ -329,14 +549,42 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;financeiro_pct&quot;: 1
     }
   }
-}</pre></div></article></section><section id="seg-aco"><h2>Aço</h2><p>As telas do Modo Aço dentro da IA.</p><p class="note">Estas funções ainda não respondem no servidor. A documentação já descreve como elas vão funcionar.</p><article class="tool" id="painel_aco"><h3><code>painel_aco</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><p>Minério, aço, metais, dólar e juros futuros, siderúrgicas, ETFs e moedas do setor.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>grupo</code><small>opção · opcional</small></td><td>Grupo de ativos.<div class="vals"><code>todos</code> <code>futuros_b3</code> <code>materias_primas</code> <code>metais</code> <code>siderurgia_brasil</code> <code>siderurgia_global</code> <code>etfs</code> <code>cambio</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>operacao</code><small>opção · opcional</small></td><td>Use vender para ler o índice pela ótica do produtor ou exportador.<div class="vals"><code>comprar</code> <code>vender</code></div><small>Padrão: <code>comprar</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Como estão as matérias-primas do aço?”</p><p><b>Retorno:</b> Ativos do grupo, com preço, variações, índice e papel no setor.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calculadora_cafe&quot;,
+    &quot;arguments&quot;: {
+      &quot;perfil&quot;: &quot;exportador&quot;,
+      &quot;quantidade&quot;: 1000,
+      &quot;preco_usd&quot;: 300,
+      &quot;dolar&quot;: 5,
+      &quot;producao&quot;: 1200,
+      &quot;frete_porto&quot;: 25,
+      &quot;preparo&quot;: 15,
+      &quot;despacho_porto&quot;: 18,
+      &quot;financeiro_pct&quot;: 1
+    }
+  }
+}&#x27;</pre></div></div></div></article></section><section id="seg-aco"><h2>Aço</h2><p>As telas do Modo Aço dentro da IA.</p><p class="note">Estas funções ainda não respondem no servidor. A documentação já descreve como elas vão funcionar.</p><article class="tool" id="painel_aco"><h3><code>painel_aco</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><div class="cols"><div class="txt"><p>Minério, aço, metais, dólar e juros futuros, siderúrgicas, ETFs e moedas do setor.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>grupo</code><small>opção · opcional</small></td><td>Grupo de ativos.<div class="vals"><code>todos</code> <code>futuros_b3</code> <code>materias_primas</code> <code>metais</code> <code>siderurgia_brasil</code> <code>siderurgia_global</code> <code>etfs</code> <code>cambio</code></div><small>Padrão: <code>todos</code></small></td></tr><tr><td><code>operacao</code><small>opção · opcional</small></td><td>Use vender para ler o índice pela ótica do produtor ou exportador.<div class="vals"><code>comprar</code> <code>vender</code></div><small>Padrão: <code>comprar</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “Como estão as matérias-primas do aço?”</p><p><b>Retorno:</b> Ativos do grupo, com preço, variações, índice e papel no setor.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;painel_aco&quot;,
     &quot;arguments&quot;: {
       &quot;grupo&quot;: &quot;materias_primas&quot;
     }
   }
-}</pre></div></article><article class="tool" id="calculadora_aco"><h3><code>calculadora_aco</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><p>Custo, resultado, margem e preço de equilíbrio por tonelada de minério, aço ou metal.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Quem faz a conta.<div class="vals"><code>exportador</code> <code>importador</code></div></td></tr><tr><td><code>quantidade</code><small>número · obrigatório</small></td><td>Quantidade em toneladas.</td></tr><tr><td><code>referencia</code><small>opção · opcional</small></td><td>Contrato de bolsa usado como base.<div class="vals"><code>FEF</code> <code>HRC</code> <code>SC</code> <code>HG</code> <code>ALI</code></div><small>Padrão: <code>FEF</code></small></td></tr><tr><td><code>preco_usd</code><small>número · opcional</small></td><td>Preço negociado FOB, em US$ por tonelada. Sem ele, usa bolsa mais diferencial.</td></tr><tr><td><code>diferencial_usd</code><small>número · opcional</small></td><td>Prêmio (+) ou desconto (−) sobre a bolsa, em US$.</td></tr><tr><td><code>dolar</code><small>número · opcional</small></td><td>USD/BRL travado. Sem ele, usa a cotação ao vivo.</td></tr><tr><td><code>producao</code> <code>frete_porto</code> <code>preparo</code> <code>despacho_porto</code><small>número · exportador</small></td><td>Custos do exportador, em R$ por unidade.</td></tr><tr><td><code>financeiro_pct</code><small>número · exportador</small></td><td>Custo financeiro (ACC/ACE), em % da receita.</td></tr><tr><td><code>frete_internacional_usd</code> <code>seguro_pct</code><small>número · importador</small></td><td>Frete em US$ por unidade e seguro em % do FOB.</td></tr><tr><td><code>ii_pct</code> <code>pis_cofins_pct</code> <code>icms_pct</code><small>número · importador</small></td><td>Alíquotas, em %. Variam por NCM, estado e regime.</td></tr><tr><td><code>desembaraco</code><small>número · importador</small></td><td>Desembaraço, armazenagem e frete interno, em R$ por unidade.</td></tr><tr><td><code>revenda</code><small>número · opcional</small></td><td>Valor de revenda em R$. Necessário para calcular a margem do importador.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Quanto custa importar 500 t de bobina a quente?”</p><p><b>Retorno:</b> CIF, tributos, custo total, resultado, margem e contratos equivalentes.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;painel_aco&quot;,
+    &quot;arguments&quot;: {
+      &quot;grupo&quot;: &quot;materias_primas&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="calculadora_aco"><h3><code>calculadora_aco</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><div class="cols"><div class="txt"><p>Custo, resultado, margem e preço de equilíbrio por tonelada de minério, aço ou metal.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>perfil</code><small>opção · obrigatório</small></td><td>Quem faz a conta.<div class="vals"><code>exportador</code> <code>importador</code></div></td></tr><tr><td><code>quantidade</code><small>número · obrigatório</small></td><td>Quantidade em toneladas.</td></tr><tr><td><code>referencia</code><small>opção · opcional</small></td><td>Contrato de bolsa usado como base.<div class="vals"><code>FEF</code> <code>HRC</code> <code>SC</code> <code>HG</code> <code>ALI</code></div><small>Padrão: <code>FEF</code></small></td></tr><tr><td><code>preco_usd</code><small>número · opcional</small></td><td>Preço negociado FOB, em US$ por tonelada. Sem ele, usa bolsa mais diferencial.</td></tr><tr><td><code>diferencial_usd</code><small>número · opcional</small></td><td>Prêmio (+) ou desconto (−) sobre a bolsa, em US$.</td></tr><tr><td><code>dolar</code><small>número · opcional</small></td><td>USD/BRL travado. Sem ele, usa a cotação ao vivo.</td></tr><tr><td><code>producao</code> <code>frete_porto</code> <code>preparo</code> <code>despacho_porto</code><small>número · exportador</small></td><td>Custos do exportador, em R$ por unidade.</td></tr><tr><td><code>financeiro_pct</code><small>número · exportador</small></td><td>Custo financeiro (ACC/ACE), em % da receita.</td></tr><tr><td><code>frete_internacional_usd</code> <code>seguro_pct</code><small>número · importador</small></td><td>Frete em US$ por unidade e seguro em % do FOB.</td></tr><tr><td><code>ii_pct</code> <code>pis_cofins_pct</code> <code>icms_pct</code><small>número · importador</small></td><td>Alíquotas, em %. Variam por NCM, estado e regime.</td></tr><tr><td><code>desembaraco</code><small>número · importador</small></td><td>Desembaraço, armazenagem e frete interno, em R$ por unidade.</td></tr><tr><td><code>revenda</code><small>número · opcional</small></td><td>Valor de revenda em R$. Necessário para calcular a margem do importador.</td></tr></tbody></table><p><b>Pergunte assim:</b> “Quanto custa importar 500 t de bobina a quente?”</p><p><b>Retorno:</b> CIF, tributos, custo total, resultado, margem e contratos equivalentes.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;calculadora_aco&quot;,
     &quot;arguments&quot;: {
@@ -352,16 +600,46 @@ pre{margin:0;padding:4px 14px 14px;overflow:auto;font:13px/1.6 ui-monospace,Menl
       &quot;revenda&quot;: 5200
     }
   }
-}</pre></div></article><article class="tool" id="noticias_setor"><h3><code>noticias_setor</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><p>Notícias filtradas só para café ou só para aço, metalurgia e mineração.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>mercado</code><small>opção · obrigatório</small></td><td>Setor.<div class="vals"><code>cafe</code> <code>aco</code></div></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de notícias.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “O que saiu sobre siderurgia?”</p><p><b>Retorno:</b> Título, link, data e fonte de cada notícia.</p><div class="code"><div class="cap"><span>Chamada</span><button type="button">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;calculadora_aco&quot;,
+    &quot;arguments&quot;: {
+      &quot;perfil&quot;: &quot;importador&quot;,
+      &quot;quantidade&quot;: 500,
+      &quot;referencia&quot;: &quot;HRC&quot;,
+      &quot;frete_internacional_usd&quot;: 35,
+      &quot;seguro_pct&quot;: 0.3,
+      &quot;ii_pct&quot;: 12,
+      &quot;pis_cofins_pct&quot;: 11.75,
+      &quot;icms_pct&quot;: 18,
+      &quot;desembaraco&quot;: 180,
+      &quot;revenda&quot;: 5200
+    }
+  }
+}&#x27;</pre></div></div></div></article><article class="tool" id="noticias_setor"><h3><code>noticias_setor</code><span class="tag r">Consulta</span><span class='tag soon'>Em implantação</span></h3><div class="cols"><div class="txt"><p>Notícias filtradas só para café ou só para aço, metalurgia e mineração.</p><table><thead><tr><th>Parâmetro</th><th>Descrição</th></tr></thead><tbody><tr><td><code>mercado</code><small>opção · obrigatório</small></td><td>Setor.<div class="vals"><code>cafe</code> <code>aco</code></div></td></tr><tr><td><code>limite</code><small>número · opcional</small></td><td>Quantidade de notícias.<small>Padrão: <code>10</code></small></td></tr></tbody></table><p><b>Pergunte assim:</b> “O que saiu sobre siderurgia?”</p><p><b>Retorno:</b> Título, link, data e fonte de cada notícia.</p></div><div class="ex"><div class="code"><div class="cap"><span class="tabs"><button type="button" aria-pressed="true">JSON</button><button type="button" aria-pressed="false">cURL</button></span><button type="button" class="cp">Copiar</button></div><pre tabindex="0">{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
   &quot;params&quot;: {
     &quot;name&quot;: &quot;noticias_setor&quot;,
     &quot;arguments&quot;: {
       &quot;mercado&quot;: &quot;aco&quot;
     }
   }
-}</pre></div></article></section></main></div>
+}</pre><pre tabindex="0" hidden>curl -s -X POST https://mcp.treend.com.br/mcp/SEU_LINK_PESSOAL \
+  -H &#x27;content-type: application/json&#x27; \
+  -H &#x27;accept: application/json, text/event-stream&#x27; \
+  -d &#x27;{ &quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;noticias_setor&quot;,
+    &quot;arguments&quot;: {
+      &quot;mercado&quot;: &quot;aco&quot;
+    }
+  }
+}&#x27;</pre></div></div></div></article></section></main></div>
 <script>
-document.querySelectorAll('.cap button').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre').textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto'}setTimeout(()=>b.textContent='Copiar',1600)}));
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{const l=[...b.parentNode.children],i=l.indexOf(b);l.forEach((x,n)=>x.setAttribute('aria-pressed',n===i));b.closest('.code').querySelectorAll('pre').forEach((x,n)=>x.hidden=n!==i)}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.closest('.code').querySelector('pre:not([hidden])').textContent);b.textContent='Copiado'}catch{b.textContent='Selecione o texto'}setTimeout(()=>b.textContent='Copiar',1600)}));
 const q=document.getElementById('q'),n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 q.addEventListener('input',()=>{const v=n(q.value.trim());let g=null,c=0;const end=()=>{if(g)g.hidden=!!v&&!c};document.querySelectorAll('nav>*').forEach(e=>{if(e.classList.contains('grp')){end();g=e;c=0}else{const ok=!v||n(e.textContent+(g?g.textContent:'')).includes(v);e.hidden=!ok;e.style.display=ok?'':'none';if(ok)c++}});end()});
 </script></body></html>

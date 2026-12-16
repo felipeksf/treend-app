@@ -12,7 +12,8 @@
 const AVISO = 'Conteúdo informativo. A Treend não faz recomendação de investimento.'
 const LB_SACA = 60 / 0.45359237
 const FREQ = [['h1', 'ultima_hora'], ['h4', 'uma_vez_ao_dia'], ['d1', 'uma_vez_na_semana'], ['w1', 'duas_vezes_no_mes'], ['m1', 'uma_vez_ao_mes']]
-const COL_ACO = { h1: 'RSI|1', h4: 'RSI|5', d1: 'RSI|15', w1: 'RSI|30', m1: 'RSI|60' }
+// REGRA DA PLATAFORMA (não alterar): última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min, 2x no mês = 30 min, 1x ao mês = 60 min.
+export const COL_ACO = { h1: 'RSI|1', h4: 'RSI|5', d1: 'RSI|15', w1: 'RSI|30', m1: 'RSI|60' }
 
 export const CAFE = [
   { raiz: 'KC', bolsa: 'ICEUS', nomeBolsa: 'ICE US (Nova York)', tipo: 'arabica', meses: 'HKNUZ', unidade: 'US¢/lb', sacas: 37500 / LB_SACA },
