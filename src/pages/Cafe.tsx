@@ -13,6 +13,7 @@ import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
 import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import AssetAlertModal from '../components/AssetAlertModal'
 import Gate from '../components/Gate'
+import { TopSliders } from '../components/Sliders'
 import { useNewsFeed } from './Dashboard'
 import { openAsset } from './Mercado'
 
@@ -36,6 +37,7 @@ export default function Cafe() {
   return (
     <div className="page">
       <PageHeader eyebrow={<><Coffee size={13} /> Modo café</>} title="Mercado de café," accent="contrato a contrato." sub="Arábica, robusta e conilon nas bolsas de Nova York, Londres e São Paulo, com o índice Treend e o preço convertido para a saca de 60 kg." />
+      <TopSliders />
       <Gate what="o mercado de café"><Board /></Gate>
     </div>
   )
@@ -81,7 +83,7 @@ function Board() {
         <ClassicBlocks rows={[...main, ...data.filter((c) => c.maturity && full(c) && !main.includes(c))].map((c) => ({
           id: c.symbol, title: `${c.root.kind} · ${c.root.place}${c.maturity ? ` · ${c.maturity.label}` : ''}`, sub: `${c.ticker} · ${c.root.exLabel}`,
           onOpen: () => openAsset(nav, c, 'commod'), onBlock: () => setRadar(c),
-          right: <div style={{ textAlign: 'right' }}><b className="mono">{usd ? `R$ ${num(perBag(c.price, c.root.unit, usd).brl ?? 0, 2)}` : dash(c.price, priceDigits(c.price))}</b><div className="tiny faint">por saca{c.change_pct != null && <> · <Delta v={c.change_pct} /></>}</div></div>,
+          right: <div style={{ textAlign: 'right' }}><b className="mono">{perBag(c.price, c.root.unit, usd).usd != null ? `US$ ${num(perBag(c.price, c.root.unit, usd).usd!, 2)}` : dash(c.price, priceDigits(c.price))}</b><div className="tiny faint">por saca{usd && perBag(c.price, c.root.unit, usd).brl != null ? ` · R$ ${num(perBag(c.price, c.root.unit, usd).brl!, 2)}` : ''}{c.change_pct != null && <> · <Delta v={c.change_pct} /></>}</div></div>,
           scores: TFS.map(([k]) => idx(c, k)),
         }))} />
       ) : (<>

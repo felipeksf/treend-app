@@ -20,7 +20,7 @@ import { MarketSwitch, Overview } from './Modos'
 import { useMarkets } from '../lib/favorites'
 import type { ClassKey } from '../lib/classes'
 import { useFxMode } from '../lib/fxMode'
-import { BrandsSlider, QuotesSlider } from '../components/Sliders'
+import { TopSliders } from '../components/Sliders'
 import { HELP } from '../lib/help'
 
 const HERO_CCY = ['USD', 'EUR', 'GBP', 'CNY']
@@ -115,7 +115,7 @@ function Dashboard({ onMarket, fxOnly }: { onMarket: (k: ClassKey) => void; fxOn
       {mview === 'map' ? <MarketMap k="fx" /> : <>
 
 
-      <div className="sliders"><QuotesSlider /><BrandsSlider /></div>
+      <TopSliders />
 
       <div className="insights" style={{ marginBottom: 20 }}>
         {best && (

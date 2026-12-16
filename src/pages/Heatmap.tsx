@@ -5,6 +5,7 @@ import { CLASSES } from '../lib/classes'
 import { useClassTabs } from '../components/ClassTabs'
 import { Access } from './StocksInvest'
 import Gate from '../components/Gate'
+import { TopSliders } from '../components/Sliders'
 import { Grid3x3 } from 'lucide-react'
 import { CURRENCIES, FREQUENCIES, pick, signal, useHeatmap, volatility, momentum, type HeatScore } from '../lib/heatmap'
 import { useQuotes } from '../lib/rates'
@@ -48,11 +49,12 @@ export function FxHeatmap() {
         actions={<div className="row gap-8 wrap"><ViewSwitch value={view} onChange={setView} /><FxProfileSwitch value={profile} onChange={(v) => { setProfile(v); setFocus(null) }} /></div>}
       />
 
+      <TopSliders />
       {view === 'blocks' ? (isLoading ? <Skel h={380} /> : (
         <ClassicBlocks labels={FREQUENCIES.map((f) => f.label)} rows={CURRENCIES.map((c) => ({
           id: c, title: <span className="row gap-8"><span className="flag">{q?.[c]?.flag ?? '•'}</span>{c}</span>, sub: 'Índice de confiança por janela de operação',
           right: <b className="mono">R$ {q?.[c] ? num(q[c].bid, 4) : '—'}</b>,
-          scores: FREQUENCIES.map((f) => pick(data, profile, c, f.key)?.heat_x ?? null),
+          scores: FREQUENCIES.map((f) => { const h = pick(data, profile, c, f.key); return h ? { x: h.heat_x, y: h.heat_y, vol: volatility(h), mom: momentum(h) } : null }),
           onBlock: (i) => { const s = pick(data, profile, c, FREQUENCIES[i].key); if (s) setAlertFor(s) },
           onOpen: () => nav(`/projecoes?ccy=${c}&f=daily`),
         }))} />

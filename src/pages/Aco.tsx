@@ -12,6 +12,7 @@ import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
 import AssetAlertModal from '../components/AssetAlertModal'
 import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import Gate from '../components/Gate'
+import { TopSliders } from '../components/Sliders'
 import { useNewsFeed } from './Dashboard'
 import { openAsset } from './Mercado'
 
@@ -34,6 +35,7 @@ export default function Aco() {
   return (
     <div className="page">
       <PageHeader eyebrow={<><Factory size={13} /> Modo aço</>} title="Metalurgia e siderurgia," accent="do minério ao câmbio." sub="Minério de ferro, aço, metais, siderúrgicas e as moedas que definem o poder de compra e de venda do setor, com o índice Treend em cada frequência de operação." />
+      <TopSliders />
       <Gate what="o mercado do aço"><Board /></Gate>
     </div>
   )

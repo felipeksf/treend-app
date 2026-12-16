@@ -1,4 +1,5 @@
 import { COFFEE_FRAME_LABEL, isSector } from '../lib/coffeeMode'
+import { TopSliders } from '../components/Sliders'
 import { FxHeatmap } from './Heatmap'
 import Select from '../components/Select'
 import { Flame, Grid3x3, LayoutGrid } from 'lucide-react'
@@ -61,8 +62,13 @@ export default function StocksInvest() {
 }
 
 export function Access({ market = 'us' }: { market?: Market }) {
-  const { hasStocksAccess, loading } = useRoles()
   if (market === 'fx') return <FxHeatmap />
+  // Sliders do topo: moedas + os ativos deste mercado (B3, stocks, cripto, commodities, FIIs).
+  return <><TopSliders k={market} /><AccessBody market={market} /></>
+}
+
+function AccessBody({ market }: { market: Market }) {
+  const { hasStocksAccess, loading } = useRoles()
   if (market !== 'b3' && market !== 'us') return <Board market={market} />
   if (loading) return <Skel h={420} />
   if (!hasStocksAccess)

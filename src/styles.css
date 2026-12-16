@@ -2222,20 +2222,44 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 .cafe-card { display: flex; flex-direction: column; }
 .cafe-card > .row.gap-8:last-child { margin-top: auto; }
 
-/* Blocos clássicos (painéis café/aço/câmbio) */
-.cb-card { padding: 16px 18px; }
-.cb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; min-height: 2.6em; }
+/* Painel (blocos do app clássico) — café/aço/câmbio */
+.cb-card { padding: 4px 0 8px; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.cb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; min-height: 2.6em; }
 .cb-title { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
 .cb-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb-head > :last-child:not(:first-child) { flex: none; }
-.cb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.cb-block { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-rows: 2.4em auto auto auto; justify-items: center; align-items: center; text-align: center; padding: 12px 8px; border-radius: 14px;
-  background: color-mix(in srgb, var(--c) 13%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); transition: transform .15s, box-shadow .15s; }
-.cb-block:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 22%, transparent); }
-.cb-block i { font-style: normal; font-size: 11.5px; color: var(--text-3); line-height: 1.2; align-self: start; }
-.cb-block b { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; color: var(--c); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.cb-block span { font-size: 12px; font-weight: 600; color: var(--c); }
-.cb-block em { font-style: normal; font-size: 11px; color: var(--text-3); margin-top: 2px; }
-.cb-block.off { cursor: default; background: var(--surface-2); border-color: var(--line); opacity: .55; }
-.cb-block.off b, .cb-block.off span { color: var(--text-3); }
-@media (max-width: 720px) { .cb-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .cb-grid { overflow-x: auto; grid-template-columns: repeat(5, minmax(190px, 1fr)); scrollbar-width: thin; padding-bottom: 6px; } }
+.cb-block { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; min-width: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), color-mix(in srgb, var(--c) 3%, transparent)); border: 0; transition: transform .18s, box-shadow .18s; }
+.cb-block.extreme { box-shadow: 0 0 36px -6px color-mix(in srgb, var(--c) 40%, transparent); }
+.cb-block:hover { transform: translateY(-2px); box-shadow: 0 10px 26px color-mix(in srgb, var(--c) 22%, transparent); }
+.cb-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cb-top b { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.cb-pill { align-self: flex-start; flex: none; font-size: 9px; border: 0 !important; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; color: var(--c);
+  border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 9%, transparent); white-space: nowrap; }
+.cb-zone { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
+.cb-zone svg { color: var(--c); flex: none; }
+.cb-tip { margin: 0; font-size: 11.5px; color: var(--text-3); min-height: 1.4em; }
+.cb-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cb-stats { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.cb-stats > div { text-align: center; background: color-mix(in srgb, var(--text) 4%, transparent); border-radius: 10px; padding: 4px 2px; min-width: 0; }
+.cb-stats i { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-stats b { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.cb-stats i { display: block; font-style: normal; font-size: 9px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); }
+.cb-field { position: relative; height: 80px; border-radius: 14px; -webkit-mask-image: radial-gradient(130% 120% at 50% 50%, #000 60%, transparent 100%); mask-image: radial-gradient(130% 120% at 50% 50%, #000 60%, transparent 100%); overflow: hidden; margin-top: 4px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--down) 70%, transparent), color-mix(in srgb, var(--orange) 60%, transparent) 25%, color-mix(in srgb, var(--amber) 60%, transparent) 50%, color-mix(in srgb, var(--lime) 60%, transparent) 75%, color-mix(in srgb, var(--up) 70%, transparent));
+  background-image: linear-gradient(to right, rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(to right, color-mix(in srgb, var(--down) 70%, transparent), color-mix(in srgb, var(--orange) 60%, transparent) 25%, color-mix(in srgb, var(--amber) 60%, transparent) 50%, color-mix(in srgb, var(--lime) 60%, transparent) 75%, color-mix(in srgb, var(--up) 70%, transparent));
+  background-size: 20% 25%, 20% 25%, 100% 100%; }
+.cb-dot { position: absolute; width: 16px; height: 16px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); border: 2px solid #fff;
+  box-shadow: 0 0 14px var(--c), 0 0 28px color-mix(in srgb, var(--c) 35%, transparent); animation: cb-pulse 3s ease-in-out infinite; }
+@keyframes cb-pulse { 50% { box-shadow: 0 0 4px var(--c), 0 0 40px color-mix(in srgb, var(--c) 55%, transparent); } }
+.cb-leg { display: flex; justify-content: center; gap: 12px; font-size: 9.5px; color: var(--text-3); }
+.cb-leg span { display: inline-flex; align-items: center; gap: 4px; }
+.cb-leg i { width: 8px; height: 8px; border-radius: 50%; }
+.cb-block.off { cursor: default; opacity: .55; background: color-mix(in srgb, var(--text) 4%, transparent); }
+.cb-empty { display: grid; place-items: center; min-height: 180px; color: var(--text-3); font-size: 12px; }
+
+/* 2ª faixa de cotações (ativos da tela) */
+.ticker.ticker-2 { border-top: 0; }
+.ticker.ticker-2 .ticker-track { animation-direction: reverse; }

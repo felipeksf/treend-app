@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { signal } from '../lib/fx'
-import { Seg } from './ui'
+import { TrendingDown, TrendingUp } from 'lucide-react'
+import { Gauge, Seg } from './ui'
 
 /* Visualização "Blocos clássicos": a leitura do app clássico da Treend — cada ativo com as 5 janelas em blocos
  * completos (score, confiança e cenário pelas mesmas faixas do clássico), nas cores e layout do novo app. */
@@ -16,16 +17,57 @@ export const ViewSwitch = ({ value, onChange }: { value: View; onChange: (v: Vie
 )
 
 export const WINDOWS = ['Última hora', '1x ao dia', '1x na semana', '2x no mês', '1x ao mês']
-export type BlockRow = { id: string; title: ReactNode; sub?: ReactNode; right?: ReactNode; scores: (number | null)[]; onOpen?: () => void; onBlock?: (i: number) => void }
+/** One window reading: index (heat_x) plus, when the source has them, heat_y, volatility and momentum. */
+export type Reading = number | { x: number; y?: number | null; vol?: number | null; mom?: number | null }
+export type BlockRow = { id: string; title: ReactNode; sub?: ReactNode; right?: ReactNode; scores: (Reading | null)[]; onOpen?: () => void; onBlock?: (i: number) => void }
 
 export const LEGEND = [
   { t: 'Crítica', c: 'var(--down)', r: '0–19' }, { t: 'Atenção', c: 'var(--orange)', r: '20–35' }, { t: 'Cautela', c: 'var(--orange)', r: '36–44' },
   { t: 'Moderada', c: 'var(--amber)', r: '45–49' }, { t: 'Moderada-Alta', c: 'var(--lime)', r: '50–79' }, { t: 'Alta', c: 'var(--up)', r: '80–89' }, { t: 'Muito Alta', c: 'var(--up)', r: '90–100' },
 ]
 
+// Same texts and thresholds as the classic HeatmapBlock.
+const classic = (x: number) =>
+  x >= 90 ? { zone: 'Zona Muito Alta', tip: 'Condições muito otimistas.', up: true } :
+  x >= 80 ? { zone: 'Zona Alta', tip: 'Condições otimistas.', up: true } :
+  x >= 50 ? { zone: 'Cenário moderado-alto', tip: 'Cenário moderado para alto.', up: true } :
+  x >= 45 ? { zone: 'Cenário intermediário', tip: 'Cenário neutro. Avalie com atenção.', up: true } :
+  x >= 20 ? { zone: 'Cautela', tip: 'Pressão no preço. Atenção.', up: false } :
+  { zone: 'Cenário Crítico', tip: 'Momento de atenção.', up: false }
+const zoneMsg = (x: number) => (x <= 20 ? 'Cenário pessimista para tomada de decisão' : x <= 40 ? 'Cenário não saudável para tomada de decisão' : x <= 60 ? 'Cenário Neutro para tomada de decisão' : x <= 80 ? 'Cenário OK para tomada de decisão' : 'Cenário interessante para tomada de decisão')
+
+function Block({ label, r, onClick }: { label: string; r: Reading | null; onClick?: () => void }) {
+  if (r == null) return <div className="cb-block off"><div className="cb-top"><b>{label}</b></div><div className="cb-empty">sem dado</div></div>
+  const v = typeof r === 'number' ? { x: r } : r
+  const x = v.x, g = signal(x), c = classic(x)
+  const y = v.y ?? 55
+  const vol = v.vol ? v.vol : Math.abs(x - 50) / 50 * 3 + 0.5
+  const mom = v.mom ? v.mom : (x - 50) / 50 * 1.5
+  const extreme = x <= 20 || x >= 85
+  return (
+    <button type="button" className={`cb-block ${extreme ? 'extreme' : ''}`} style={{ ['--c' as string]: g.color }} onClick={onClick}>
+      <div className="cb-top"><b>{label}</b></div><span className="cb-pill">● {g.label}</span>
+      <div className="cb-zone">{c.up ? <TrendingUp size={14} /> : <TrendingDown size={14} />}{c.zone}</div>
+      <p className="cb-tip">{c.tip}</p>
+      <div className="cb-mid">
+        <Gauge value={x} color={g.color} size={120} label={g.summary.toUpperCase()} />
+        <div className="cb-stats">
+          <div><b>{vol.toFixed(1)}%</b><i>Volatilidade</i></div>
+          <div><b style={{ color: mom >= 0 ? 'var(--up)' : 'var(--down)' }}>{mom >= 0 ? '+' : ''}{mom.toFixed(1)}</b><i>Momentum</i></div>
+          <div><b>{Math.round(x)}/100</b><i>Score</i></div>
+        </div>
+      </div>
+      <div className="cb-field" title={zoneMsg(x)}>
+        <span className="cb-dot" style={{ left: `${x}%`, top: `${Math.min(92, Math.max(8, y))}%` }} />
+      </div>
+      <div className="cb-leg"><span><i style={{ background: 'var(--down)' }} />Pressão</span><span><i style={{ background: 'var(--amber)' }} />Equilíbrio</span><span><i style={{ background: 'var(--up)' }} />Interessante</span></div>
+    </button>
+  )
+}
+
 export default function ClassicBlocks({ rows, labels = WINDOWS }: { rows: BlockRow[]; labels?: string[] }) {
   return (
-    <div className="stack gap-12">
+    <div className="stack gap-16">
       {rows.map((r) => (
         <div key={r.id} className="card cb-card">
           <div className="cb-head" onClick={r.onOpen} style={{ cursor: r.onOpen ? 'pointer' : undefined }}>
@@ -33,16 +75,7 @@ export default function ClassicBlocks({ rows, labels = WINDOWS }: { rows: BlockR
             {r.right}
           </div>
           <div className="cb-grid">
-            {labels.map((l, i) => {
-              const x = r.scores[i]
-              if (x == null) return <div key={l} className="cb-block off"><i>{l}</i><b>—</b><span>sem dado</span></div>
-              const g = signal(x)
-              return (
-                <button key={l} type="button" className="cb-block" style={{ ['--c' as string]: g.color }} onClick={() => r.onBlock?.(i)}>
-                  <i>{l}</i><b>{Math.round(x)}</b><span>{g.label}</span><em>{g.summary}</em>
-                </button>
-              )
-            })}
+            {labels.map((l, i) => <Block key={l} label={l} r={r.scores[i] ?? null} onClick={() => r.onBlock?.(i)} />)}
           </div>
         </div>
       ))}

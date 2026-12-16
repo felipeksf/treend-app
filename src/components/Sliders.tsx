@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { ORDER, useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
+import { useQuery } from '@tanstack/react-query'
+import { priceDigits, scanClass, type ClassKey } from '../lib/classes'
+import { useCoffee, useSteel } from '../lib/coffeeMode'
 
 /* The two dashboard sliders from the classic app: live quotes and brands. */
 
@@ -90,4 +93,35 @@ export function BrandsSlider() {
       <div className="slider-track">{row}{row.map((r, i) => <span key={i} style={{ display: 'contents' }}>{r}</span>)}</div>
     </div>
   )
+}
+
+/** Second slider: live quotes of the screen's asset type (café, aço, cripto, B3…). */
+export function AssetSlider({ k }: { k: ClassKey }) {
+  const [coffee] = useCoffee()
+  const [steel] = useSteel()
+  const { data } = useQuery({ queryKey: ['ticker', k, coffee, steel], queryFn: ({ signal }) => scanClass(k, { limit: 40, signal }), staleTime: 60_000, refetchInterval: 2 * 60_000 })
+  const rows = (data ?? []).filter((r) => r.price != null)
+  const list = (coffee || steel ? rows : [...rows].sort((a, b) => (b.value_traded ?? 0) - (a.value_traded ?? 0))).slice(0, 30)
+  if (!list.length) return <div className="slider" />
+  const row = list.map((r) => (
+    <span className="slide" key={r.symbol}>
+      {r.logo ? <img src={r.logo} alt="" style={{ width: 18, height: 18, borderRadius: '50%' }} /> : null}
+      <span className="slide-name">{r.ticker}</span>
+      <b className="mono">{r.cur ? `${r.cur} ` : ''}{num(r.price!, priceDigits(r.price))}</b>
+      {r.change_pct != null && <span className={`mono slide-d ${r.change_pct > 0 ? 'up' : r.change_pct < 0 ? 'down' : 'faint'}`}>{r.change_pct >= 0 ? '+' : ''}{num(r.change_pct, 2)}%</span>}
+    </span>
+  ))
+  return (
+    <div className="slider slow" aria-label="Cotações dos ativos">
+      <div className="slider-track">{row}{row.map((r, i) => <span key={i} style={{ display: 'contents' }}>{r}</span>)}</div>
+    </div>
+  )
+}
+
+/** The two top sliders: currencies on top, the screen's assets below (brands when the screen has no asset type). */
+export function TopSliders({ k }: { k?: ClassKey | null }) {
+  const [coffee] = useCoffee()
+  const [steel] = useSteel()
+  const cls = coffee || steel ? 'commod' : k && k !== 'fx' ? k : null
+  return <div className="sliders"><QuotesSlider />{cls ? <AssetSlider key={cls} k={cls} /> : <BrandsSlider />}</div>
 }
