@@ -34,7 +34,7 @@ O spread, quase sempre, e principalmente por volume. Uma empresa que concentra o
 
 Tarifas fixas também costumam ser negociáveis ou dispensáveis em contrato. O IOF não: é tributo, e nenhuma leitura de momento ou negociação altera a alíquota.
 
-A ordem recomendada é negociar o spread primeiro, porque o ganho é permanente e vale para todas as operações futuras, e depois cuidar do dia da operação.
+Uma ordem comum é negociar o spread primeiro, porque o ganho é permanente e vale para todas as operações futuras, e depois cuidar do dia da operação.
 
 ## Quais são os erros comuns?
 

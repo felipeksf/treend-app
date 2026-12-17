@@ -51,7 +51,7 @@ Probablemente no. Tiene más sentido para conversiones regulares o montos altos.
 ## Seguir leyendo
 
 - [Qué es Treend](https://novo.treend.com.br/es/treend-pro)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Qué no hace Treend y qué puede salir mal](https://novo.treend.com.br/es/treend-pro/limites)
 - [Para quién es Treend](https://novo.treend.com.br/es/treend-pro/para-quien-es)
 - [Cuánto me cuesta el spread del cambio](https://novo.treend.com.br/es/cambio/coste-del-spread)

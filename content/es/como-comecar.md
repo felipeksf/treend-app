@@ -57,6 +57,6 @@ Sí. Los primeros 7 días tienen garantía incondicional, sin necesidad de justi
 
 - [Qué es Treend](https://novo.treend.com.br/es/treend-pro)
 - [Para quién es Treend](https://novo.treend.com.br/es/treend-pro/para-quien-es)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Qué no hace Treend y qué puede salir mal](https://novo.treend.com.br/es/treend-pro/limites)
 - [Preguntas frecuentes sobre Treend](https://novo.treend.com.br/es/treend-pro/preguntas)

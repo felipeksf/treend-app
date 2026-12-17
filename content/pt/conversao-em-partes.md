@@ -24,7 +24,7 @@ Ninguém recalcula considerando o custo por operação, nem considera que o parc
 
 Poucas e desiguais, não muitas e iguais. Em vez de doze parcelas mensais idênticas, trabalhe com três ou quatro execuções por período, com tamanho variável conforme a posição do preço.
 
-A regra prática: converta uma parcela maior quando o preço estiver na parte favorável da faixa e uma parcela mínima quando estiver na parte desfavorável, mantendo sempre o compromisso de cumprir o total até a data-limite.
+Um exemplo de regra que empresas escrevem: parcelas maiores quando o preço está numa faixa definida previamente por elas e parcelas mínimas fora dela, sempre cumprindo o total até a data-limite. A faixa e o tamanho das parcelas são decisão da empresa.
 
 Isso preserva a proteção do parcelamento e devolve o critério que a regra fixa havia eliminado.
 

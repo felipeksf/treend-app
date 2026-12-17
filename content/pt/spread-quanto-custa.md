@@ -49,5 +49,5 @@ Ajuda, mas o dia da operação costuma pesar mais: a variação anual do dólar 
 - [Como saber se o dólar está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/dolar-caro-ou-barato)
 - [Qual o melhor momento para converter meus dólares em real](https://novo.treend.com.br/pt/cambio/melhor-momento-converter-dolar-em-real)
 - [Recebo em dólar: devo converter tudo de uma vez ou aos poucos](https://novo.treend.com.br/pt/cambio/converter-de-uma-vez-ou-aos-poucos)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [O que é a Treend](https://novo.treend.com.br/pt/treend-pro)

@@ -1,8 +1,8 @@
-Una persona del área financiera carga las monedas que la empresa opera, define el rango que considera favorable en cada una y recibe el aviso cuando se alcanza. La decisión de cerrar sigue siendo interna y la operación sigue en el banco. Treend entra como referencia de precio, no como ejecutora.
+Una persona del área financiera carga las monedas que la empresa opera, define en cada una el rango del índice que quiere seguir y recibe el aviso cuando se alcanza. La decisión de cerrar sigue siendo interna y la operación sigue en el banco. Treend entra como referencia de precio, no como ejecutora.
 
 ## ¿Cuál es el problema, en la práctica?
 
-La empresa ya tiene banco, ejecutivo de cuenta y proceso de pago. Lo que no tiene es una referencia propia sobre el precio de la moneda: algo que diga, sin interés en el cierre, si hoy está caro o barato para esa moneda.
+La empresa ya tiene banco, ejecutivo de cuenta y proceso de pago. Lo que no tiene es una referencia propia sobre el precio de la moneda: algo que diga, sin interés en el cierre, si hoy el precio está por encima o por debajo del promedio de esa moneda.
 
 Sin eso, la decisión depende de dos fuentes malas: la cotización de pantalla, que no dice nada sobre si es alta o baja, y la opinión de quien gana con el spread.
 
@@ -22,7 +22,7 @@ Ninguno de los dos responde "¿el precio de hoy es bueno?". El primero no tiene 
 
 ## ¿Cómo queda la rutina del área financiera?
 
-En la configuración inicial, una sola sesión: cargar las monedas que la empresa realmente opera y definir en cada una el rango de 0 a 100 considerado favorable para ejecutar.
+En la configuración inicial, una sola sesión: cargar las monedas que la empresa realmente opera y definir en cada una el rango de 0 a 100 que la empresa quiere seguir.
 
 Después no hay rutina de seguimiento. El aviso llega cuando se alcanza el rango, y la persona responsable verifica si hay ventana abierta y caja disponible. Si la hay, ejecuta en el banco; si no, espera el próximo.
 

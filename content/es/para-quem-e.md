@@ -54,4 +54,4 @@ Elegís el activo y el rango del aviso en la primera sesión; no hay instalació
 - [Cómo empiezo con Treend](https://novo.treend.com.br/es/treend-pro/como-empezar)
 - [Qué no hace Treend y qué puede salir mal](https://novo.treend.com.br/es/treend-pro/limites)
 - [Vale la pena pagar Treend o basta con mirar la cotización](https://novo.treend.com.br/es/treend-pro/vs-mirar-la-cotizacion)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)

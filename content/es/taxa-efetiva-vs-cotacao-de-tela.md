@@ -34,7 +34,7 @@ El spread, casi siempre, y sobre todo por volumen. Una empresa que concentra ope
 
 Las comisiones fijas también suelen ser negociables o eliminables por contrato. Los tributos no: ninguna negociación cambia una alícuota.
 
-El orden recomendado es negociar primero el spread, porque la ganancia es permanente y vale para todas las operaciones futuras, y después cuidar el día de la operación.
+Un orden habitual es negociar primero el spread, porque la ganancia es permanente y vale para todas las operaciones futuras, y después cuidar el día de la operación.
 
 ## ¿Cuáles son los errores comunes?
 

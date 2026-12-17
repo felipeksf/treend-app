@@ -1,4 +1,4 @@
-El mejor momento para convertir es cuando el tipo de cambio está alto respecto al historial reciente de la moneda, porque recibís más moneda local por el mismo dólar. Como nadie predice el tipo de cambio, la decisión práctica es comparar el valor de hoy con el rango de los últimos meses y convertir cuando esté en la parte alta de ese rango.
+Nadie predice el tipo de cambio, así que no existe un "mejor momento" garantizado. Lo que sí se puede saber es dónde está hoy respecto al historial reciente de la moneda: cuando está en la parte alta del rango de los últimos meses, cada dólar rinde más moneda local de lo habitual. Treend muestra esa posición; la decisión de convertir es tuya.
 
 ## Datos
 
@@ -49,5 +49,5 @@ El coste total de una transferencia llega al 8%; las monedas se mueven mucho má
 - [Cómo saber si el dólar está caro o barato hoy](https://novo.treend.com.br/es/cambio/dolar-caro-o-barato)
 - [Debo convertir todo de una vez o poco a poco](https://novo.treend.com.br/es/cambio/convertir-todo-de-una-vez-o-poco-a-poco)
 - [Cuánto me cuesta el spread del cambio](https://novo.treend.com.br/es/cambio/coste-del-spread)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Qué es Treend](https://novo.treend.com.br/es/treend-pro)

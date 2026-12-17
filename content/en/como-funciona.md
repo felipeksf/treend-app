@@ -10,7 +10,7 @@ Treend compares each asset's current price with that asset's own history and ret
 
 ## What does the 0-to-100 number mean?
 
-It means where today's price sits inside the asset's own history. Near 100, the price is in a range that asset has rarely been in, which for a buyer is unusually cheap. Near 0, the opposite. The number is not a quality score: it says nothing about whether the company or the currency is good, only where the price is.
+It means where today's price sits inside the asset's own history. Near 100, the price is in a range that asset has rarely been in, well below its usual level. Near 0, the opposite. The number is not a quality score: it says nothing about whether the company or the currency is good, only where the price is.
 
 ## Why are there several timeframes?
 

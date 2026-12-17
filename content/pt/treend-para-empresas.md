@@ -1,8 +1,8 @@
-Uma pessoa do financeiro cadastra as moedas que a empresa opera, define a faixa que considera favorável em cada uma e recebe o aviso quando ela é atingida. A decisão de fechar continua interna, e a operação continua no banco. A Treend entra como referência de preço, não como executora.
+Uma pessoa do financeiro cadastra as moedas que a empresa opera, define em cada uma a faixa do índice que quer acompanhar e recebe o aviso quando ela é atingida. A decisão de fechar continua interna, e a operação continua no banco. A Treend entra como referência de preço, não como executora.
 
 ## Qual é o problema, na prática?
 
-A empresa já tem banco, já tem gerente e já tem processo de pagamento. O que não tem é uma referência própria sobre o preço da moeda — alguma coisa que diga, sem interesse no fechamento, se hoje está caro ou barato para aquela moeda.
+A empresa já tem banco, já tem gerente e já tem processo de pagamento. O que não tem é uma referência própria sobre o preço da moeda — alguma coisa que diga, sem interesse no fechamento, se hoje o preço está acima ou abaixo da média daquela moeda.
 
 Sem isso, a decisão depende de duas fontes ruins: a cotação de tela, que não diz nada sobre ser alta ou baixa, e a opinião de quem ganha no spread da operação.
 
@@ -22,7 +22,7 @@ Nenhum dos dois grupos responde "o preço de hoje é bom?". O primeiro não tem 
 
 ## Como fica a rotina do financeiro?
 
-Na configuração inicial, uma sessão: cadastrar as moedas que a empresa realmente opera e definir, em cada uma, a faixa de 0 a 100 considerada favorável para executar.
+Na configuração inicial, uma sessão: cadastrar as moedas que a empresa realmente opera e definir, em cada uma, a faixa de 0 a 100 que a empresa quer acompanhar.
 
 Depois disso não há rotina de acompanhamento. O aviso chega quando a faixa é atingida, e a pessoa responsável verifica se há janela aberta e caixa disponível. Se houver, executa no banco; se não, aguarda o próximo.
 
@@ -60,5 +60,5 @@ Não. Não há instalação nem integração; o uso é pelo navegador.
 - [Quanto movimentar para a Treend se pagar](https://novo.treend.com.br/pt/treend-pro/quando-a-assinatura-se-paga)
 - [Treend ou a assessoria da mesa de câmbio do banco](https://novo.treend.com.br/pt/cambio/treend-vs-mesa-de-cambio)
 - [Como montar a política de câmbio da empresa](https://novo.treend.com.br/pt/cambio/politica-de-cambio-da-empresa)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [O que a Treend não faz e o que pode dar errado](https://novo.treend.com.br/pt/treend-pro/limites)

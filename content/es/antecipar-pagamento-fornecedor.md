@@ -30,7 +30,7 @@ Por eso la decisión no es "anticipar sí o no", sino "anticipar cuándo", que e
 
 ## ¿Cuándo anticipar es claramente bueno?
 
-Cuando el descuento es grande, el costo de capital es bajo y el precio de la moneda está en la zona favorable del rango. Los tres a la vez.
+Cuando el descuento es grande, el costo de capital es bajo y el precio de la moneda está en el rango que la empresa definió como aceptable. Los tres a la vez.
 
 En ese caso anticipá y concentrá el volumen, incluso para negociar spread. La lectura de 0 a 100 de Treend sirve para verificar la tercera condición: compara el precio de hoy con el historial de la propia moneda, sin predecir cotización ni prometer resultado.
 

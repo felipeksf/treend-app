@@ -9,7 +9,7 @@ Treend compara el precio actual de cada activo con el historial de ese mismo act
 
 ## ¿Qué significa el número de 0 a 100?
 
-Significa la posición del precio de hoy dentro del historial del propio activo. Cerca de 100, el precio está en un rango en el que ese activo estuvo pocas veces, que para quien compra es inusualmente barato. Cerca de 0, lo opuesto. El número no es una nota de calidad: no dice si la empresa o la moneda es buena, solo dónde está el precio.
+Significa la posición del precio de hoy dentro del historial del propio activo. Cerca de 100, el precio está en un rango en el que ese activo estuvo pocas veces, muy por debajo de su nivel habitual. Cerca de 0, lo opuesto. El número no es una nota de calidad: no dice si la empresa o la moneda es buena, solo dónde está el precio.
 
 ## ¿Por qué hay varias temporalidades?
 

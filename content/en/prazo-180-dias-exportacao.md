@@ -61,4 +61,4 @@ Then the window is short and the possible gain small. Focus on the spread.
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Convert all at once or gradually](https://novo.treend.com.br/en/fx/convert-all-at-once-or-gradually)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)

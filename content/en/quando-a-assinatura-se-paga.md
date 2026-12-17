@@ -63,6 +63,6 @@ No. It informs the timing; execution stays with your bank or broker, at their sp
 
 - [What the FX spread costs you and how to pay less](https://novo.treend.com.br/en/fx/spread-cost)
 - [Is Treend worth paying for, or is watching the rate enough?](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)

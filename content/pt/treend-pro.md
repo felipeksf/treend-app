@@ -1,6 +1,6 @@
-A Treend diz quando uma moeda ou um ativo está barato ou caro em relação ao próprio histórico. Ela acompanha dólar, euro, libra e yuan, além de ações brasileiras, ações americanas, fundos imobiliários e commodities, e avisa quando o preço entra numa faixa incomum. O Treend Pro custa US$ 199 por mês, com garantia incondicional de 7 dias.
+A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica. Ela acompanha dólar, euro, libra e yuan, além de ações brasileiras, ações americanas, fundos imobiliários e commodities, e avisa quando o preço entra numa faixa incomum. O Treend Pro custa US$ 199 por mês, com garantia incondicional de 7 dias.
 
-A diferença é simples: quase todo serviço do mercado responde **o que** vale a pena. A Treend responde **quando**.
+A diferença é simples: quase todo serviço do mercado analisa **o que** é o ativo. A Treend mostra **onde o preço está** em relação ao próprio histórico. A decisão continua sendo sua.
 
 - **Uma leitura, não um gráfico.** Cada ativo recebe um número de 0 a 100 por tempo gráfico, que diz se o preço de hoje é incomum para ele.
 - **Aviso em vez de vigilância.** Você define a moeda ou o ativo e é avisado quando ele entra na faixa que te interessa, sem acompanhar tela.
@@ -17,7 +17,7 @@ A diferença é simples: quase todo serviço do mercado responde **o que** vale 
 
 ## O que a Treend faz, exatamente?
 
-A Treend compara o preço de agora com o histórico do próprio ativo e devolve um número de 0 a 100. Número alto significa preço incomum para baixo, ou seja, barato em relação ao que aquele ativo costuma valer. Número baixo significa o contrário. A leitura existe em vários tempos gráficos, porque quem vai fechar câmbio amanhã e quem vai investir no ano não olham a mesma coisa.
+A Treend compara o preço de agora com o histórico do próprio ativo e devolve um número de 0 a 100. Número alto significa preço incomum para baixo, ou seja, abaixo do que aquele ativo costuma valer. Número baixo significa o contrário. A leitura existe em vários tempos gráficos, porque quem vai fechar câmbio amanhã e quem vai investir no ano não olham a mesma coisa.
 
 ## Por que o dia da conversão importa mais que a taxa?
 
@@ -60,6 +60,6 @@ Não. Ela diz se o preço de um ativo está incomum para ele hoje. A escolha do 
 
 - [Como saber se o dólar está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/dolar-caro-ou-barato)
 - [Qual o melhor momento para converter meus dólares em real](https://novo.treend.com.br/pt/cambio/melhor-momento-converter-dolar-em-real)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [Para quem a Treend serve](https://novo.treend.com.br/pt/treend-pro/para-quem-e)
 - [O que a Treend não faz e o que pode dar errado](https://novo.treend.com.br/pt/treend-pro/limites)

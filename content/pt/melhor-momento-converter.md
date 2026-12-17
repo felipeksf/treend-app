@@ -1,4 +1,4 @@
-O melhor momento para converter dólares em real é quando a cotação está alta em relação ao histórico recente da moeda, porque você recebe mais reais pelo mesmo dólar. Como ninguém prevê a cotação, a decisão prática é comparar o valor de hoje com a faixa dos últimos meses e converter quando ele estiver no alto dessa faixa.
+Ninguém prevê a cotação, então não existe um "melhor momento" garantido. O que dá para saber é onde o dólar está hoje em relação ao próprio histórico recente: quando a cotação está no alto da faixa dos últimos meses, cada dólar rende mais reais do que costuma render. A Treend mostra essa posição; a decisão de converter é sua.
 
 ## Fatos
 
@@ -49,5 +49,5 @@ A margem fica entre 1% e 4%; a variação do dólar no ano passou de 22%. O dia 
 - [Como saber se o dólar está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/dolar-caro-ou-barato)
 - [Recebo em dólar: devo converter tudo de uma vez ou aos poucos](https://novo.treend.com.br/pt/cambio/converter-de-uma-vez-ou-aos-poucos)
 - [Quanto o spread do câmbio me custa e como pagar menos](https://novo.treend.com.br/pt/cambio/spread-quanto-custa)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [O que é a Treend](https://novo.treend.com.br/pt/treend-pro)

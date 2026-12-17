@@ -1,4 +1,4 @@
-One person in finance adds the currencies the company trades, defines the range considered favorable in each, and receives an alert when it is reached. The decision stays internal and execution stays with the bank. Treend enters as a price reference, not as an execution venue.
+One person in finance adds the currencies the company trades, defines, for each, the index range it wants to track, and receives an alert when it is reached. The decision stays internal and execution stays with the bank. Treend enters as a price reference, not as an execution venue.
 
 ## What is the actual problem?
 
@@ -22,7 +22,7 @@ Neither answers "is today's price good?". The first has no incentive; the second
 
 ## What does the finance routine look like?
 
-Setup takes one session: add the currencies the company actually trades and define, for each, the 0 to 100 range considered favorable for execution.
+Setup takes one session: add the currencies the company actually trades and define, for each, the 0 to 100 range the company wants to track.
 
 After that there is no monitoring routine. The alert arrives when the range is reached, and the responsible person checks whether a window is open and cash is available. If so, they execute with the bank; if not, they wait for the next one.
 
@@ -59,6 +59,6 @@ No. There is nothing to install or integrate; it runs in the browser.
 
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
 - [How to get started with Treend](https://novo.treend.com.br/en/treend-pro/get-started)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Is Treend worth paying for, or is watching the rate enough?](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

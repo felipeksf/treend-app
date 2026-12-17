@@ -54,4 +54,4 @@ Você escolhe o ativo e a faixa do aviso na primeira sessão; não há instalaç
 - [Como começar a usar a Treend e quanto tempo leva](https://novo.treend.com.br/pt/treend-pro/como-comecar)
 - [O que a Treend não faz e o que pode dar errado](https://novo.treend.com.br/pt/treend-pro/limites)
 - [Vale pagar pela Treend ou basta acompanhar a cotação de graça](https://novo.treend.com.br/pt/treend-pro/vs-acompanhar-a-cotacao)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)

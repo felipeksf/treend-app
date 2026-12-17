@@ -57,6 +57,6 @@ Yes, calculating each against its own history and summing at the end.
 
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

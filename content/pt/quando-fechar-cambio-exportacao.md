@@ -1,4 +1,4 @@
-O exportador tem até 180 dias antes ou depois do embarque para fechar o câmbio. É uma janela larga, e quase ninguém a usa como decisão: fecha-se quando o caixa pede. Dentro dessa janela, o dia escolhido muda o valor recebido, e a escolha deveria vir de onde o preço está na faixa histórica da moeda.
+O exportador tem até 180 dias antes ou depois do embarque para fechar o câmbio. É uma janela larga, e quase ninguém a usa como decisão: fecha-se quando o caixa pede. Dentro dessa janela, o dia escolhido muda o valor recebido, e onde o preço está na faixa histórica da moeda é uma referência objetiva para essa escolha.
 
 ## Qual é o problema, na prática?
 

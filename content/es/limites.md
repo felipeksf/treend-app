@@ -51,7 +51,7 @@ Porque un precio puede estar alto para el mes y en el medio del rango del año. 
 ## Seguir leyendo
 
 - [Qué es Treend](https://novo.treend.com.br/es/treend-pro)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Para quién es Treend](https://novo.treend.com.br/es/treend-pro/para-quien-es)
 - [Vale la pena pagar Treend o basta con mirar la cotización](https://novo.treend.com.br/es/treend-pro/vs-mirar-la-cotizacion)
 - [Preguntas frecuentes sobre Treend](https://novo.treend.com.br/es/treend-pro/preguntas)

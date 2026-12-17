@@ -1,4 +1,4 @@
-Neither by default. Shipment and due date are logistics milestones, not price criteria. Between them sits a window, often 60 to 90 days, and what should set the purchase day is where the price stands within the range that currency has traded in.
+Neither by default. Shipment and due date are logistics milestones, not price criteria. Between them sits a window, often 60 to 90 days, and one possible criterion for the purchase day is where the price stands within the range that currency has traded in.
 
 ## What is the actual problem?
 
@@ -24,7 +24,7 @@ What they do not do is help choose the day among the available ones. The operati
 
 It starts when cash or facility is available. It ends at the due date minus settlement days. Between them is your window, and it belongs in the process, not in someone's head.
 
-One detail changes everything: if the order margin is thin and an 8% move erases the profit, part of the purchase should be hedged early regardless of price. Certainty and price are separate decisions and can apply to different parts of the same order.
+One detail changes everything: if the order margin is thin and an 8% move erases the profit, many companies choose to hedge part of the purchase early, regardless of price. Certainty and price are separate decisions and can apply to different parts of the same order.
 
 ## How do you choose the day inside it?
 
@@ -58,5 +58,5 @@ Choosing the day to enter a forward is the same decision: the rate you contract 
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Is the euro cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-euro-cheap-or-expensive)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

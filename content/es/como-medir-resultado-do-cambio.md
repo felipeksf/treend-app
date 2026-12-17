@@ -30,7 +30,7 @@ Si la distribución es pareja, estás en el azar, que ya es mejor que el peor ca
 
 ## ¿Qué hacer con el resultado?
 
-Si el problema existe, la corrección es escribir una regla y seguirla, no intentar adivinar el mercado. Algo como: cerrar cuando el precio esté en la parte favorable del rango, dentro de la ventana, y aceptar la fecha límite cuando llegue sin oportunidad.
+Si el problema existe, la corrección es escribir una regla y seguirla, no intentar adivinar el mercado. Por ejemplo: cerrar cuando el precio esté en el rango que la empresa definió, dentro de la ventana, y aceptar la fecha límite si ese rango no se alcanza.
 
 Después medí de nuevo el trimestre siguiente, con el mismo método.
 

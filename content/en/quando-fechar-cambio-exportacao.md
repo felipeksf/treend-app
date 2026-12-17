@@ -1,4 +1,4 @@
-Between shipment and conversion there is usually a window of weeks or months. Most exporters do not use it: they convert when cash is needed. Inside that window the chosen day changes what you keep, and the choice should come from where the price sits in the currency's own range.
+Between shipment and conversion there is usually a window of weeks or months. Most exporters do not use it: they convert when cash is needed. Inside that window the chosen day changes what you keep, and where the price sits in the currency's own range is an objective reference for that choice.
 
 ## What is the actual problem?
 
@@ -61,4 +61,4 @@ Yes, each currency read against its own history.
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Convert all at once or gradually](https://novo.treend.com.br/en/fx/convert-all-at-once-or-gradually)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)

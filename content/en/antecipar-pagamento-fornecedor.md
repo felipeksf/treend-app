@@ -30,7 +30,7 @@ Which is why the question is not "prepay or not" but "prepay when", a different 
 
 ## When is prepaying clearly good?
 
-When the discount is large, the cost of capital is low, and the currency sits in the favorable part of its range. All three at once.
+When the discount is large, the cost of capital is low, and the currency sits in the range the company defined as acceptable. All three at once.
 
 In that case prepay and concentrate the volume, including to renegotiate spread. Treend's 0 to 100 reading checks the third condition: it compares today's price against that currency's own history, without forecasting rates or promising outcomes.
 
@@ -60,5 +60,5 @@ Then only the currency and cash calculations remain, and prepaying rarely pays.
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Convert all at once or gradually](https://novo.treend.com.br/en/fx/convert-all-at-once-or-gradually)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

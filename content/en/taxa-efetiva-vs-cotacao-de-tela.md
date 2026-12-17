@@ -34,7 +34,7 @@ The spread, almost always, and above all on volume. A company concentrating flow
 
 Fixed fees are frequently negotiable or waivable by contract. Taxes, where they apply, are not.
 
-Negotiate the spread first: the gain is permanent and applies to every future transaction. Then address the execution date.
+A common order is to negotiate the spread first: the gain is permanent and applies to every future transaction. Then address the execution date.
 
 ## What are the common mistakes?
 
@@ -62,5 +62,5 @@ At volume, 0.5% a year usually exceeds several fixed costs. Run the numbers.
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
 - [Best time to convert dollars](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars)
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Frequently asked questions about Treend](https://novo.treend.com.br/en/treend-pro/faq)

@@ -1,4 +1,4 @@
-The best time to convert is when the rate is high relative to the currency's recent history, because you get more local currency for the same dollar. Since nobody predicts rates, the practical decision is to compare today's value with the range of recent months and convert while it sits at the top of that range.
+Nobody predicts rates, so there is no guaranteed "best time". What you can know is where the rate stands today against the currency's recent history: when it sits at the top of the range of recent months, each dollar buys more local currency than usual. Treend shows that position; the decision to convert is yours.
 
 ## Facts
 
@@ -49,5 +49,5 @@ Spreads run from under 1% to 5%; currency pairs move much more than that in a ye
 - [How do I know if the dollar is cheap or expensive today](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Should I convert all at once or gradually](https://novo.treend.com.br/en/fx/convert-all-at-once-or-gradually)
 - [How much does the FX spread cost me](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend is](https://novo.treend.com.br/en/treend-pro)

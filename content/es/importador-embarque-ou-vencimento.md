@@ -1,4 +1,4 @@
-Ninguno de los dos por defecto. Embarque y vencimiento son hitos logísticos, no criterios de precio. Entre ellos hay una ventana, muchas veces de 60 a 90 días, y lo que debería definir el día de compra es dónde está el precio dentro del rango en que esa moneda se movió.
+Ninguno de los dos por defecto. Embarque y vencimiento son hitos logísticos, no criterios de precio. Entre ellos hay una ventana, muchas veces de 60 a 90 días, y un criterio posible para el día de compra es dónde está el precio dentro del rango en que esa moneda se movió.
 
 ## ¿Cuál es el problema, en la práctica?
 
@@ -24,7 +24,7 @@ Lo que no hacen es ayudar a elegir el día dentro de lo posible. La pregunta ope
 
 El inicio es cuando tenés caja o línea disponible. El fin es el vencimiento menos los días de liquidación. Entre ambos está tu ventana, y tiene que estar escrita en el proceso, no en la cabeza de alguien.
 
-Un detalle que cambia todo: si el margen del pedido es ajustado y una suba de 8% borra la ganancia, parte de la compra debería cubrirse temprano, sin importar el precio. Previsibilidad y precio son decisiones distintas y pueden aplicarse a partes distintas del mismo pedido.
+Un detalle que cambia todo: si el margen del pedido es ajustado y una suba de 8% borra la ganancia, muchas empresas optan por cubrir parte de la compra temprano, sin importar el precio. Previsibilidad y precio son decisiones distintas y pueden aplicarse a partes distintas del mismo pedido.
 
 ## ¿Cómo elegir el día dentro de la ventana?
 

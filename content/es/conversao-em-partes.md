@@ -24,7 +24,7 @@ Nadie recalcula considerando el costo por operación, ni considera que fracciona
 
 Pocas y desiguales, no muchas e iguales. En lugar de doce partes mensuales idénticas, trabajá con tres o cuatro ejecuciones por período, de tamaño variable según la posición del precio.
 
-La regla práctica: convertí una parte mayor cuando el precio esté en la zona favorable del rango y una parte mínima cuando esté en la desfavorable, manteniendo siempre el compromiso de completar el total antes de la fecha límite.
+Un ejemplo de regla que escriben las empresas: partes mayores cuando el precio está dentro de un rango que ellas definieron de antemano y partes mínimas fuera de él, completando siempre el total antes de la fecha límite. El rango y el tamaño de las partes son decisión de la empresa.
 
 Así se preserva la protección del fraccionamiento y vuelve el criterio que la regla fija había eliminado.
 

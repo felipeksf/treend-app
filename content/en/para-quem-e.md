@@ -54,4 +54,4 @@ You choose the asset and the alert range in the first session; there is nothing 
 - [How do I get started with Treend](https://novo.treend.com.br/en/treend-pro/get-started)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)
 - [Is Treend worth paying for, or is watching the rate enough](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)

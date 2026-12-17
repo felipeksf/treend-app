@@ -50,7 +50,7 @@ Não. Ela não cota, não fecha e não liquida. A operação continua na sua ins
 Não. A receita é a assinatura de US$ 199 por mês, e nada muda se você fechar ou não.
 
 **Preciso deixar de usar a mesa?**
-Não. A recomendação é usar as duas coisas, cada uma no que faz melhor.
+Não. As duas cumprem papéis diferentes e podem ser usadas juntas.
 
 **Vale para quem já negocia spread baixo?**
 Sim. Spread e momento são custos separados: melhorar um não resolve o outro.

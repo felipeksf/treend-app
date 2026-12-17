@@ -64,5 +64,5 @@ Yes, each currency read against its own history.
 - [Is the dollar cheap or expensive today?](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [Best time to convert dollars](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

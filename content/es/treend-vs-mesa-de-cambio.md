@@ -50,7 +50,7 @@ No. No cotiza, no cierra y no liquida. La operación sigue en tu institución.
 No. El ingreso es la suscripción de US$ 199 al mes, y nada cambia si cerrás o no.
 
 **¿Tengo que dejar de usar la mesa?**
-No. La recomendación es usar ambas, cada una en lo que hace mejor.
+No. Cumplen funciones distintas y pueden usarse juntas.
 
 **¿Sirve si ya negocio spread bajo?**
 Sí. Spread y momento son costos separados.

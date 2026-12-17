@@ -24,7 +24,7 @@ Nobody recalculates it against per-transaction cost, and nobody accounts for the
 
 Few and uneven, not many and identical. Instead of twelve equal monthly conversions, work with three or four executions per period, sized according to where the price sits.
 
-The practical rule: convert a larger tranche when the price is in the favorable part of the range and a minimum tranche when it is not, while keeping the commitment to complete the total before the deadline.
+An example of a rule companies write: larger tranches when the price is inside a range they defined in advance and minimum tranches outside it, always completing the total by the deadline. The range and the tranche sizes are the company's decision.
 
 That preserves the protection of averaging and restores the criterion the fixed schedule removed.
 
@@ -60,5 +60,5 @@ For small amounts, a simple fixed schedule is usually enough.
 - [Convert all at once or gradually](https://novo.treend.com.br/en/fx/convert-all-at-once-or-gradually)
 - [Best time to convert dollars](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

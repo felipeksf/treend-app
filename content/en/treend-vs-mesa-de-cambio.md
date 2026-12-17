@@ -50,7 +50,7 @@ No. It does not quote, deal or settle. Execution stays with your provider.
 No. Revenue is the US$ 199 monthly subscription, and nothing changes whether you deal or not.
 
 **Do we have to stop using the desk?**
-No. Use both, each for what it does best.
+No. They play different roles and can be used together.
 
 **Is it useful if we already get tight spreads?**
 Yes. Spread and timing are separate costs; improving one does not address the other.
@@ -60,5 +60,5 @@ Yes. Spread and timing are separate costs; improving one does not address the ot
 - [Is Treend worth paying for, or is watching the rate enough?](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate)
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

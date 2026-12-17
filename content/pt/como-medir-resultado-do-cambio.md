@@ -32,7 +32,7 @@ Se a distribuição for equilibrada, você está no acaso, o que já é melhor q
 
 ## O que fazer com o resultado?
 
-Se o problema existir, a correção é escrever uma regra e segui-la, não tentar adivinhar o mercado. Algo como: fechar quando o preço estiver na parte favorável da faixa, dentro da janela, e aceitar a data-limite quando ela chegar sem oportunidade.
+Se o problema existir, a correção é escrever uma regra e segui-la, não tentar adivinhar o mercado. Por exemplo: fechar quando o preço estiver na faixa que a empresa definiu, dentro da janela, e aceitar a data-limite quando ela chegar sem que a faixa tenha sido atingida.
 
 Depois meça de novo no trimestre seguinte, com o mesmo método. É assim que se sabe se a mudança funcionou, em vez de confiar em impressão.
 
@@ -62,5 +62,5 @@ Doze dão um retrato confiável. Com menos, o resultado se confunde com a sorte 
 - [Quanto custa fechar o câmbio no dia errado](https://novo.treend.com.br/pt/cambio/custo-de-fechar-no-dia-errado)
 - [Como montar a política de câmbio da empresa](https://novo.treend.com.br/pt/cambio/politica-de-cambio-da-empresa)
 - [Quem decide o momento do câmbio na empresa](https://novo.treend.com.br/pt/cambio/quem-decide-o-cambio-na-empresa)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [Quanto movimentar para a Treend se pagar](https://novo.treend.com.br/pt/treend-pro/quando-a-assinatura-se-paga)

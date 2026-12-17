@@ -51,7 +51,7 @@ Porque o preço pode estar alto no mês e no meio da faixa do ano. A divergênci
 ## Continue lendo
 
 - [O que é a Treend](https://novo.treend.com.br/pt/treend-pro)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [Para quem a Treend serve](https://novo.treend.com.br/pt/treend-pro/para-quem-e)
 - [Vale pagar pela Treend ou basta acompanhar a cotação de graça](https://novo.treend.com.br/pt/treend-pro/vs-acompanhar-a-cotacao)
 - [Perguntas frequentes sobre a Treend](https://novo.treend.com.br/pt/treend-pro/perguntas)

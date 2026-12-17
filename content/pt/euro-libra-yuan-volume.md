@@ -58,5 +58,5 @@ Hoje a cobertura de câmbio é dólar, euro, libra e yuan.
 - [Como saber se o euro está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/euro-caro-ou-barato)
 - [Quando comprar dólar para pagar fornecedor no exterior](https://novo.treend.com.br/pt/cambio/quando-comprar-dolar-pagar-fornecedor)
 - [Importador deve comprar no embarque ou no vencimento](https://novo.treend.com.br/pt/cambio/importador-embarque-ou-vencimento)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [Por que a empresa paga mais caro que a cotação da tela](https://novo.treend.com.br/pt/cambio/taxa-efetiva-vs-cotacao-de-tela)

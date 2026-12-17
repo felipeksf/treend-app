@@ -58,7 +58,7 @@ Yes, and it is simpler: one monthly decision against a written rule.
 ## Continue reading
 
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
 - [How to get started with Treend](https://novo.treend.com.br/en/treend-pro/get-started)
 - [Frequently asked questions about Treend](https://novo.treend.com.br/en/treend-pro/faq)

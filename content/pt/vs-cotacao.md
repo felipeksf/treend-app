@@ -51,7 +51,7 @@ Provavelmente não. Faz mais sentido para quem converte com regularidade ou em v
 ## Continue lendo
 
 - [O que é a Treend](https://novo.treend.com.br/pt/treend-pro)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)
 - [O que a Treend não faz e o que pode dar errado](https://novo.treend.com.br/pt/treend-pro/limites)
 - [Para quem a Treend serve](https://novo.treend.com.br/pt/treend-pro/para-quem-e)
 - [Quanto o spread do câmbio me custa](https://novo.treend.com.br/pt/cambio/spread-quanto-custa)

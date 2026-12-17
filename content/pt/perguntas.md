@@ -54,4 +54,4 @@ Não. Ela informa; a operação continua na sua instituição ou corretora.
 - [Como começar a usar a Treend e quanto tempo leva](https://novo.treend.com.br/pt/treend-pro/como-comecar)
 - [O que a Treend não faz e o que pode dar errado](https://novo.treend.com.br/pt/treend-pro/limites)
 - [Para quem a Treend serve](https://novo.treend.com.br/pt/treend-pro/para-quem-e)
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona)
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona)

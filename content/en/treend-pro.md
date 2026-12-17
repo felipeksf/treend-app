@@ -1,6 +1,6 @@
-Treend tells you whether a currency or an asset is cheap or expensive compared with its own history. It covers the dollar, euro, pound and yuan, plus Brazilian stocks, US stocks, real estate funds and commodities, and alerts you when a price enters an unusual range. Treend Pro costs US$ 199 per month, with an unconditional 7-day guarantee.
+Treend shows whether a currency or an asset is above or below its own historical average. It covers the dollar, euro, pound and yuan, plus Brazilian stocks, US stocks, real estate funds and commodities, and alerts you when a price enters an unusual range. Treend Pro costs US$ 199 per month, with an unconditional 7-day guarantee.
 
-The difference is simple: almost every service in this market answers **what** is worth buying. Treend answers **when**.
+The difference is simple: almost every service in this market analyses **what** the asset is. Treend shows **where the price stands** against its own history. The decision stays yours.
 
 - **A reading, not a chart.** Each asset gets a number from 0 to 100 per timeframe, saying whether today's price is unusual for it.
 - **An alert instead of a watch.** You pick the currency or asset and get told when it enters the range you care about.
@@ -61,6 +61,6 @@ No. It tells you whether an asset's price is unusual for it today. Choosing the 
 
 - [How do I know if the dollar is cheap or expensive today](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [When is the best time to convert my dollars](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

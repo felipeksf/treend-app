@@ -30,7 +30,7 @@ Um desconto de 5% com custo de capital de 3% ao período deixa 2% de margem. Se 
 
 ## Quando antecipar é claramente bom?
 
-Quando o desconto é grande, o custo de capital é baixo e o preço da moeda está na parte favorável da faixa. Os três ao mesmo tempo.
+Quando o desconto é grande, o custo de capital é baixo e o preço da moeda está na faixa que a empresa definiu como aceitável. Os três ao mesmo tempo.
 
 Nesse caso antecipe e concentre o volume, inclusive para negociar spread. A leitura de 0 a 100 da Treend serve para verificar a terceira condição — ela compara o preço de hoje com o histórico da própria moeda, sem prever cotação e sem prometer resultado.
 

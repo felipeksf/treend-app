@@ -1,4 +1,4 @@
-Entre el embarque y el cobro suele haber una ventana de semanas o meses, según el país y la operación. Casi ninguna empresa la usa: cierra cuando necesita la plata. Dentro de esa ventana, el día elegido cambia lo que recibís, y debería decidirse por dónde está el precio en el rango de la moneda.
+Entre el embarque y el cobro suele haber una ventana de semanas o meses, según el país y la operación. Casi ninguna empresa la usa: cierra cuando necesita la plata. Dentro de esa ventana, el día elegido cambia lo que recibís, y dónde está el precio en el rango de la moneda es una referencia objetiva para esa elección.
 
 ## ¿Cuál es el problema, en la práctica?
 

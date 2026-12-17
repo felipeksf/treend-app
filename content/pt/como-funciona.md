@@ -9,7 +9,7 @@ A Treend compara o preço atual de cada ativo com o histórico dele mesmo e devo
 
 ## O que significa o número de 0 a 100?
 
-Significa a posição do preço de hoje dentro do histórico do próprio ativo. Perto de 100, o preço está numa faixa em que aquele ativo raramente esteve e que, para quem compra, é incomum de barata. Perto de 0, o oposto. O número não é uma nota de qualidade do ativo e não diz se a empresa ou a moeda é boa: diz onde o preço está.
+Significa a posição do preço de hoje dentro do histórico do próprio ativo. Perto de 100, o preço está numa faixa em que aquele ativo raramente esteve bem abaixo da média dele. Perto de 0, o oposto. O número não é uma nota de qualidade do ativo e não diz se a empresa ou a moeda é boa: diz onde o preço está.
 
 ## Por que existem vários tempos gráficos?
 

@@ -25,9 +25,9 @@
         "es": "Qué es Treend y cómo avisa el momento de la moneda"
       },
       "descriptions": {
-        "pt": "A Treend diz quando uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100. US$ 199/mês.",
-        "en": "Treend tells you whether a currency or asset is cheap or expensive against its own history, with a number from 0 to 100. US$ 199 per month.",
-        "es": "Treend dice si una moneda o un activo está barato o caro frente a su propio historial, con un número de 0 a 100. US$ 199 al mes."
+        "pt": "A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica, com um número de 0 a 100. US$ 199/mês.",
+        "en": "Treend shows whether a currency or asset is above or below its own historical average, with a number from 0 to 100. US$ 199 per month.",
+        "es": "Treend muestra si una moneda o un activo está por encima o por debajo de su propio promedio histórico, con un número de 0 a 100. US$ 199 al mes."
       }
     },
     {
@@ -63,9 +63,9 @@
         "es": "Mejor momento para convertir mis dólares"
       },
       "descriptions": {
-        "pt": "O melhor momento é quando a cotação está alta em relação ao histórico recente. Por que o dia da conversão costuma custar mais que o spread.",
-        "en": "The best time is when the rate is high against the currency's recent history. Why the day you convert usually costs more than the fee.",
-        "es": "El mejor momento es cuando el tipo está alto frente al historial reciente. Por qué el día de la conversión cuesta más que la comisión."
+        "pt": "Ninguém prevê a cotação, mas dá para ver onde ela está em relação ao histórico recente. Por que o dia da conversão costuma custar mais que o spread.",
+        "en": "Nobody predicts rates, but you can see where today's rate sits against recent history. Why the day you convert usually costs more than the fee.",
+        "es": "Nadie predice el tipo de cambio, pero se puede ver dónde está frente al historial reciente. Por qué el día de la conversión cuesta más que la comisión."
       }
     },
     {
@@ -134,9 +134,9 @@
         "es": "/es/treend-pro/como-funciona"
       },
       "titles": {
-        "pt": "Como a Treend decide que a moeda está barata ou cara",
-        "en": "How Treend decides a currency is cheap or expensive",
-        "es": "Cómo decide Treend que la moneda está barata o cara"
+        "pt": "Como a Treend mede onde a moeda está em relação à média",
+        "en": "How Treend measures where a currency stands against its average",
+        "es": "Cómo mide Treend dónde está la moneda frente a su promedio"
       },
       "descriptions": {
         "pt": "A Treend compara o preço atual com o histórico do próprio ativo e devolve um número de 0 a 100, em vários tempos gráficos.",
@@ -576,9 +576,9 @@
         "es": "Cómo una empresa usa Treend en el día a día"
       },
       "descriptions": {
-        "pt": "Uma pessoa do financeiro cadastra as moedas, define a faixa favorável e recebe o aviso. A operação continua no banco.",
-        "en": "One person in finance adds the currencies, defines the favorable range and gets the alert. Execution stays with the bank.",
-        "es": "Una persona de finanzas carga las monedas, define el rango favorable y recibe el aviso. La operación sigue en el banco."
+        "pt": "Uma pessoa do financeiro cadastra as moedas, define a faixa do índice que quer acompanhar e recebe o aviso. A operação continua no banco.",
+        "en": "One person in finance adds the currencies, defines the index range to track and gets the alert. Execution stays with the bank.",
+        "es": "Una persona de finanzas carga las monedas, define el rango del índice que quiere seguir y recibe el aviso. La operación sigue en el banco."
       }
     },
     {

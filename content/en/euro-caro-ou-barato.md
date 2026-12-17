@@ -49,5 +49,5 @@ Yes. A recipient wants a high rate and a buyer wants a low one; the reading is t
 - [How do I know if the dollar is cheap or expensive today](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive)
 - [When is the best time to convert my dollars](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars)
 - [How much does the FX spread cost me](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [What Treend is](https://novo.treend.com.br/en/treend-pro)

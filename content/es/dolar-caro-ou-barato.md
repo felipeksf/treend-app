@@ -49,5 +49,5 @@ Sí: euro, libra y yuan, además del dólar.
 - [Cuál es el mejor momento para convertir mis dólares](https://novo.treend.com.br/es/cambio/mejor-momento-para-convertir-dolares)
 - [Cuánto me cuesta el spread del cambio](https://novo.treend.com.br/es/cambio/coste-del-spread)
 - [Cómo saber si el euro está caro o barato hoy](https://novo.treend.com.br/es/cambio/euro-caro-o-barato)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Qué es Treend](https://novo.treend.com.br/es/treend-pro)

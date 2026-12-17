@@ -30,7 +30,7 @@ An even spread means you are at chance, which already beats the worst case. Conc
 
 ## What do you do with the result?
 
-If the problem is real, the fix is a written rule followed consistently, not an attempt to predict the market. Something like: execute when the price sits in the favorable part of the range, inside the window, and accept the deadline when no opportunity appears.
+If the problem is real, the fix is a written rule followed consistently, not an attempt to predict the market. For example: execute when the price sits in the range the company defined, inside the window, and accept the deadline if that range is not reached.
 
 Then measure again next quarter using the same method. That is how you learn whether the change worked, rather than relying on impression.
 
@@ -58,7 +58,7 @@ Twelve gives a reliable picture. Fewer and the result blends into the luck of th
 ## Continue reading
 
 - [What the FX spread costs you](https://novo.treend.com.br/en/fx/spread-cost)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
 - [Is Treend worth paying for, or is watching the rate enough?](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)

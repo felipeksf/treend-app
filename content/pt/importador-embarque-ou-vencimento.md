@@ -1,4 +1,4 @@
-Nenhum dos dois por padrão. Embarque e vencimento são marcos logísticos, não critérios de preço. Entre eles existe uma janela, muitas vezes de 60 a 90 dias, e o que deveria definir o dia da compra é onde o preço da moeda está na faixa em que ela andou.
+Nenhum dos dois por padrão. Embarque e vencimento são marcos logísticos, não critérios de preço. Entre eles existe uma janela, muitas vezes de 60 a 90 dias, e um critério possível para o dia da compra é onde o preço da moeda está na faixa em que ela andou.
 
 ## Qual é o problema, na prática?
 
@@ -24,7 +24,7 @@ O que eles não fazem é ajudar a escolher o dia dentro do que é possível. A p
 
 O começo é quando você tem caixa ou linha disponível. O fim é o vencimento menos os dias de liquidação. Entre os dois está a sua janela, e ela precisa estar escrita no processo, não na cabeça de alguém.
 
-Um detalhe que muda tudo: se a margem do pedido é apertada e uma alta de 8% apaga o lucro, parte da compra deveria ser travada cedo, independentemente do preço. Previsibilidade e preço são decisões diferentes, e podem ser aplicadas a partes diferentes do mesmo pedido.
+Um detalhe que muda tudo: se a margem do pedido é apertada e uma alta de 8% apaga o lucro, muitas empresas optam por travar parte da compra cedo, independentemente do preço. Previsibilidade e preço são decisões diferentes, e podem ser aplicadas a partes diferentes do mesmo pedido.
 
 ## Como escolher o dia dentro da janela?
 

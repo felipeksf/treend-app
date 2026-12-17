@@ -1,6 +1,6 @@
-Treend dice si una moneda o un activo está barato o caro comparado con su propio historial. Cubre dólar, euro, libra y yuan, además de acciones brasileñas, acciones estadounidenses, fondos inmobiliarios y materias primas, y avisa cuando el precio entra en un rango inusual. Treend Pro cuesta US$ 199 al mes, con garantía incondicional de 7 días.
+Treend muestra si una moneda o un activo está por encima o por debajo de su propio promedio histórico. Cubre dólar, euro, libra y yuan, además de acciones brasileñas, acciones estadounidenses, fondos inmobiliarios y materias primas, y avisa cuando el precio entra en un rango inusual. Treend Pro cuesta US$ 199 al mes, con garantía incondicional de 7 días.
 
-La diferencia es simple: casi todo servicio del mercado responde **qué** conviene. Treend responde **cuándo**.
+La diferencia es simple: casi todo servicio del mercado analiza **qué** es el activo. Treend muestra **dónde está el precio** frente a su propio historial. La decisión sigue siendo tuya.
 
 - **Una lectura, no un gráfico.** Cada activo recibe un número de 0 a 100 por temporalidad, que dice si el precio de hoy es inusual para él.
 - **Un aviso en vez de vigilancia.** Eliges la moneda o el activo y te avisan cuando entra en el rango que te importa.
@@ -60,6 +60,6 @@ No. Dice si el precio de un activo es inusual para él hoy. Elegir el activo es 
 
 - [Cómo saber si el dólar está caro o barato hoy](https://novo.treend.com.br/es/cambio/dolar-caro-o-barato)
 - [Cuál es el mejor momento para convertir mis dólares](https://novo.treend.com.br/es/cambio/mejor-momento-para-convertir-dolares)
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona)
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona)
 - [Para quién es Treend](https://novo.treend.com.br/es/treend-pro/para-quien-es)
 - [Qué no hace Treend y qué puede salir mal](https://novo.treend.com.br/es/treend-pro/limites)

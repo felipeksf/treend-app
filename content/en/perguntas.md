@@ -54,4 +54,4 @@ No. It informs; the operation stays with your provider or broker.
 - [How to get started with Treend](https://novo.treend.com.br/en/treend-pro/get-started)
 - [What Treend does not do and what can go wrong](https://novo.treend.com.br/en/treend-pro/limits)
 - [Who Treend is for](https://novo.treend.com.br/en/treend-pro/who-its-for)
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works)
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works)
