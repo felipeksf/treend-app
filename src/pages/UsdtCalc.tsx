@@ -99,8 +99,8 @@ function Calc() {
 
   return (
     <>
-      <div style={{ overflowX: 'auto', marginBottom: 16 }}>
-        <Seg value={tab} onChange={setTab} options={[{ value: 'conv', label: 'Conversão' }, { value: 'forn', label: 'Pagar fornecedor' }, { value: 'banco', label: 'Banco × USDT' }, { value: 'timing', label: 'Economia no timing' }, { value: 'ganho', label: 'Ganho na venda' }, { value: 'anual', label: 'Empresa no ano' }]} />
+      <div className="usdt-tabs" style={{ overflowX: 'auto', marginBottom: 16 }}>
+        <Seg value={tab} onChange={setTab} options={[{ value: 'conv', label: 'Conversão' }, { value: 'forn', label: 'Fornecedor' }, { value: 'banco', label: 'Banco × USDT' }, { value: 'timing', label: 'Timing' }, { value: 'ganho', label: 'Ganho' }, { value: 'anual', label: 'Empresa/ano' }]} />
       </div>
       <div className="cc-layout usdt-calc">{body}</div>
       <p className="tiny faint" style={{ marginTop: 14 }}>Conteúdo informativo e simulação. Não é recomendação de investimento.</p>

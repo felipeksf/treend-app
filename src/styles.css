@@ -2538,3 +2538,4 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 .usdt-calc > p { grid-column: 1 / -1; }
 .cc-layout.usdt-calc { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
 @media (max-width: 980px) { .cc-layout.usdt-calc { grid-template-columns: 1fr; } }
+.usdt-tabs > * { flex-wrap: nowrap !important; white-space: nowrap; width: max-content; }
