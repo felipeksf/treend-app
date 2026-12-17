@@ -2330,3 +2330,7 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 :root[data-usdt][data-usdt] .sidebar .modes-pop { background: linear-gradient(175deg, #062a1f 0%, #0b4232 60%, #13654b 100%); color: #e4f7ef; border-color: rgba(80, 220, 170, 0.2); }
 :root[data-usdt][data-usdt] .sidebar .modes-row.on { color: #7ff0c6; }
 :root[data-usdt][data-usdt] .sidebar .modes-row .toggle.sm.on { background: #26a17b; }
+
+/* Painel: zona e dica com altura fixa (2 linhas) para os scores ficarem sempre na mesma linha. */
+.cb-zone { min-height: 2.5em; line-height: 1.25; }
+.cb-tip { min-height: 2.6em; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
