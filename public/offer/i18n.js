@@ -17,13 +17,13 @@ window.TREEND_I18N = {
       [/^Índice Treend (\d+) · (\d+)([hm])$/, 'Treend Index $1 · $2$3'],
       [/^Índice (\d+) · agora$/, 'Index $1 · now'],
       [/^Índice (\d+) · (\d+)([hm])$/, 'Index $1 · $2$3'],
-      [/^Desconto raro · (\d+)$/, 'Rare discount · $1'],
-      [/^Esticado · (\d+)$/, 'Stretched · $1'],
+      [/^Muito abaixo · (\d+)$/, 'Well below · $1'],
+      [/^Muito acima · (\d+)$/, 'Well above · $1'],
       [/^Enter para ver (.+)$/, 'Press Enter to see $1'],
       [/^(\d+)x a assinatura mensal$/, '$1x the monthly subscription'],
       [/^(.+) abaixo da média$/, '$1 below average'],
       [/^(.+) muito abaixo da média$/, '$1 well below average'],
-      [/^(.+) com preço esticado$/, '$1 price stretched'],
+      [/^(.+) com preço muito acima da média$/, '$1 price well above average'],
       [/^Índice diário de ([\d,]+): preço muito abaixo do comportamento usual\. Desconto raro na janela diária\.$/,
         'Daily index of $1: price well below usual behavior. A rare discount in the daily window.'],
       [/^Índice diário de ([\d,]+): preço abaixo da média, sem atingir o nível mais raro\.$/,
@@ -54,9 +54,9 @@ window.TREEND_I18N = {
       "MODERADA": "MODERATE",
       "CAUTELA": "CAUTION",
       "CRÍTICA": "CRITICAL",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cenário Excepcional: confiança Muito Alta para quem compra moeda.": "Illustrative preview · Importer · Once a day. Exceptional Scenario: Very High confidence for currency buyers.",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cenário OK: confiança Moderada-Alta para quem compra moeda.": "Illustrative preview · Importer · Once a day. OK Scenario: Moderate-High confidence for currency buyers.",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cautela: confiança Atenção para quem compra moeda.": "Illustrative preview · Importer · Once a day. Caution: stay alert when buying currency.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Muito Alta para quem compra moeda.": "Illustrative preview · Importer · Once a day. Very High confidence for currency buyers.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Moderada-Alta para quem compra moeda.": "Illustrative preview · Importer · Once a day. Moderate-High confidence for currency buyers.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Muito Baixa para quem compra moeda.": "Illustrative preview · Importer · Once a day. Very Low confidence for currency buyers.",
 
       '1x ao dia': 'Once a day',
       '1x na semana': 'Once a week',
@@ -80,8 +80,7 @@ window.TREEND_I18N = {
       'Ações · FIIs · Stocks · Commodities · Câmbio · Cripto': 'B3 Stocks · REITs · US Stocks · Commodities · FX · Crypto',
       'Você sabe o que comprar.': 'You know what to buy.',
       'A Treend te diz quando.': 'Treend tells you when.',
-      'Una suas análises ao Index Score Quantitativo da Treend. Identifique topos e fundos de movimento em segundos e pare de comprar ótimos ativos na hora errada.':
-        'Pair your own analysis with Treend’s Quantitative Index Score. Spot the tops and bottoms of a move in seconds and stop buying great assets at the wrong time.',
+      'Una suas análises ao Index Score Quantitativo da Treend. Veja em segundos onde o preço está em relação à própria média, em cada tempo gráfico.': 'Pair your own analysis with Treend’s Quantitative Index Score. See in seconds where the price stands against its own average, on every timeframe.',
       'Desbloquear por US$ 199/mês': 'Unlock for US$ 199/month',
       'Ver como funciona': 'See how it works',
       'Sem fidelidade, cancele quando quiser': 'No contract, cancel anytime',
@@ -100,7 +99,7 @@ window.TREEND_I18N = {
       'Zonas': 'Zones',
       'Abaixo da média': 'Below average',
       'Muito abaixo da média': 'Well below average',
-      'Esticado': 'Stretched',
+      'Muito acima': 'Well above',
       'Variação': 'Change',
       'Selecionado': 'Selected',
 
@@ -108,31 +107,28 @@ window.TREEND_I18N = {
       'MUITO ABAIXO DA MÉDIA': 'WELL BELOW AVERAGE',
       'ABAIXO DA MÉDIA': 'BELOW AVERAGE',
       'NEUTRO': 'NEUTRAL',
-      'ATENÇÃO': 'CAUTION',
-      'ESTICADO': 'STRETCHED',
+      'ACIMA DA MÉDIA': 'ABOVE AVERAGE', 'ACIMA': 'ABOVE', 'ACIMA+': 'ABOVE+', 'Acima': 'Above',
+      'MUITO ACIMA DA MÉDIA': 'WELL ABOVE AVERAGE',
       'ABAIXO+': 'BELOW+',
       'ABAIXO': 'BELOW',
 
       /* ── statement ── */
-      'Você estuda balanços, confere a margem, o ROIC e a dívida. Escolhe um ótimo ativo. Compra. E assiste ele cair por meses, porque entrou exatamente no topo do ciclo. O maior erro do investidor não é escolher ativos ruins. É comprar os bons na hora errada.':
-        'You study the balance sheet, you check margins, ROIC and debt. You pick a great asset. You buy. And you watch it fall for months, because you bought exactly at the top of the cycle. The investor’s biggest mistake is not picking bad assets. It is buying the good ones at the wrong time.',
+      'Você estuda balanços, confere a margem, o ROIC e a dívida. A análise fundamentalista diz o que o negócio vale. Ela não diz onde o preço está hoje em relação ao próprio histórico. É essa leitura de momento que a Treend acrescenta.': 'You study the balance sheet, you check margins, ROIC and debt. Fundamental analysis tells you what the business is worth. It does not tell you where the price stands today against its own history. That reading of the moment is what Treend adds.',
 
       /* ── cycle ── */
       '● 90+ · MUITO ABAIXO DA MÉDIA': '● 90+ · WELL BELOW AVERAGE',
-      'Desconto raro.': 'A rare discount.',
-      'Oportunidade de aporte.': 'Time to add.',
-      'O preço está muito abaixo do comportamento usual do ativo naquela janela, um desconto estatisticamente raro. É quando o investidor de valor quer estar comprando.':
-        'The price sits well below the asset’s usual behavior in that window — a statistically rare discount. This is when the value investor wants to be buying.',
+      'Muito abaixo da média.': 'Well below average.',
+      'Leitura estatisticamente rara.': 'A statistically rare reading.',
+      'O preço está muito abaixo do comportamento usual do ativo naquela janela, uma leitura estatisticamente rara. É um dado, não uma indicação de compra.': 'The price sits well below the asset’s usual behavior in that window, a statistically rare reading. It is data, not a buy signal.',
       '● 45 – 69 · NEUTRO': '● 45 – 69 · NEUTRAL',
       'Preço em equilíbrio.': 'Price in balance.',
       'Acúmulo normal.': 'Normal accumulation.',
       'O preço volta para perto do comportamento usual: sem desconto nem excesso relevantes. Aportes seguem a sua estratégia, sem pressa e sem euforia.':
         'The price returns close to its usual behavior: no meaningful discount or excess. Keep buying on your own schedule — no rush, no euphoria.',
-      '● ≤ 20 · ESTICADO': '● ≤ 20 · STRETCHED',
-      'Preço esticado.': 'Stretched price.',
-      'Atenção e realização.': 'Caution and profit-taking.',
-      'O preço está em excesso estatisticamente raro em relação ao padrão recente. Bom momento para cautela, e péssimo para começar uma posição.':
-        'The price is stretched to a statistically rare excess against its recent pattern. A good moment for caution, and a terrible one to open a position.',
+      '● ≤ 20 · MUITO ACIMA DA MÉDIA': '● ≤ 20 · WELL ABOVE AVERAGE',
+      'Muito acima da média.': 'Well above average.',
+      'Leitura estatisticamente rara.': 'A statistically rare reading.',
+      'O preço está muito acima do padrão recente, uma leitura estatisticamente rara. É um dado, não uma indicação de venda.': 'The price sits well above its recent pattern, a statistically rare reading. It is data, not a sell signal.',
       'Petrobras · Diário': 'Petrobras · Daily',
       'Preço': 'Price',
       'Índice Treend': 'Treend Index',
@@ -165,11 +161,11 @@ window.TREEND_I18N = {
       ', em um número de 0 a 100.': ', in a single number from 0 to 100.',
       'Análise sólida': 'Solid analysis',
       'timing quantitativo': 'quantitative timing',
-      'mais margem de segurança em cada aporte.': 'more margin of safety on every purchase.',
+      'uma leitura mais completa de cada ativo.': 'a fuller reading of every asset.',
       'Plataformas de dados': 'Data platforms',
       'Casas de recomendação': 'Advisory houses',
       'Planilha própria': 'Your own spreadsheet',
-      'Indicador de topo e fundo': 'Top-and-bottom indicator',
+      'Leitura acima e abaixo da média': 'Above/below-average reading',
       'Timing quantitativo, sem opinião': 'Quantitative timing, no opinions',
       'depende do analista': 'depends on the analyst',
       '6 classes de ativos em um lugar': '6 asset classes in one place',
@@ -188,11 +184,9 @@ window.TREEND_I18N = {
       'Milhares de pontos de dados analisados diariamente, resumidos no que muda a sua decisão.':
         'Thousands of data points analyzed every day, boiled down to what changes your decision.',
       'Index Score de 0 a 100': 'Index Score from 0 to 100',
-      'Um número por ativo e por tempo gráfico. Quanto maior, mais descontado o preço está naquela janela. Cinco zonas, de esticado a muito abaixo da média.':
-        'One number per asset and per timeframe. The higher it is, the more discounted the price is in that window. Five zones, from stretched to well below average.',
+      'Um número por ativo e por tempo gráfico. Quanto maior, mais abaixo da própria média o preço está naquela janela. Cinco zonas, de muito acima a muito abaixo da média.': 'One number per asset and per timeframe. The higher it is, the further below its own average the price is in that window. Five zones, from well above to well below average.',
       'Alertas de Movimento': 'Movement Alerts',
-      'Aviso quando um ativo da sua lista chega à zona que você definiu: desconto raro para comprar, ou preço esticado para realizar.':
-        'A heads-up when an asset on your list reaches the zone you set: a rare discount to buy, or a stretched price to take profit.',
+      'Aviso quando um ativo da sua lista chega à faixa do índice que você definiu, acima ou abaixo da média.': 'A heads-up when an asset on your list reaches the index range you set, above or below average.',
       '6 mercados, 1 assinatura': '6 markets, 1 subscription',
       'Pare de pagar uma assinatura para cada classe de ativo.': 'Stop paying one subscription per asset class.',
       'Filtros e dashboard sem poluição': 'Filters and a dashboard without clutter',
@@ -265,8 +259,7 @@ window.TREEND_I18N = {
 
       /* ── feature strip ── */
       'Visão geral do seu mercado': 'An overview of your market',
-      'Um resumo do dia por classe e por perfil, com a melhor janela agora, notícias e o Concierge.':
-        'A daily summary by class and by profile, with the best window right now, the news and the Concierge.',
+      'Um resumo do dia por classe e por perfil, com o índice de cada janela, notícias e o Concierge.': 'A daily summary by class and by profile, with the index for each window, the news and the Concierge.',
       'Playbook Treend': 'Treend Playbook',
       'Um guia em seis capítulos que ensina a ler o índice, combinar tempos gráficos e aplicar por classe de ativo.':
         'A six-chapter guide that teaches you to read the index, combine timeframes and apply it per asset class.',
@@ -276,9 +269,8 @@ window.TREEND_I18N = {
       'Quanto rende a sua operação': 'What your trade actually returns',
       'Informe compra, venda e custos: a Calculadora mostra resultado bruto, IR estimado, resultado líquido e os dividendos do período.':
         'Enter the buy, the sell and the costs: the Calculator shows gross result, estimated tax, net result and the dividends for the period.',
-      'Simule antes de entrar': 'Simulate before you enter',
-      'Escolha ativo, valor e horizonte e veja os cenários pessimista, base e otimista, junto com a leitura de timing da Treend.':
-        'Choose asset, amount and horizon and see the bear, base and bull scenarios alongside Treend’s timing reading.',
+      'Simule cenários': 'Simulate scenarios',
+      'Escolha ativo, valor e horizonte e veja cenários de queda, base e alta, junto com o índice Treend.': 'Choose asset, amount and horizon and see drop, base and rise scenarios alongside the Treend index.',
       'Câmbio sem pagar a mais': 'FX without overpaying',
       'Compare a taxa que você paga hoje com a referência Treend e veja o impacto em 12 e 24 meses, para remessas e investimentos no exterior.':
         'Compare the rate you pay today with the Treend reference and see the impact over 12 and 24 months, for remittances and investing abroad.',
@@ -326,7 +318,7 @@ window.TREEND_I18N = {
         'Set up BTC, ETH or any altcoin and get the alert by e-mail and push.',
       'criptomoedas monitoradas': 'cryptocurrencies tracked',
       'abaixo da média no diário': 'below average on the daily',
-      'esticadas no diário': 'stretched on the daily',
+      'acima da média no diário': 'above average on the daily',
       'Retrato da plataforma em 28/10/2026. Cripto é um mercado de alto risco; não é recomendação de investimento.':
         'Snapshot of the platform on 28/10/2026. Crypto is a high-risk market; this is not investment advice.',
 
@@ -368,7 +360,7 @@ window.TREEND_I18N = {
       'Yuan chinês · Diário': 'Chinese yuan · Daily',
       'Cotação': 'Quote',
       'Índice · quem compra': 'Index · buyers',
-      'Desconto raro': 'Rare discount',
+      'Muito abaixo': 'Well below',
       'Telas reais da plataforma em 30/10/2026. Exemplo da calculadora: US$ 50 mil por mês, spread pago de 1,50% contra a referência Treend de 0,50%. Valores ilustrativos; a economia depende da sua operação e da negociação com a sua instituição. O simulador usa a faixa real de 30 dias de cada moeda em um ciclo ilustrativo.':
         'Real platform screens on 30/10/2026. Calculator example: US$ 50k per month, a paid spread of 1.50% against the Treend reference of 0.50%. Illustrative figures; the saving depends on your transaction and on what you negotiate with your institution. The simulator uses each currency’s real 30-day range in an illustrative cycle.',
       'Dólar: cotação e Índice Treend': 'Dollar: quote and Treend Index',
@@ -413,7 +405,7 @@ window.TREEND_I18N = {
       'sem alinhamento de janelas': 'the windows are not aligned',
       '. O contexto semanal e mensal ainda não confirma.': '. The weekly and monthly context does not confirm it yet.',
       'Quais FIIs estão com mais desconto hoje?': 'Which REITs are most discounted today?',
-      'ranking_oportunidades · fiis · diário': 'ranking_oportunidades · fiis · daily',
+      'ranking_indice · fiis · diário': 'ranking_indice · fiis · daily',
       'Os FIIs com índice diário mais alto agora, cruzados com o P/VP:':
         'The REITs with the highest daily index right now, cross-checked against price/book:',
       'FII': 'REIT',
@@ -423,9 +415,8 @@ window.TREEND_I18N = {
       '· Logística': '· Logistics',
       'JFLL11 e MMVE11 combinam índice alto com P/VP abaixo de 1: a Treend chama isso de':
         'JFLL11 and MMVE11 combine a high index with price/book below 1: Treend calls that',
-      'assimetria de compra': 'buy-side asymmetry',
-      '. VGII11 e PNDL11 estão em oportunidade, mas negociados com ágio.':
-        '. VGII11 and PNDL11 are in opportunity territory, but trading at a premium.',
+      'preço abaixo da média e do patrimônio': 'price below average and below book value',
+      '. VGII11 e PNDL11 têm índice alto, mas são negociados com ágio.': '. VGII11 and PNDL11 have a high index but trade at a premium.',
       'Quais mercados você consegue analisar pela Treend?': 'Which markets can you analyze through Treend?',
       'Pela Treend eu consigo consultar': 'Through Treend I can query',
       'seis classes de ativos': 'six asset classes',
@@ -440,18 +431,16 @@ window.TREEND_I18N = {
         'I am an importer about to buy US$ 50k. Do I buy dollars now or wait?',
       'analisar_ativo · USD/BRL + projecoes_cambio · importador': 'analisar_ativo · USD/BRL + projecoes_cambio · importer',
       '(+0,90% hoje). Para quem compra dólar, o momento é de': '(+0.90% today). For dollar buyers, the moment is one of',
-      'preço esticado': 'a stretched price',
+      'preço acima da média': 'a price above average',
       'no curto prazo:': 'in the short term:',
       'As zonas de compra do importador hoje vão de': 'The importer’s buy zones today run from',
       '(zona 1) a': '(zone 1) to',
-      '(zona 6, a mais vantajosa). Fechar os US$ 50 mil na zona 6 em vez de agora custaria cerca de':
-        '(zone 6, the most favourable). Closing the US$ 50k in zone 6 instead of now would cost about',
+      '(zona 6, a menos provável). A diferença entre o preço de agora e a zona 6, para US$ 50 mil, é de cerca de': '(zone 6, the least likely). The gap between today’s price and zone 6, on US$ 50k, is about',
       'R$ 730 a menos': 'R$ 730 less',
-      '. Leitura: escalonar e deixar um alerta no Radar para a zona 6.':
-        '. Reading: scale in and leave a Radar alert for zone 6.',
+      '. Você pode deixar um alerta no Radar para ser avisado se a cotação chegar a uma dessas zonas.': '. You can set a Radar alert to be notified if the rate reaches one of these zones.',
       'Preço, variação e índice em 5 tempos gráficos. Em FIIs, P/VP e DY.':
         'Price, change and index across 5 timeframes. For REITs, price/book and yield.',
-      'Os mais descontados ou mais esticados de uma classe.': 'The most discounted or most stretched in a class.',
+      'Os maiores e menores índices de uma classe.': 'The highest and lowest indexes in a class.',
       'O retrato do momento de cada mercado.': 'A snapshot of where each market stands.',
       'Encontra o ativo pelo nome ou código.': 'Finds an asset by name or ticker.',
       'Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.': 'B3 Stocks, US Stocks, Crypto, Commodities, FX and REITs.',
@@ -498,8 +487,7 @@ window.TREEND_I18N = {
       'Lítio': 'Lithium',
       'CSHG Logística': 'CSHG Logística',
       'BTG Logística': 'BTG Logística',
-      'Preço em região de suporte histórico com exaustão de venda.':
-        'Price at historical support with selling exhaustion.',
+      'Preço muito abaixo da média em vários tempos gráficos.': 'Price well below average across several timeframes.',
       'Preço em equilíbrio com a média histórica; momentum neutro.':
         'Price in balance with its historical average; neutral momentum.',
       'Distância extrema da média com divergência de força compradora.':
@@ -508,14 +496,12 @@ window.TREEND_I18N = {
         'Price/book below its historical average with selling flow exhausted.',
       'Cotação em equilíbrio com o valor patrimonial; ciclo neutro.':
         'Quote in balance with book value; neutral cycle.',
-      'Cotação esticada acima da média com sinais de exaustão compradora.':
-        'Quote stretched above its average with signs of buying exhaustion.',
+      'Cotação acima da média no diário.': 'Price above average on the daily.',
       'Teste de suporte de longo prazo com volume vendedor decrescente.':
         'Long-term support test with declining selling volume.',
       'Consolidação lateral após correção; momentum neutro.':
         'Sideways consolidation after a correction; neutral momentum.',
-      'Sobrecompra extrema em múltiplos tempos gráficos; risco de realização.':
-        'Extreme overbought reading across multiple timeframes; risk of profit-taking.',
+      'Preço muito acima da média em vários tempos gráficos.': 'Price well above average across several timeframes.',
 
       /* ── calculator ── */
       'Um aporte no topo': 'One purchase at the top',
@@ -526,22 +512,22 @@ window.TREEND_I18N = {
       'Queda depois do topo': 'Drop after the top',
       'Simulação ilustrativa. Não representa retorno ou perda garantidos.':
         'Illustrative simulation. It does not represent guaranteed gains or losses.',
-      'Você deixa na mesa': 'You leave on the table',
-      'em um único aporte feito no momento errado.': 'on a single purchase made at the wrong moment.',
+      'Diferença de preço': 'Price gap',
+      'entre a máxima e a mínima do período, num único aporte.': 'between the period’s high and low, on a single purchase.',
       'Treend Pro por 1 mês': 'Treend Pro for 1 month',
       'A perda equivale a': 'That loss equals',
       'parte de 1 mês': 'part of 1 month',
-      'Você nunca mais comprará topo.': 'You will never buy the top again.',
+      'Mais informação antes de cada decisão.': 'More information before every decision.',
 
       /* ── pricing ── */
       'Timing profissional.': 'Professional timing.',
-      'Por menos que um erro de entrada.': 'For less than one bad entry.',
+      'Leitura quantitativa de todos os mercados.': 'A quantitative reading of every market.',
       'Acesso ilimitado aos 6 mercados': 'Unlimited access to all 6 markets',
       'Ações B3, FIIs, Stocks, Commodities, Câmbio e Cripto.': 'B3 Stocks, REITs, US Stocks, Commodities, FX and Crypto.',
       'Index Score Quantitativo': 'Quantitative Index Score',
-      'Indicador de topo e fundo, atualizado diariamente.': 'A top-and-bottom indicator, updated daily.',
+      'Leitura acima e abaixo da média, atualizada diariamente.': 'An above/below-average reading, updated daily.',
       'Filtros avançados': 'Advanced filters',
-      'Ativos e oportunidades de ciclo.': 'Assets and cycle opportunities.',
+      'Ativos por faixa do índice.': 'Assets by index range.',
       'Quando seus ativos chegarem à zona que você definiu.': 'When your assets reach the zone you defined.',
       'Dashboard ultra-rápida': 'An ultra-fast dashboard',
       'Minimalista, sem poluição visual.': 'Minimal, with no visual clutter.',
@@ -554,8 +540,7 @@ window.TREEND_I18N = {
       'Cancele a renovação quando quiser': 'Cancel the renewal whenever you want',
 
       /* ── proof ── */
-      'Eu sabia escolher boas empresas, mas vivia errando o timing de entrada. O Index Score da Treend me impediu de comprar no topo de um ciclo e me mostrou exatamente o fundo de ações consolidadas. Só isso já pagou anos de assinatura.':
-        'I knew how to pick good companies, but I kept getting the entry timing wrong. Treend’s Index Score stopped me from buying at the top of a cycle and showed me exactly the bottom on established stocks. That alone has paid for years of the subscription.',
+      'Eu já sabia analisar empresas, mas não tinha uma leitura clara de onde o preço estava em relação ao histórico. O Index Score da Treend passou a fazer parte da minha rotina de análise.': 'I already knew how to analyse companies, but I had no clear reading of where the price stood against its history. Treend’s Index Score became part of my analysis routine.',
       'Assinante Treend': 'Treend subscriber',
       'Lucas M., assinante Treend': 'Lucas M., Treend subscriber',
       'Case · META · setembro de 2026': 'Case · META · September 2026',
@@ -574,8 +559,8 @@ window.TREEND_I18N = {
       'Não. A Treend é uma plataforma de dados e inteligência quantitativa. Entregamos indicadores claros (Index Score) para que você tome decisões autônomas e embasadas.':
         'No. Treend is a data and quantitative-intelligence platform. We deliver clear indicators (the Index Score) so that you make your own informed decisions.',
       'A Treend substitui ferramentas de dados fundamentalistas?': 'Does Treend replace fundamental-data tools?',
-      'Ela funciona como o módulo de timing que falta na rotina do investidor. Com o Index Score e a cobertura de Ações, FIIs, Stocks e Commodities, sua central de análise fica mais ágil e completa.':
-        'It works as the timing module missing from an investor’s routine. With the Index Score and coverage of stocks, REITs, US stocks and commodities, your analysis hub becomes faster and more complete.',
+      'Ela funciona como a leitura de momento que complementa a rotina do investidor. Com o Index Score e a cobertura de Ações, FIIs, Stocks e Commodities, sua central de análise fica mais ágil e completa.':
+        'It works as a reading of the moment that complements an investor’s routine. With the Index Score and coverage of stocks, REITs, US stocks and commodities, your analysis hub becomes faster and more complete.',
       'Como funciona o pagamento?': 'How does payment work?',
       'Pagamento seguro via Stripe. A cobrança é mensal, de US$ 199, renovada automaticamente a cada 30 dias. Você pode cancelar a renovação quando quiser.':
         'Secure payment via Stripe. Billing is monthly, US$ 199, renewed automatically every 30 days. You can cancel the renewal whenever you want.',
@@ -648,13 +633,13 @@ window.TREEND_I18N = {
       [/^Índice Treend (\d+) · (\d+)([hm])$/, 'Índice Treend $1 · $2$3'],
       [/^Índice (\d+) · agora$/, 'Índice $1 · ahora'],
       [/^Índice (\d+) · (\d+)([hm])$/, 'Índice $1 · $2$3'],
-      [/^Desconto raro · (\d+)$/, 'Descuento raro · $1'],
-      [/^Esticado · (\d+)$/, 'Estirado · $1'],
+      [/^Muito abaixo · (\d+)$/, 'Muy por debajo · $1'],
+      [/^Muito acima · (\d+)$/, 'Muy por encima · $1'],
       [/^Enter para ver (.+)$/, 'Enter para ver $1'],
       [/^(\d+)x a assinatura mensal$/, '$1x la suscripción mensual'],
       [/^(.+) abaixo da média$/, '$1 por debajo del promedio'],
       [/^(.+) muito abaixo da média$/, '$1 muy por debajo del promedio'],
-      [/^(.+) com preço esticado$/, '$1 con precio estirado'],
+      [/^(.+) com preço muito acima da média$/, '$1 con precio muy por encima del promedio'],
       [/^Índice diário de ([\d,]+): preço muito abaixo do comportamento usual\. Desconto raro na janela diária\.$/,
         'Índice diario de $1: precio muy por debajo del comportamiento habitual. Descuento raro en la ventana diaria.'],
       [/^Índice diário de ([\d,]+): preço abaixo da média, sem atingir o nível mais raro\.$/,
@@ -685,9 +670,9 @@ window.TREEND_I18N = {
       "MODERADA": "MODERADA",
       "CAUTELA": "CAUTELA",
       "CRÍTICA": "CRÍTICA",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cenário Excepcional: confiança Muito Alta para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Escenario Excepcional: confianza Muy Alta para quienes compran divisas.",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cenário OK: confiança Moderada-Alta para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Escenario OK: confianza Moderada-Alta para quienes compran divisas.",
-      "Prévia ilustrativa · Importador · 1x ao dia. Cautela: confiança Atenção para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Cautela: atención al comprar divisas.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Muito Alta para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Confianza Muy Alta para quienes compran divisas.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Moderada-Alta para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Confianza Moderada-Alta para quienes compran divisas.",
+      "Prévia ilustrativa · Importador · 1x ao dia. Confiança Muito Baixa para quem compra moeda.": "Vista previa ilustrativa · Importador · Una vez al día. Confianza Muy Baja para quienes compran divisas.",
 
       '1x ao dia': 'Una vez al día',
       '1x na semana': 'Una vez a la semana',
@@ -710,8 +695,7 @@ window.TREEND_I18N = {
       'Ações · FIIs · Stocks · Commodities · Câmbio · Cripto': 'Acciones · FIIs · Stocks · Commodities · Divisas · Cripto',
       'Você sabe o que comprar.': 'Usted sabe qué comprar.',
       'A Treend te diz quando.': 'Treend le dice cuándo.',
-      'Una suas análises ao Index Score Quantitativo da Treend. Identifique topos e fundos de movimento em segundos e pare de comprar ótimos ativos na hora errada.':
-        'Una su análisis al Index Score Cuantitativo de Treend. Identifique techos y suelos de movimiento en segundos y deje de comprar excelentes activos en el momento equivocado.',
+      'Una suas análises ao Index Score Quantitativo da Treend. Veja em segundos onde o preço está em relação à própria média, em cada tempo gráfico.': 'Combine sus análisis con el Index Score Cuantitativo de Treend. Vea en segundos dónde está el precio frente a su propio promedio, en cada marco temporal.',
       'Desbloquear por US$ 199/mês': 'Desbloquear por US$ 199/mes',
       'Ver como funciona': 'Ver cómo funciona',
       'Sem fidelidade, cancele quando quiser': 'Sin contrato, cancele cuando quiera',
@@ -728,7 +712,7 @@ window.TREEND_I18N = {
       'Zonas': 'Zonas',
       'Abaixo da média': 'Por debajo del promedio',
       'Muito abaixo da média': 'Muy por debajo del promedio',
-      'Esticado': 'Estirado',
+      'Muito acima': 'Muy por encima',
       'Variação': 'Variación',
       'Selecionado': 'Seleccionado',
 
@@ -736,31 +720,28 @@ window.TREEND_I18N = {
       'MUITO ABAIXO DA MÉDIA': 'MUY POR DEBAJO DEL PROMEDIO',
       'ABAIXO DA MÉDIA': 'POR DEBAJO DEL PROMEDIO',
       'NEUTRO': 'NEUTRO',
-      'ATENÇÃO': 'ATENCIÓN',
-      'ESTICADO': 'ESTIRADO',
+      'ACIMA DA MÉDIA': 'POR ENCIMA DEL PROMEDIO', 'ACIMA': 'ENCIMA', 'ACIMA+': 'ENCIMA+', 'Acima': 'Encima',
+      'MUITO ACIMA DA MÉDIA': 'MUY POR ENCIMA DEL PROMEDIO',
       'ABAIXO+': 'DEBAJO+',
       'ABAIXO': 'DEBAJO',
 
       /* ── statement ── */
-      'Você estuda balanços, confere a margem, o ROIC e a dívida. Escolhe um ótimo ativo. Compra. E assiste ele cair por meses, porque entrou exatamente no topo do ciclo. O maior erro do investidor não é escolher ativos ruins. É comprar os bons na hora errada.':
-        'Usted estudia los balances, revisa el margen, el ROIC y la deuda. Elige un gran activo. Compra. Y lo ve caer durante meses, porque entró exactamente en el techo del ciclo. El mayor error del inversor no es elegir activos malos. Es comprar los buenos en el momento equivocado.',
+      'Você estuda balanços, confere a margem, o ROIC e a dívida. A análise fundamentalista diz o que o negócio vale. Ela não diz onde o preço está hoje em relação ao próprio histórico. É essa leitura de momento que a Treend acrescenta.': 'Usted estudia balances, revisa el margen, el ROIC y la deuda. El análisis fundamental dice cuánto vale el negocio. No dice dónde está hoy el precio frente a su propio historial. Esa lectura del momento es lo que Treend agrega.',
 
       /* ── cycle ── */
       '● 90+ · MUITO ABAIXO DA MÉDIA': '● 90+ · MUY POR DEBAJO DEL PROMEDIO',
-      'Desconto raro.': 'Descuento raro.',
-      'Oportunidade de aporte.': 'Oportunidad de aportar.',
-      'O preço está muito abaixo do comportamento usual do ativo naquela janela, um desconto estatisticamente raro. É quando o investidor de valor quer estar comprando.':
-        'El precio está muy por debajo del comportamiento habitual del activo en esa ventana, un descuento estadísticamente raro. Es cuando el inversor de valor quiere estar comprando.',
+      'Muito abaixo da média.': 'Muy por debajo del promedio.',
+      'Leitura estatisticamente rara.': 'Una lectura estadísticamente rara.',
+      'O preço está muito abaixo do comportamento usual do ativo naquela janela, uma leitura estatisticamente rara. É um dado, não uma indicação de compra.': 'El precio está muy por debajo del comportamiento usual del activo en esa ventana, una lectura estadísticamente rara. Es un dato, no una indicación de compra.',
       '● 45 – 69 · NEUTRO': '● 45 – 69 · NEUTRO',
       'Preço em equilíbrio.': 'Precio en equilibrio.',
       'Acúmulo normal.': 'Acumulación normal.',
       'O preço volta para perto do comportamento usual: sem desconto nem excesso relevantes. Aportes seguem a sua estratégia, sem pressa e sem euforia.':
         'El precio vuelve cerca del comportamiento habitual: sin descuento ni exceso relevantes. Los aportes siguen su estrategia, sin prisa y sin euforia.',
-      '● ≤ 20 · ESTICADO': '● ≤ 20 · ESTIRADO',
-      'Preço esticado.': 'Precio estirado.',
-      'Atenção e realização.': 'Atención y realización.',
-      'O preço está em excesso estatisticamente raro em relação ao padrão recente. Bom momento para cautela, e péssimo para começar uma posição.':
-        'El precio está en un exceso estadísticamente raro frente a su patrón reciente. Buen momento para la cautela, y pésimo para abrir una posición.',
+      '● ≤ 20 · MUITO ACIMA DA MÉDIA': '● ≤ 20 · MUY POR ENCIMA DEL PROMEDIO',
+      'Muito acima da média.': 'Muy por encima del promedio.',
+      'Leitura estatisticamente rara.': 'Una lectura estadísticamente rara.',
+      'O preço está muito acima do padrão recente, uma leitura estatisticamente rara. É um dado, não uma indicação de venda.': 'El precio está muy por encima del patrón reciente, una lectura estadísticamente rara. Es un dato, no una indicación de venta.',
       'Petrobras · Diário': 'Petrobras · Diario',
       'Preço': 'Precio',
       'Índice Treend': 'Índice Treend',
@@ -792,11 +773,11 @@ window.TREEND_I18N = {
       ', em um número de 0 a 100.': ', en un número del 0 al 100.',
       'Análise sólida': 'Análisis sólido',
       'timing quantitativo': 'timing cuantitativo',
-      'mais margem de segurança em cada aporte.': 'más margen de seguridad en cada aporte.',
+      'uma leitura mais completa de cada ativo.': 'una lectura más completa de cada activo.',
       'Plataformas de dados': 'Plataformas de datos',
       'Casas de recomendação': 'Casas de recomendación',
       'Planilha própria': 'Hoja de cálculo propia',
-      'Indicador de topo e fundo': 'Indicador de techo y suelo',
+      'Leitura acima e abaixo da média': 'Lectura por encima y por debajo del promedio',
       'Timing quantitativo, sem opinião': 'Timing cuantitativo, sin opinión',
       'depende do analista': 'depende del analista',
       '6 classes de ativos em um lugar': '6 clases de activos en un solo lugar',
@@ -815,11 +796,9 @@ window.TREEND_I18N = {
       'Milhares de pontos de dados analisados diariamente, resumidos no que muda a sua decisão.':
         'Miles de puntos de datos analizados a diario, resumidos en lo que cambia su decisión.',
       'Index Score de 0 a 100': 'Index Score del 0 al 100',
-      'Um número por ativo e por tempo gráfico. Quanto maior, mais descontado o preço está naquela janela. Cinco zonas, de esticado a muito abaixo da média.':
-        'Un número por activo y por temporalidad. Cuanto más alto, más descontado está el precio en esa ventana. Cinco zonas, de estirado a muy por debajo del promedio.',
+      'Um número por ativo e por tempo gráfico. Quanto maior, mais abaixo da própria média o preço está naquela janela. Cinco zonas, de muito acima a muito abaixo da média.': 'Un número por activo y por marco temporal. Cuanto mayor, más por debajo de su propio promedio está el precio en esa ventana. Cinco zonas, de muy por encima a muy por debajo del promedio.',
       'Alertas de Movimento': 'Alertas de Movimiento',
-      'Aviso quando um ativo da sua lista chega à zona que você definiu: desconto raro para comprar, ou preço esticado para realizar.':
-        'Un aviso cuando un activo de su lista llega a la zona que usted definió: descuento raro para comprar, o precio estirado para realizar.',
+      'Aviso quando um ativo da sua lista chega à faixa do índice que você definiu, acima ou abaixo da média.': 'Un aviso cuando un activo de su lista llega al rango del índice que usted definió, por encima o por debajo del promedio.',
       '6 mercados, 1 assinatura': '6 mercados, 1 suscripción',
       'Pare de pagar uma assinatura para cada classe de ativo.': 'Deje de pagar una suscripción por cada clase de activo.',
       'Filtros e dashboard sem poluição': 'Filtros y panel sin ruido',
@@ -892,8 +871,7 @@ window.TREEND_I18N = {
 
       /* ── feature strip ── */
       'Visão geral do seu mercado': 'Visión general de su mercado',
-      'Um resumo do dia por classe e por perfil, com a melhor janela agora, notícias e o Concierge.':
-        'Un resumen del día por clase y por perfil, con la mejor ventana ahora, noticias y el Concierge.',
+      'Um resumo do dia por classe e por perfil, com o índice de cada janela, notícias e o Concierge.': 'Un resumen del día por clase y por perfil, con el índice de cada ventana, noticias y el Concierge.',
       'Playbook Treend': 'Playbook Treend',
       'Um guia em seis capítulos que ensina a ler o índice, combinar tempos gráficos e aplicar por classe de ativo.':
         'Una guía en seis capítulos que enseña a leer el índice, combinar temporalidades y aplicarlo por clase de activo.',
@@ -903,9 +881,8 @@ window.TREEND_I18N = {
       'Quanto rende a sua operação': 'Cuánto rinde su operación',
       'Informe compra, venda e custos: a Calculadora mostra resultado bruto, IR estimado, resultado líquido e os dividendos do período.':
         'Indique compra, venta y costos: la Calculadora muestra resultado bruto, impuesto estimado, resultado neto y los dividendos del período.',
-      'Simule antes de entrar': 'Simule antes de entrar',
-      'Escolha ativo, valor e horizonte e veja os cenários pessimista, base e otimista, junto com a leitura de timing da Treend.':
-        'Elija activo, monto y horizonte y vea los escenarios pesimista, base y optimista, junto con la lectura de timing de Treend.',
+      'Simule cenários': 'Simule escenarios',
+      'Escolha ativo, valor e horizonte e veja cenários de queda, base e alta, junto com o índice Treend.': 'Elija activo, monto y horizonte y vea escenarios de caída, base y alza, junto con el índice Treend.',
       'Câmbio sem pagar a mais': 'Divisas sin pagar de más',
       'Compare a taxa que você paga hoje com a referência Treend e veja o impacto em 12 e 24 meses, para remessas e investimentos no exterior.':
         'Compare la tasa que paga hoy con la referencia Treend y vea el impacto en 12 y 24 meses, para remesas e inversiones en el exterior.',
@@ -952,7 +929,7 @@ window.TREEND_I18N = {
         'Configure BTC, ETH o cualquier altcoin y reciba el aviso por correo y push.',
       'criptomoedas monitoradas': 'criptomonedas monitoreadas',
       'abaixo da média no diário': 'por debajo del promedio en el diario',
-      'esticadas no diário': 'estiradas en el diario',
+      'acima da média no diário': 'por encima del promedio en el diario',
       'Retrato da plataforma em 28/10/2026. Cripto é um mercado de alto risco; não é recomendação de investimento.':
         'Retrato de la plataforma el 28/10/2026. Cripto es un mercado de alto riesgo; no es recomendación de inversión.',
 
@@ -993,7 +970,7 @@ window.TREEND_I18N = {
       'Yuan chinês · Diário': 'Yuan chino · Diario',
       'Cotação': 'Cotización',
       'Índice · quem compra': 'Índice · quien compra',
-      'Desconto raro': 'Descuento raro',
+      'Muito abaixo': 'Muy por debajo',
       'Telas reais da plataforma em 30/10/2026. Exemplo da calculadora: US$ 50 mil por mês, spread pago de 1,50% contra a referência Treend de 0,50%. Valores ilustrativos; a economia depende da sua operação e da negociação com a sua instituição. O simulador usa a faixa real de 30 dias de cada moeda em um ciclo ilustrativo.':
         'Pantallas reales de la plataforma el 30/10/2026. Ejemplo de la calculadora: US$ 50 mil por mes, spread pagado de 1,50% contra la referencia Treend de 0,50%. Valores ilustrativos; el ahorro depende de su operación y de la negociación con su institución. El simulador usa el rango real de 30 días de cada moneda en un ciclo ilustrativo.',
       'Dólar: cotação e Índice Treend': 'Dólar: cotización e Índice Treend',
@@ -1038,7 +1015,7 @@ window.TREEND_I18N = {
       'sem alinhamento de janelas': 'sin alineación de ventanas',
       '. O contexto semanal e mensal ainda não confirma.': '. El contexto semanal y mensual aún no lo confirma.',
       'Quais FIIs estão com mais desconto hoje?': '¿Qué FIIs están con más descuento hoy?',
-      'ranking_oportunidades · fiis · diário': 'ranking_oportunidades · fiis · diario',
+      'ranking_indice · fiis · diário': 'ranking_indice · fiis · diario',
       'Os FIIs com índice diário mais alto agora, cruzados com o P/VP:':
         'Los FIIs con el índice diario más alto ahora, cruzados con el P/VP:',
       'FII': 'FII',
@@ -1048,9 +1025,8 @@ window.TREEND_I18N = {
       '· Logística': '· Logística',
       'JFLL11 e MMVE11 combinam índice alto com P/VP abaixo de 1: a Treend chama isso de':
         'JFLL11 y MMVE11 combinan índice alto con P/VP por debajo de 1: Treend lo llama',
-      'assimetria de compra': 'asimetría de compra',
-      '. VGII11 e PNDL11 estão em oportunidade, mas negociados com ágio.':
-        '. VGII11 y PNDL11 están en oportunidad, pero cotizan con prima.',
+      'preço abaixo da média e do patrimônio': 'precio por debajo del promedio y del patrimonio',
+      '. VGII11 e PNDL11 têm índice alto, mas são negociados com ágio.': '. VGII11 y PNDL11 tienen índice alto, pero cotizan con prima.',
       'Quais mercados você consegue analisar pela Treend?': '¿Qué mercados puede analizar con Treend?',
       'Pela Treend eu consigo consultar': 'Con Treend puedo consultar',
       'seis classes de ativos': 'seis clases de activos',
@@ -1065,18 +1041,16 @@ window.TREEND_I18N = {
         'Soy importador y voy a comprar US$ 50 mil. ¿Compro dólares ahora o espero?',
       'analisar_ativo · USD/BRL + projecoes_cambio · importador': 'analisar_ativo · USD/BRL + projecoes_cambio · importador',
       '(+0,90% hoje). Para quem compra dólar, o momento é de': '(+0,90% hoy). Para quien compra dólares, el momento es de',
-      'preço esticado': 'precio estirado',
+      'preço acima da média': 'precio por encima del promedio',
       'no curto prazo:': 'en el corto plazo:',
       'As zonas de compra do importador hoje vão de': 'Las zonas de compra del importador hoy van de',
       '(zona 1) a': '(zona 1) a',
-      '(zona 6, a mais vantajosa). Fechar os US$ 50 mil na zona 6 em vez de agora custaria cerca de':
-        '(zona 6, la más ventajosa). Cerrar los US$ 50 mil en la zona 6 en lugar de ahora costaría cerca de',
+      '(zona 6, a menos provável). A diferença entre o preço de agora e a zona 6, para US$ 50 mil, é de cerca de': '(zona 6, la menos probable). La diferencia entre el precio actual y la zona 6, para US$ 50 mil, es de cerca de',
       'R$ 730 a menos': 'R$ 730 menos',
-      '. Leitura: escalonar e deixar um alerta no Radar para a zona 6.':
-        '. Lectura: escalonar y dejar una alerta en el Radar para la zona 6.',
+      '. Você pode deixar um alerta no Radar para ser avisado se a cotação chegar a uma dessas zonas.': '. Puede dejar una alerta en el Radar para recibir un aviso si la cotización llega a una de esas zonas.',
       'Preço, variação e índice em 5 tempos gráficos. Em FIIs, P/VP e DY.':
         'Precio, variación e índice en 5 temporalidades. En FIIs, P/VP y DY.',
-      'Os mais descontados ou mais esticados de uma classe.': 'Los más descontados o más estirados de una clase.',
+      'Os maiores e menores índices de uma classe.': 'Los índices más altos y más bajos de una clase.',
       'O retrato do momento de cada mercado.': 'El retrato del momento de cada mercado.',
       'Encontra o ativo pelo nome ou código.': 'Encuentra el activo por nombre o código.',
       'Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.': 'Acciones B3, Stocks, Cripto, Commodities, Divisas y FIIs.',
@@ -1121,8 +1095,7 @@ window.TREEND_I18N = {
       'Milho': 'Maíz',
       'Cobre': 'Cobre',
       'Lítio': 'Litio',
-      'Preço em região de suporte histórico com exaustão de venda.':
-        'Precio en región de soporte histórico con agotamiento de la venta.',
+      'Preço muito abaixo da média em vários tempos gráficos.': 'Precio muy por debajo del promedio en varios marcos temporales.',
       'Preço em equilíbrio com a média histórica; momentum neutro.':
         'Precio en equilibrio con el promedio histórico; momentum neutro.',
       'Distância extrema da média com divergência de força compradora.':
@@ -1131,14 +1104,12 @@ window.TREEND_I18N = {
         'P/VP por debajo del promedio histórico con flujo vendedor agotado.',
       'Cotação em equilíbrio com o valor patrimonial; ciclo neutro.':
         'Cotización en equilibrio con el valor patrimonial; ciclo neutro.',
-      'Cotação esticada acima da média com sinais de exaustão compradora.':
-        'Cotización estirada por encima del promedio con señales de agotamiento comprador.',
+      'Cotação acima da média no diário.': 'Cotización por encima del promedio en el diario.',
       'Teste de suporte de longo prazo com volume vendedor decrescente.':
         'Prueba de soporte de largo plazo con volumen vendedor decreciente.',
       'Consolidação lateral após correção; momentum neutro.':
         'Consolidación lateral tras la corrección; momentum neutro.',
-      'Sobrecompra extrema em múltiplos tempos gráficos; risco de realização.':
-        'Sobrecompra extrema en múltiples temporalidades; riesgo de realización.',
+      'Preço muito acima da média em vários tempos gráficos.': 'Precio muy por encima del promedio en varios marcos temporales.',
 
       /* ── calculator ── */
       'Um aporte no topo': 'Un aporte en el techo',
@@ -1149,22 +1120,22 @@ window.TREEND_I18N = {
       'Queda depois do topo': 'Caída después del techo',
       'Simulação ilustrativa. Não representa retorno ou perda garantidos.':
         'Simulación ilustrativa. No representa retorno ni pérdida garantizados.',
-      'Você deixa na mesa': 'Usted deja sobre la mesa',
-      'em um único aporte feito no momento errado.': 'en un solo aporte hecho en el momento equivocado.',
+      'Diferença de preço': 'Diferencia de precio',
+      'entre a máxima e a mínima do período, num único aporte.': 'entre el máximo y el mínimo del período, en un solo aporte.',
       'Treend Pro por 1 mês': 'Treend Pro por 1 mes',
       'A perda equivale a': 'La pérdida equivale a',
       'parte de 1 mês': 'parte de 1 mes',
-      'Você nunca mais comprará topo.': 'Usted no volverá a comprar en el techo.',
+      'Mais informação antes de cada decisão.': 'Más información antes de cada decisión.',
 
       /* ── pricing ── */
       'Timing profissional.': 'Timing profesional.',
-      'Por menos que um erro de entrada.': 'Por menos que un error de entrada.',
+      'Leitura quantitativa de todos os mercados.': 'Lectura cuantitativa de todos los mercados.',
       'Acesso ilimitado aos 6 mercados': 'Acceso ilimitado a los 6 mercados',
       'Ações B3, FIIs, Stocks, Commodities, Câmbio e Cripto.': 'Acciones B3, FIIs, Stocks, Commodities, Divisas y Cripto.',
       'Index Score Quantitativo': 'Index Score Cuantitativo',
-      'Indicador de topo e fundo, atualizado diariamente.': 'Indicador de techo y suelo, actualizado a diario.',
+      'Leitura acima e abaixo da média, atualizada diariamente.': 'Lectura por encima y por debajo del promedio, actualizada a diario.',
       'Filtros avançados': 'Filtros avanzados',
-      'Ativos e oportunidades de ciclo.': 'Activos y oportunidades de ciclo.',
+      'Ativos por faixa do índice.': 'Activos por rango del índice.',
       'Quando seus ativos chegarem à zona que você definiu.': 'Cuando sus activos lleguen a la zona que usted definió.',
       'Dashboard ultra-rápida': 'Panel ultrarrápido',
       'Minimalista, sem poluição visual.': 'Minimalista, sin ruido visual.',
@@ -1177,8 +1148,7 @@ window.TREEND_I18N = {
       'Cancele a renovação quando quiser': 'Cancele la renovación cuando quiera',
 
       /* ── proof ── */
-      'Eu sabia escolher boas empresas, mas vivia errando o timing de entrada. O Index Score da Treend me impediu de comprar no topo de um ciclo e me mostrou exatamente o fundo de ações consolidadas. Só isso já pagou anos de assinatura.':
-        'Yo sabía elegir buenas empresas, pero me equivocaba todo el tiempo con el timing de entrada. El Index Score de Treend me impidió comprar en el techo de un ciclo y me mostró exactamente el suelo de acciones consolidadas. Solo eso ya pagó años de suscripción.',
+      'Eu já sabia analisar empresas, mas não tinha uma leitura clara de onde o preço estava em relação ao histórico. O Index Score da Treend passou a fazer parte da minha rotina de análise.': 'Ya sabía analizar empresas, pero no tenía una lectura clara de dónde estaba el precio frente a su historial. El Index Score de Treend pasó a formar parte de mi rutina de análisis.',
       'Assinante Treend': 'Suscriptor de Treend',
       'Lucas M., assinante Treend': 'Lucas M., suscriptor de Treend',
       'Case · META · setembro de 2026': 'Caso · META · septiembre de 2026',
@@ -1197,8 +1167,8 @@ window.TREEND_I18N = {
       'Não. A Treend é uma plataforma de dados e inteligência quantitativa. Entregamos indicadores claros (Index Score) para que você tome decisões autônomas e embasadas.':
         'No. Treend es una plataforma de datos e inteligencia cuantitativa. Entregamos indicadores claros (Index Score) para que usted tome decisiones autónomas y fundamentadas.',
       'A Treend substitui ferramentas de dados fundamentalistas?': '¿Treend sustituye a las herramientas de datos fundamentales?',
-      'Ela funciona como o módulo de timing que falta na rotina do investidor. Com o Index Score e a cobertura de Ações, FIIs, Stocks e Commodities, sua central de análise fica mais ágil e completa.':
-        'Funciona como el módulo de timing que falta en la rutina del inversor. Con el Index Score y la cobertura de Acciones, FIIs, Stocks y Commodities, su central de análisis se vuelve más ágil y completa.',
+      'Ela funciona como a leitura de momento que complementa a rotina do investidor. Com o Index Score e a cobertura de Ações, FIIs, Stocks e Commodities, sua central de análise fica mais ágil e completa.':
+        'Funciona como la lectura de momento que complementa la rutina del inversor. Con el Index Score y la cobertura de Acciones, FIIs, Stocks y Commodities, su central de análisis se vuelve más ágil y completa.',
       'Como funciona o pagamento?': '¿Cómo funciona el pago?',
       'Pagamento seguro via Stripe. A cobrança é mensal, de US$ 199, renovada automaticamente a cada 30 dias. Você pode cancelar a renovação quando quiser.':
         'Pago seguro vía Stripe. El cobro es mensual, de US$ 199, renovado automáticamente cada 30 días. Puede cancelar la renovación cuando quiera.',

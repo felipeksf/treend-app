@@ -355,7 +355,7 @@ writeFileSync(join(ROOT, 'public/llms.txt'), llms.join('\n'))
 const hubs = LANGS.map(l => ({ lang: l, ...cfg.pages.find(p => p.key === cfg.hub) }))
 const homeLd = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Treend', url: SITE,
-    description: 'A Treend diz quando uma moeda ou um ativo está barato ou caro em relação ao próprio histórico.', sameAs: SAMEAS },
+    description: 'A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica.', sameAs: SAMEAS },
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Treend', url: SITE, inLanguage: 'pt-BR' },
   { '@context': 'https://schema.org', '@type': 'Product', name: 'Treend Pro',
     description: 'Índice de 0 a 100 por tempo gráfico que diz se o preço de um ativo está incomum para ele: câmbio, ações brasileiras, stocks, FIIs e commodities.',
@@ -368,20 +368,20 @@ const homeHtml = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Treend — saiba quando a moeda está barata ou cara</title>
-  <meta name="description" content="A Treend diz se uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100. US$ 199 por mês.">
+  <title>Treend — veja onde a moeda está em relação à própria média</title>
+  <meta name="description" content="A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica, com um número de 0 a 100. US$ 199 por mês.">
   <link rel="canonical" href="${SITE}/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Treend">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Treend — saiba quando a moeda está barata ou cara">
-  <meta property="og:description" content="A Treend diz se uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100. US$ 199 por mês.">
+  <meta property="og:title" content="Treend — veja onde a moeda está em relação à própria média">
+  <meta property="og:description" content="A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica, com um número de 0 a 100. US$ 199 por mês.">
   <meta property="og:url" content="${SITE}/">
   <meta property="og:image" content="${SITE}/lp/assets/treend-blue.svg">
   <meta property="article:modified_time" content="${TODAY}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Treend — saiba quando a moeda está barata ou cara">
-  <meta name="twitter:description" content="A Treend diz se uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100. US$ 199 por mês.">
+  <meta name="twitter:title" content="Treend — veja onde a moeda está em relação à própria média">
+  <meta name="twitter:description" content="A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica, com um número de 0 a 100. US$ 199 por mês.">
   <meta name="twitter:image" content="${SITE}/lp/assets/treend-blue.svg">
   <meta name="google-site-verification" content="92BH1Fb89BDP4Rzme7DBlThoXrnpTUzfMPNOWzgq0F8">
   <link rel="icon" href="/lp/favicon.svg">
@@ -404,8 +404,8 @@ const homeHtml = `<!doctype html>
   </nav>
 </div></header>
 <main><div class="wrap">
-  <h1>Saiba quando a moeda está barata ou cara</h1>
-  <div class="lead"><p>A Treend diz se uma moeda ou um ativo está barato ou caro em relação ao próprio histórico, com um número de 0 a 100 por tempo gráfico. Cobre dólar, euro, libra e yuan, além de ações brasileiras, ações americanas, fundos imobiliários e commodities, e avisa quando o preço entra numa faixa incomum.</p></div>
+  <h1>Veja onde a moeda está em relação à própria média</h1>
+  <div class="lead"><p>A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica, com um número de 0 a 100 por tempo gráfico. Cobre dólar, euro, libra e yuan, além de ações brasileiras, ações americanas, fundos imobiliários e commodities, e avisa quando o preço entra numa faixa incomum.</p></div>
   <p>Quase todo serviço do mercado responde <strong>o que</strong> vale a pena. A Treend responde <strong>quando</strong>.</p>
   <p><a class="cta" href="${OFFER}">Ver preço e assinar</a></p>
 
