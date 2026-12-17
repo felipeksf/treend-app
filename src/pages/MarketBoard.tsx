@@ -64,7 +64,12 @@ function Board({ m }: { m: MarketMode }) {
   if (isLoading) return <Skel h={420} />
   if (error || !data?.length) return <div className="card pad">Não foi possível carregar os ativos deste mercado agora. <button className="btn sm" onClick={() => refetch()}>Tentar de novo</button></div>
 
-  const cards = [...data.filter((r) => r.group === 'cmd'), ...data.filter((r) => r.group === 'br'), ...data.filter((r) => r.symbol === 'FX_IDC:USDBRL')].slice(0, 5)
+  const pick = m.items.filter((i) => !['fut', 'fx'].includes(i[1]) && !/^TVC:/.test(i[0]))
+  const order = [...pick.filter((i) => i[1] !== 'etf'), ...pick.filter((i) => i[1] === 'etf')].map((i) => i[0])
+  const cards = [
+    ...(['agro', 'energia', 'metais', 'insumos'].includes(m.category) ? [...data.filter((r) => r.group === 'cmd'), ...data.filter((r) => r.group === 'br')] : order.map((s) => data.find((r) => r.symbol === s)).filter((r): r is NonNullable<typeof r> => !!r)),
+    ...data.filter((r) => r.symbol === 'FX_IDC:USDBRL'),
+  ].filter((r, i, a) => a.indexOf(r) === i).slice(0, 5)
   const groups = STEEL_GROUPS.filter((x) => data.some((r) => r.group === x.key))
   const group = groups.find((x) => x.key === g) ?? groups[0]
   const rows = data.filter((r) => r.group === group.key)
