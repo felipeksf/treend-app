@@ -11,13 +11,13 @@ export type Frame = { key: string; label: string; col: string }
 export type FrameScore = Frame & { rsi: number | null; index: number | null }
 export type Analysis = { asset: Asset; price: number | null; change: number | null; frames: FrameScore[]; at: number }
 
-/** Timeframes that TradingView itself computes (12h is not offered by the TradingView scanner). */
+/** REGRA DA PLATAFORMA (todas as classes): Última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min, 2x no mês = 30 min, 1x ao mês = 60 min. */
 export const FRAMES: Frame[] = coffeeFrames([
-  { key: 'h1', label: '1 hora', col: 'RSI|60' },
-  { key: 'h4', label: '4 horas', col: 'RSI|240' },
-  { key: 'd1', label: 'Diário', col: 'RSI' },
-  { key: 'w1', label: 'Semanal', col: 'RSI|1W' },
-  { key: 'm1', label: 'Mensal', col: 'RSI|1M' },
+  { key: 'h1', label: 'Última hora', col: 'RSI|1' },
+  { key: 'h4', label: '1x ao dia', col: 'RSI|5' },
+  { key: 'd1', label: '1x na semana', col: 'RSI|15' },
+  { key: 'w1', label: '2x no mês', col: 'RSI|30' },
+  { key: 'm1', label: '1x ao mês', col: 'RSI|60' },
 ])
 
 export const indexFromRsi = (r: number | null) => {
@@ -109,7 +109,7 @@ export async function analyze(asset: Asset): Promise<Analysis> {
   if (!d) throw new Error('Ativo sem dados disponíveis no momento')
   // Coffee futures: the scanner has no 1–60 min RSI; use the server-side calculation (coffee-tf).
   const { parseSymbol, coffeeTfFor } = await import('./coffee')
-  const tf = parseSymbol(asset.symbol) || (isSector() && asset.symbol.endsWith('1!')) ? await coffeeTfFor(asset.symbol) : null
+  const tf = parseSymbol(asset.symbol) || asset.symbol.endsWith('1!') || clsOf(asset) === 'commod' ? await coffeeTfFor(asset.symbol) : null
   const frames = FRAMES.map((f, i) => {
     const r = tf ? tf[f.key] ?? null : (d[2 + i] as number | null)
     return { ...f, rsi: r == null ? null : Math.round(r * 100) / 100, index: indexFromRsi(r) }

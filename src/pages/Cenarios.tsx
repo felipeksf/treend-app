@@ -23,7 +23,7 @@ import AssetAlertModal from '../components/AssetAlertModal'
 
 type Side = 'buy' | 'sell'
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-const FRAMES_STD: [string, string][] = [['h1', '1 hora'], ['h4', '4 horas'], ['d1', 'Diário'], ['w1', 'Semanal'], ['m1', 'Mensal']]
+const FRAMES_STD: [string, string][] = [['h1', 'Última hora'], ['h4', '1x ao dia'], ['d1', '1x na semana'], ['w1', '2x no mês'], ['m1', '1x ao mês']]
 const FRAMES = new Proxy(FRAMES_STD, { get: (t, k) => (isSector() ? t.map(([f, l]) => [f, COFFEE_FRAME_LABEL[f] ?? l]) : t)[k as keyof typeof t] })
 const MAX = 32
 
@@ -246,7 +246,7 @@ function AssetPop({ r, k, side, onClose }: { r: Row; k: ClassKey; side: Side; on
           <b className="mono" style={{ fontSize: 24 }}>{r.price != null ? `${asset.currency} ${num(r.price, priceDigits(r.price))}` : '—'}</b>
           {r.change_pct != null && <span className="row gap-4"><Delta v={r.change_pct} /><span className="tiny faint">hoje</span></span>}
         </div>
-        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>{isSector() ? '1x na semana' : 'Diário'}: {z.label}</div>
+        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>1x na semana: {z.label}</div>
         <div className="cen-frames">
           {FRAMES.map(([f, l]) => {
             const v = r.scores.find((s) => s.frequency === f)?.heat_x ?? null

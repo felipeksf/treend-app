@@ -9,7 +9,7 @@ import { num } from '../lib/format'
    on the chosen timeframe — red (≤ 20, stretched) → neutral → green (≥ 90, well below average).
    B3 and US stocks are grouped by sector, like classic market heatmaps. */
 
-const FRAMES_STD = [{ key: 'h1', label: '1h' }, { key: 'h4', label: '4h' }, { key: 'd1', label: 'Diário' }, { key: 'w1', label: 'Semanal' }, { key: 'm1', label: 'Mensal' }]
+const FRAMES_STD = [{ key: 'h1', label: 'Última hora' }, { key: 'h4', label: '1x ao dia' }, { key: 'd1', label: '1x na semana' }, { key: 'w1', label: '2x no mês' }, { key: 'm1', label: '1x ao mês' }]
 // Modo café: same cadence names as câmbio (candles of 1, 5, 15, 30 and 60 min).
 const COFFEE_FRAMES = { h1: 'Última hora', h4: '1x ao dia', d1: '1x na semana', w1: '2x no mês', m1: '1x ao mês' } as Record<string, string>
 const FRAMES = new Proxy(FRAMES_STD, { get: (t, k) => (isSector() ? t.map((f) => ({ ...f, label: COFFEE_FRAMES[f.key] })) : t)[k as keyof typeof t] })

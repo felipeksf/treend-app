@@ -6,7 +6,7 @@ import { scanSteel } from './steel'
 import { scanCoffee } from './coffee'
 
 /* The four asset classes of the platform. Every list comes from the same market-data scanner
-   (official base), with the index computed per timeframe (1h, 4h, D, W, M). */
+   (official base), with the index per window: 1, 5, 15, 30 and 60 min. */
 
 export type ClassKey = 'b3' | 'us' | 'crypto' | 'fx' | 'commod' | 'fii'
 export type Row = {
@@ -16,7 +16,8 @@ export type Row = {
   scores: { frequency: string; rsi: number | null; heat_x: number; heat_y: number; change_pct: number; volatility_pct: number; momentum: number }[]
 }
 
-export const COLS = [['h1', 'RSI|60'], ['h4', 'RSI|240'], ['d1', 'RSI'], ['w1', 'RSI|1W'], ['m1', 'RSI|1M']] as const
+// REGRA DA PLATAFORMA: Última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min, 2x no mês = 30 min, 1x ao mês = 60 min.
+export const COLS = [['h1', 'RSI|1'], ['h4', 'RSI|5'], ['d1', 'RSI|15'], ['w1', 'RSI|30'], ['m1', 'RSI|60']] as const
 
 export const FX_CODES = ['USD', 'EUR', 'GBP', 'CNY', 'JPY', 'CAD', 'AUD', 'CHF', 'ARS', 'MXN', 'CLP']
 const FX_NAMES: Record<string, string> = { USD: 'Dólar americano', EUR: 'Euro', GBP: 'Libra esterlina', CNY: 'Yuan chinês', JPY: 'Iene japonês', CAD: 'Dólar canadense', AUD: 'Dólar australiano', CHF: 'Franco suíço', ARS: 'Peso argentino', MXN: 'Peso mexicano', CLP: 'Peso chileno' }
@@ -70,7 +71,7 @@ export async function scanClass(key: ClassKey, opts: { limit?: number; search?: 
   const STABLE = /^(USDC|USD1|FDUSD|TUSD|DAI|USDE|USDP|PYUSD|EUR|EURI|AEUR|XUSD|BFUSD|RLUSD|USDS|BUSD)USDT$/
   const data = key === 'b3' ? j.data.filter(({ d }) => !String(d[0]).endsWith('F'))
     : key === 'crypto' ? j.data.filter(({ d }) => !/tokenized/i.test(String(d[1] ?? '')) && !STABLE.test(String(d[0]))) : j.data
-  return data.map(({ s, d }) => {
+  const rows = data.map(({ s, d }) => {
     const raw = String(d[0])
     const fxCode = raw.replace('BRL', '')
     const ticker = key === 'crypto' ? raw.replace(/USDT$/, '') : key === 'fx' ? `${fxCode}/BRL` : key === 'commod' ? `${raw.replace(/1!$/, '')} · ${d[13] ?? ''}` : raw
@@ -91,8 +92,22 @@ export async function scanClass(key: ClassKey, opts: { limit?: number; search?: 
         if (rsi == null) return []
         return [{ frequency: f, rsi: Math.round(rsi * 10) / 10, heat_x: indexFromRsi(rsi) as number, heat_y: 55, change_pct: 0, volatility_pct: 0, momentum: 0 }]
       }),
-    }
+    } as Row
   })
+  // Futures: the scanner has no 1–60 min RSI, so compute it from candles on the server (coffee-tf), 40 symbols per call.
+  if (key === 'commod') {
+    const { intradayRsi } = await import('./coffee')
+    const need = rows.filter((x) => x.scores.length < COLS.length).map((x) => x.symbol)
+    const parts: string[][] = []
+    for (let i = 0; i < need.length; i += 40) parts.push(need.slice(i, i + 40))
+    const tf = Object.assign({}, ...(await Promise.all(parts.map((p) => intradayRsi(p).catch(() => ({}))))))
+    for (const x of rows) {
+      const t = tf[x.symbol]
+      if (!t || x.scores.length === COLS.length) continue
+      x.scores = COLS.flatMap(([f]) => (t[f] == null ? [] : [{ frequency: f, rsi: Math.round(t[f] * 10) / 10, heat_x: indexFromRsi(t[f]) as number, heat_y: 55, change_pct: 0, volatility_pct: 0, momentum: 0 }]))
+    }
+  }
+  return rows
 }
 
 export const useClassScan = (key: ClassKey, limit?: number) =>

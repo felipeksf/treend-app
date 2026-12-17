@@ -31,7 +31,7 @@ const NAMES: Record<string, string> = { AMZN: 'Amazon', AAPL: 'Apple', GOOGL: 'A
 const FREQ_US = [
   { key: 'h1', label: '1h' }, { key: 'h4', label: '4h' }, { key: 'h12', label: '12h' }, { key: 'd1', label: 'Diário' }, { key: 'w1', label: 'Semanal' },
 ]
-const FREQ_B3 = [{ key: 'h1', label: '1h' }, { key: 'h4', label: '4h' }, { key: 'd1', label: 'Diário' }, { key: 'w1', label: 'Semanal' }, { key: 'm1', label: 'Mensal' }]
+const FREQ_B3 = [{ key: 'h1', label: 'Última hora' }, { key: 'h4', label: '1x ao dia' }, { key: 'd1', label: '1x na semana' }, { key: 'w1', label: '2x no mês' }, { key: 'm1', label: '1x ao mês' }]
 let FREQ = FREQ_US
 const CACHE = 'treend-v2-stocks-invest'
 

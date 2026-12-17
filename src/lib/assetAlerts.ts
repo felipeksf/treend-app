@@ -29,11 +29,11 @@ export type AssetAlert = {
 }
 
 export const ALERT_FRAMES = coffeeFrames([
-  { key: 'h1', label: '1 hora', col: 'RSI|60' },
-  { key: 'h4', label: '4 horas', col: 'RSI|240' },
-  { key: 'd1', label: 'Diário', col: 'RSI' },
-  { key: 'w1', label: 'Semanal', col: 'RSI|1W' },
-  { key: 'm1', label: 'Mensal', col: 'RSI|1M' },
+  { key: 'h1', label: 'Última hora', col: 'RSI|1' },
+  { key: 'h4', label: '1x ao dia', col: 'RSI|5' },
+  { key: 'd1', label: '1x na semana', col: 'RSI|15' },
+  { key: 'w1', label: '2x no mês', col: 'RSI|30' },
+  { key: 'm1', label: '1x ao mês', col: 'RSI|60' },
 ])
 
 const KEY = 'treend-v2-asset-alerts'

@@ -58,7 +58,7 @@ export function parseSymbol(symbol: string): { root: Root; maturity: Contract['m
   return { root, maturity: { year, month, label: `${MONTH_PT[month]}/${String(year).slice(2)}` } }
 }
 
-const RSI_COLS = [['h1', 'RSI|60'], ['h4', 'RSI|240'], ['d1', 'RSI'], ['w1', 'RSI|1W'], ['m1', 'RSI|1M']] as const
+const RSI_COLS = [['h1', 'RSI|1'], ['h4', 'RSI|5'], ['d1', 'RSI|15'], ['w1', 'RSI|30'], ['m1', 'RSI|60']] as const
 const COLUMNS = ['logoid', 'close', 'change', 'volume', ...RSI_COLS.map((c) => c[1]), 'Perf.W', 'Perf.1M', 'Perf.Y', 'price_52_week_high', 'price_52_week_low']
 
 async function scan(tickers: string[], signal?: AbortSignal): Promise<Contract[]> {
