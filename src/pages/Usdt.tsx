@@ -6,11 +6,16 @@ import { useQuotes } from '../lib/rates'
 import { num, timeAgo } from '../lib/format'
 import { Gauge, Hint, PageHeader, Skel } from '../components/ui'
 import Gate from '../components/Gate'
+import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
+import { Delta } from '../components/ui'
+import { useNavigate } from 'react-router-dom'
 
 /* Painel USDT — para quem converte reais em USDT (ex.: pagar fornecedor no exterior).
  * Mostra o USDT/BRL, o prêmio sobre o dólar comercial e o índice Treend em cada frequência de operação. */
 
 const USDT: Asset = { symbol: 'BINANCE:USDTBRL', ticker: 'USDT/BRL', name: 'Tether em reais', logo: null, sub: 'Cripto', currency: 'BRL' }
+// Modo painel: o USDT e as stablecoins em reais que o TradingView cota, todas na mesma regra de janelas.
+const PANEL: Asset[] = [USDT, { symbol: 'BINANCE:USDCBRL', ticker: 'USDC/BRL', name: 'USD Coin em reais', logo: null, sub: 'Cripto', currency: 'BRL' }, { symbol: 'BINANCE:BTCBRL', ticker: 'BTC/BRL', name: 'Bitcoin em reais', logo: null, sub: 'Cripto', currency: 'BRL' }]
 const money = (v: number) => `R$ ${num(v, 2)}`
 
 export default function Usdt() {
@@ -24,15 +29,30 @@ export default function Usdt() {
 
 function Board() {
   const { data: q } = useQuotes()
-  const usdt = q?.USDT?.bid ?? null
+  const [view, setView] = useView()
+  const nav = useNavigate()
   const usd = q?.USD?.bid ?? null
-  const premium = usdt && usd ? (usdt / usd - 1) * 100 : null
   const { data: a, isLoading, error, refetch, dataUpdatedAt } = useQuery({ queryKey: ['usdt-analysis'], queryFn: () => analyze(USDT), staleTime: 60_000, refetchInterval: 2 * 60_000 })
+  const panel = useQuery({ queryKey: ['usdt-panel'], enabled: view === 'blocks', staleTime: 60_000, refetchInterval: 2 * 60_000, queryFn: async () => (await Promise.allSettled(PANEL.map(analyze))).flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])) })
+  // Cotação do USDT pelo TradingView (Binance USDT/BRL); a da Binance direta fica de reserva.
+  const usdt = a?.price ?? q?.USDT?.bid ?? null
+  const premium = usdt && usd ? (usdt / usd - 1) * 100 : null
 
   return (
     <>
+      <div className="row between wrap" style={{ gap: 8, marginBottom: 12 }}>
+        <ViewSwitch value={view} onChange={setView} />
+        <span className="tiny faint">Índice alto = USDT abaixo da média, melhor para quem converte reais em USDT.</span>
+      </div>
+      {view === 'blocks' ? (panel.isLoading ? <Skel h={300} /> : (
+        <ClassicBlocks rows={(panel.data ?? []).map((r) => ({
+          id: r.asset.symbol, title: r.asset.name, sub: `${r.asset.ticker} · TradingView`, onOpen: () => { try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(r.asset)) } catch { /* ignore */ } nav(`/mercado?c=crypto&s=${encodeURIComponent(r.asset.symbol)}`) },
+          right: <div style={{ textAlign: 'right' }}><b className="mono">R$ {r.price == null ? '—' : num(r.price, r.price > 100 ? 2 : 4)}</b>{r.change != null && <div><Delta v={r.change} /></div>}</div>,
+          scores: r.frames.map((f) => f.index),
+        }))} />
+      )) : <>
       <div className="grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 16 }}>
-        <div className="card pad"><div className="tiny faint">USDT/BRL</div><div className="mono" style={{ fontSize: 26, fontWeight: 650 }}>{usdt ? `R$ ${num(usdt, 4)}` : '—'}</div></div>
+        <div className="card pad"><div className="tiny faint">USDT/BRL · TradingView{a?.change != null && <> · <Delta v={a.change} /></>}</div><div className="mono" style={{ fontSize: 26, fontWeight: 650 }}>{usdt ? `R$ ${num(usdt, 4)}` : '—'}</div></div>
         <div className="card pad"><div className="tiny faint">Dólar comercial</div><div className="mono" style={{ fontSize: 26, fontWeight: 650 }}>{usd ? `R$ ${num(usd, 4)}` : '—'}</div></div>
         <div className="card pad"><div className="tiny faint">Prêmio do USDT sobre o comercial<Hint text="Quanto o USDT está acima (ou abaixo) do dólar comercial agora. A taxa da sua plataforma de conversão vem por cima disso." /></div><div className="mono" style={{ fontSize: 26, fontWeight: 650, color: premium == null ? undefined : premium > 0.5 ? 'var(--down)' : 'var(--up)' }}>{premium == null ? '—' : `${premium >= 0 ? '+' : ''}${num(premium, 2)}%`}</div></div>
       </div>
@@ -58,6 +78,7 @@ function Board() {
         </div>
       )}
 
+      </>}
       <Simulation usdt={usdt} usd={usd} />
       <p className="tiny faint" style={{ marginTop: 14 }}>Conteúdo informativo: o índice não é recomendação de compra ou venda. A decisão de quando converter é sua.</p>
     </>
