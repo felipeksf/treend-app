@@ -9,16 +9,18 @@ import { Hint, Seg, Skel } from './ui'
 import { num } from '../lib/format'
 import AssetAlertModal from './AssetAlertModal'
 import { isCoffee, isSteel } from '../lib/coffeeMode'
+import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase'
 
 /* Price projections for any asset: six buy zones below and six sell zones above the current price,
    spaced by the asset's average range on the chosen timeframe. Deeper zones are rarer. */
 
 const TF = [
-  { key: 'h1', label: '1 hora', col: 'ATR|60' },
-  { key: 'h4', label: '4 horas', col: 'ATR|240' },
-  { key: 'd1', label: 'Diário', col: 'ATR' },
-  { key: 'w1', label: 'Semanal', col: 'ATR|1W' },
-  { key: 'm1', label: 'Mensal', col: 'ATR|1M' },
+  // REGRA DA PLATAFORMA: Última hora = 1 min, 1x ao dia = 5 min, 1x na semana = 15 min, 2x no mês = 30 min, 1x ao mês = 60 min.
+  { key: 'h1', label: 'Última hora', col: 'ATR|1' },
+  { key: 'h4', label: '1x ao dia', col: 'ATR|5' },
+  { key: 'd1', label: '1x na semana', col: 'ATR|15' },
+  { key: 'w1', label: '2x no mês', col: 'ATR|30' },
+  { key: 'm1', label: '1x ao mês', col: 'ATR|60' },
 ]
 const MULT = [0.5, 1, 1.5, 2, 3, 4]
 const RARITY = ['Frequente', 'Comum', 'Moderada', 'Pouco comum', 'Rara', 'Muito rara']
@@ -28,7 +30,14 @@ async function load(symbol: string) {
   const r = await fetch('https://scanner.tradingview.com/global/scan', { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ symbols: { tickers: [symbol] }, columns: ['close', 'price_52_week_low', 'price_52_week_high', ...TF.map((t) => t.col)] }) })
   const d: (number | null)[] | undefined = (await r.json()).data?.[0]?.d
   if (!d) throw new Error('Sem dados')
-  return { price: d[0], low: d[1], high: d[2], atr: Object.fromEntries(TF.map((t, i) => [t.key, d[3 + i]])) as Record<string, number | null> }
+  let atr = Object.fromEntries(TF.map((t, i) => [t.key, d[3 + i]])) as Record<string, number | null>
+  // Futures: the scanner has no 1–60 min range, so it comes from the candles on the server (coffee-tf).
+  if (TF.every((t) => atr[t.key] == null)) {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }, body: JSON.stringify({ symbols: [symbol] }) }).catch(() => null)
+    const a = res?.ok ? ((await res.json()) as { atr?: Record<string, Record<string, number>> }).atr?.[symbol] : null
+    if (a) atr = Object.fromEntries(TF.map((t) => [t.key, a[t.key] ?? null]))
+  }
+  return { price: d[0], low: d[1], high: d[2], atr }
 }
 
 export type ProjView = 'bars' | 'list'

@@ -1,7 +1,7 @@
 /* RSI dos futuros de café nos 5 tempos de operação do Modo Café, sem custo de API.
  *
  * Entrada (POST JSON): { symbols: string[] }   ex.: ["ICEUS:KC1!", "ICEEUR:RC1!"]
- * Saída:               { data: { [symbol]: { h1?, h4?, d1?, w1?, m1? } } }  (RSI 14, 0–100)
+ * Saída:               { data: { [symbol]: { h1?, h4?, d1?, w1?, m1? } }, atr: { [symbol]: { h1?, … } } }  (RSI 14, 0–100; ATR 14)
  *
  * O scanner do TradingView não devolve RSI intradiário de futuros de café, então esta função
  * busca os candles no feed público de gráficos do TradingView e calcula o RSI (Wilder, 14).
@@ -40,6 +40,15 @@ function rsi(closes: number[], n = 14): number | null {
   return Math.round((100 - 100 / (1 + up / dn)) * 10) / 10
 }
 
+/** Average true range (Wilder, 14) from [high, low, close] bars. */
+function atr(bars: number[][], n = 14): number | null {
+  if (bars.length <= n) return null
+  const tr = bars.slice(1).map((b, i) => Math.max(b[0] - b[1], Math.abs(b[0] - bars[i][2]), Math.abs(b[1] - bars[i][2])))
+  let a = tr.slice(0, n).reduce((x, y) => x + y, 0) / n
+  for (let i = n; i < tr.length; i++) a = (a * (n - 1) + tr[i]) / n
+  return Number.isFinite(a) ? a : null
+}
+
 // Minimal WebSocket client over TLS: the edge runtime's WebSocket cannot send the Origin header the feed requires.
 async function openSocket(host: string, path: string, origin: string) {
   const conn = await Deno.connectTls({ hostname: host, port: 443 })
@@ -75,8 +84,8 @@ async function openSocket(host: string, path: string, origin: string) {
   return { send, recv, close: () => { try { conn.close() } catch { /* closed */ } } }
 }
 
-async function fetchCloses(symbols: string[]): Promise<Map<string, number[]>> {
-  const out = new Map<string, number[]>()
+async function fetchCloses(symbols: string[]): Promise<Map<string, number[][]>> {
+  const out = new Map<string, number[][]>()
   const jobs = symbols.flatMap((s, i) => TFS.map(([k, tf], j) => ({ id: `cs_${i}_${j}`, key: `${s}|${k}`, s, tf })))
   const ws = await openSocket('data.tradingview.com', '/socket.io/websocket', 'https://www.tradingview.com')
   const frame = (m: string, p: unknown[]) => { const s = JSON.stringify({ m, p }); return `~m~${s.length}~m~${s}` }
@@ -102,7 +111,7 @@ async function fetchCloses(symbols: string[]): Promise<Map<string, number[]>> {
         if (!job || out.has(job.key)) continue
         if (msg.m === 'timescale_update') {
           const bars = ((msg.p?.[1] as Record<string, { s?: { v: number[] }[] }>)?.sds?.s ?? [])
-          out.set(job.key, bars.map((b) => b.v[4]).filter((v) => Number.isFinite(v))); pending--
+          out.set(job.key, bars.map((b) => [b.v[2], b.v[3], b.v[4]]).filter((v) => v.every(Number.isFinite))); pending--
         } else if (msg.m === 'symbol_error' || msg.m === 'series_error') { out.set(job.key, []); pending-- }
       }
     }
@@ -117,13 +126,19 @@ Deno.serve(async (req) => {
   try { symbols = (await req.json())?.symbols ?? [] } catch { return json({ error: 'JSON inválido.' }, 400) }
   symbols = [...new Set(symbols.filter((s) => typeof s === 'string' && SYMBOL_RE.test(s)))].slice(0, 40)
   if (!symbols.length) return json({ error: 'Informe symbols.' }, 400)
-  let closes: Map<string, number[]>
+  let closes: Map<string, number[][]>
   try { closes = await fetchCloses(symbols) } catch (e) { return json({ error: String(e) }, 502) }
   const data: Record<string, Record<string, number>> = {}
+  const amp: Record<string, Record<string, number>> = {}
   for (const s of symbols) {
-    const row: Record<string, number> = {}
-    for (const [k] of TFS) { const v = rsi(closes.get(`${s}|${k}`) ?? []); if (v != null) row[k] = v }
-    data[s] = row
+    const row: Record<string, number> = {}, ar: Record<string, number> = {}
+    for (const [k] of TFS) {
+      const bars = closes.get(`${s}|${k}`) ?? []
+      const v = rsi(bars.map((b) => b[2])); if (v != null) row[k] = v
+      const a = atr(bars); if (a != null) ar[k] = a
+    }
+    data[s] = row; amp[s] = ar
   }
-  return json({ data })
+  // data = RSI por janela (formato antigo, mantido); atr = amplitude média por janela, para as projeções.
+  return json({ data, atr: amp })
 })
