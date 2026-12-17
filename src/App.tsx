@@ -44,6 +44,7 @@ const Cafe = lazy(() => import('./pages/Cafe'))
 const CafeCalc = lazy(() => import('./pages/CafeCalc'))
 const Aco = lazy(() => import('./pages/Aco'))
 const AcoCalc = lazy(() => import('./pages/AcoCalc'))
+const Usdt = lazy(() => import('./pages/Usdt'))
 const Fiis = lazy(() => import('./pages/Fiis'))
 const Onboarding = lazy(() => import('./pages/Onboarding'))
 const Planos = lazy(() => import('./pages/Planos'))
@@ -101,7 +102,7 @@ export default function App() {
             ['/visao-geral', Dashboard], ['/concierge', Concierge], ['/projecoes', Projections], ['/mapa', Heatmap], ['/radar', RadarPage],
             ['/calculadora', CalculatorPage], ['/simulador', Simulator], ['/historico', HistoryPage], ['/noticias', News],
             ['/reports', Reports], ['/agenda', Agenda], ['/academy', Academy], ...(SHOW_VIDEO_TUTORIALS ? [['/tutoriais', Tutorials] as const] : []), ['/suporte', Support],
-            ['/cmp', Cmp], ['/chat', Chat], ['/stocks-invest', StocksInvest], ['/admin/*', Admin], ['/mcp', Mcp], ['/acoes-b3', StocksB3], ['/mercado', Mercado], ['/meus-ativos', MeusAtivos], ['/cenarios', Cenarios], ['/mercados', Modos], ['/mercados/:cls', Modos], ['/cripto', Cripto], ['/mapa-cambio', Cambio], ['/commodities', Commodities], ['/cafe', Cafe], ['/cafe-calculadora', CafeCalc], ['/aco', Aco], ['/aco-calculadora', AcoCalc], ['/fiis', Fiis], ['/conta', Conta], ['/modo-cambio', ModoCambio],
+            ['/cmp', Cmp], ['/chat', Chat], ['/stocks-invest', StocksInvest], ['/admin/*', Admin], ['/mcp', Mcp], ['/acoes-b3', StocksB3], ['/mercado', Mercado], ['/meus-ativos', MeusAtivos], ['/cenarios', Cenarios], ['/mercados', Modos], ['/mercados/:cls', Modos], ['/cripto', Cripto], ['/mapa-cambio', Cambio], ['/commodities', Commodities], ['/cafe', Cafe], ['/cafe-calculadora', CafeCalc], ['/aco', Aco], ['/aco-calculadora', AcoCalc], ['/usdt', Usdt], ['/fiis', Fiis], ['/conta', Conta], ['/modo-cambio', ModoCambio],
           ] as const
         ).map(([p, C]) => (
           <Route key={p} path={p} element={<Suspense fallback={<Fallback />}><C /></Suspense>} />

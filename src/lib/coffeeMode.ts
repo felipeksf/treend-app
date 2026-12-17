@@ -18,6 +18,10 @@ const STEEL_EVT = 'treend-v2-steel-mode-change'
 export const isSteel = () => read(STEEL_KEY)
 /** Any sector mode (café or aço): class screens lock on "commodities", timeframes use câmbio cadence names. */
 export const isSector = () => isCoffee() || isSteel()
+// Modo USDT: quem converte reais em USDT (ex.: para pagar fornecedor no exterior). Exclusivo com os outros modos.
+const USDT_KEY = 'treend-v2-usdt-mode'
+const USDT_EVT = 'treend-v2-usdt-mode-change'
+export const isUsdt = () => read(USDT_KEY)
 
 function paint() {
   const root = document.documentElement
@@ -25,16 +29,38 @@ function paint() {
   else delete root.dataset.coffee
   if (isSteel()) root.dataset.steel = '1'
   else delete root.dataset.steel
+  if (isUsdt()) root.dataset.usdt = '1'
+  else delete root.dataset.usdt
+}
+
+/** Desliga os outros modos (café, aço, câmbio, USDT) menos o que está sendo ligado. */
+function offOthers(keep: string) {
+  if (keep !== KEY && isCoffee()) { write(KEY, false); window.dispatchEvent(new Event(EVT)) }
+  if (keep !== STEEL_KEY && isSteel()) { write(STEEL_KEY, false); window.dispatchEvent(new Event(STEEL_EVT)) }
+  if (keep !== USDT_KEY && isUsdt()) { write(USDT_KEY, false); window.dispatchEvent(new Event(USDT_EVT)) }
+  if (read(FX_KEY)) { write(FX_KEY, false); delete document.documentElement.dataset.fx; window.dispatchEvent(new Event(FX_EVT)) }
+}
+
+export function setUsdt(on: boolean) {
+  write(USDT_KEY, on)
+  if (on) offOthers(USDT_KEY)
+  paint()
+  window.dispatchEvent(new Event(USDT_EVT))
+}
+
+export function useUsdt(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(isUsdt)
+  useEffect(() => {
+    const sync = () => { paint(); setOn(isUsdt()) }
+    for (const e of [USDT_EVT, EVT, STEEL_EVT, FX_EVT, 'storage']) window.addEventListener(e, sync)
+    return () => { for (const e of [USDT_EVT, EVT, STEEL_EVT, FX_EVT, 'storage']) window.removeEventListener(e, sync) }
+  }, [])
+  return [on, setUsdt]
 }
 
 export function setSteel(on: boolean) {
   write(STEEL_KEY, on)
-  if (on) { write(KEY, false); window.dispatchEvent(new Event(EVT)) }
-  if (on && read(FX_KEY)) {
-    write(FX_KEY, false)
-    delete document.documentElement.dataset.fx
-    window.dispatchEvent(new Event(FX_EVT))
-  }
+  if (on) offOthers(STEEL_KEY)
   paint()
   window.dispatchEvent(new Event(STEEL_EVT))
 }
@@ -53,19 +79,14 @@ export function useSteel(): [boolean, (on: boolean) => void] {
 
 export function setCoffee(on: boolean) {
   write(KEY, on)
-  if (on && isSteel()) { write(STEEL_KEY, false); window.dispatchEvent(new Event(STEEL_EVT)) }
-  if (on && read(FX_KEY)) {
-    write(FX_KEY, false)
-    delete document.documentElement.dataset.fx
-    window.dispatchEvent(new Event(FX_EVT))
-  }
+  if (on) offOthers(KEY)
   paint()
   window.dispatchEvent(new Event(EVT))
 }
 
 // Turning Modo câmbio on switches Modo café off.
 if (typeof window !== 'undefined') {
-  window.addEventListener(FX_EVT, () => { if (read(FX_KEY) && isCoffee()) setCoffee(false); if (read(FX_KEY) && isSteel()) setSteel(false) })
+  window.addEventListener(FX_EVT, () => { if (read(FX_KEY) && isCoffee()) setCoffee(false); if (read(FX_KEY) && isSteel()) setSteel(false); if (read(FX_KEY) && isUsdt()) setUsdt(false) })
   paint()
 }
 

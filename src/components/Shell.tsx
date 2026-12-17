@@ -3,10 +3,9 @@ import LangPicker from './LangPicker'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, Bell, CornerDownLeft, Menu, Moon, PanelLeft, Search, Sun, LogOut, Coins, ShieldAlert, Banknote } from 'lucide-react'
-import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, STEEL_ALL, STEEL_NAV, itemDesc, itemLabel } from './nav'
-import SteelSwitch from './SteelSwitch'
-import CoffeeSwitch from './CoffeeSwitch'
-import { coffeeRedirect, isCoffee, isSteel, useCoffee, useSteel } from '../lib/coffeeMode'
+import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, STEEL_ALL, STEEL_NAV, USDT_ALL, USDT_NAV, itemDesc, itemLabel } from './nav'
+import ModesMenu from './ModesMenu'
+import { coffeeRedirect, isCoffee, isSteel, isUsdt, useCoffee, useSteel, useUsdt } from '../lib/coffeeMode'
 import { TreendLogo, Toaster, toast } from './ui'
 import { ALERT_FRAMES, alertLabel, checkAlerts } from '../lib/assetAlerts'
 import Ticker from './Ticker'
@@ -40,7 +39,8 @@ export default function Shell() {
   const { data: menu } = useSidebarVisibility()
   const [coffee] = useCoffee()
   const [steel] = useSteel()
-  const groups = coffee ? COFFEE_NAV : steel ? STEEL_NAV : NAV
+  const [usdt] = useUsdt()
+  const groups = coffee ? COFFEE_NAV : steel ? STEEL_NAV : usdt ? USDT_NAV : NAV
   const redirect = coffee || steel ? coffeeRedirect(loc.pathname, loc.search) : null
   const [fxOnly, setFxOnly] = useFxMode()
   // Primeiro acesso depois do login: popup explicando o modo câmbio, com a chavinha.
@@ -93,7 +93,7 @@ export default function Shell() {
         return
       }
       if (mod && /^[1-9]$/.test(e.key)) {
-        const item = (isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : ALL).find((i) => i.kbd === e.key && !(isFxMode() && i.fxHide))
+        const item = (isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : isUsdt() ? USDT_ALL : ALL).find((i) => i.kbd === e.key && !(isFxMode() && i.fxHide))
         if (item) {
           e.preventDefault()
           nav(item.to)
@@ -158,13 +158,7 @@ export default function Shell() {
           ))}
         </div>
         <div className="side-foot">
-          <CoffeeSwitch />
-          <SteelSwitch />
-          <button type="button" role="switch" aria-checked={fxOnly} className={`nav-item fx-row ${fxOnly ? 'on' : ''}`} onClick={() => setFxOnly(!fxOnly)} title="Modo câmbio: deixa a plataforma inteira focada em câmbio">
-            <Banknote />
-            <span className="nav-text">Modo câmbio</span>
-            <span className={`toggle sm ${fxOnly ? 'on' : ''}`} style={{ marginLeft: 'auto' }}><i /></span>
-          </button>
+          <ModesMenu />
           <button className="nav-item" style={{ border: 0, background: 'none', width: '100%' }} onClick={() => setTheme(theme === 'dark' ? 'blue' : 'dark')} title="Alternar entre modo blue e modo escuro">
             {theme === 'dark' ? <Sun /> : <Moon />}
             <span className="nav-text">{theme === 'dark' ? 'Modo blue' : 'Modo escuro'}</span>

@@ -46,7 +46,7 @@ export default function FxModeIntro({ onClose }: { onClose: () => void }) {
         <aside className="pb-side">
           <TreendLogo size={28} light />
           <div className="pb-kicker"><Banknote size={13} /> Modo câmbio</div>
-          <p className="fx-side-note">Você pode mudar isso quando quiser em <b>Conta → Modo câmbio</b> ou na chavinha do menu lateral.</p>
+          <p className="fx-side-note">Você pode mudar isso quando quiser em <b>Conta → Modo câmbio</b> ou em <b>Modos</b>, no menu lateral.</p>
         </aside>
         <section className="pb-main">
           <button className="icon-btn pb-x" onClick={close} aria-label="Fechar"><X /></button>

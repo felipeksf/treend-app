@@ -2,7 +2,7 @@ import { SHOW_VIDEO_TUTORIALS } from '../lib/flags'
 import {
   BarChart3, BookOpen, Calculator, CalendarDays, Compass, FlaskConical, Gauge, Grid3x3, History, LifeBuoy,
   MessagesSquare, Newspaper, Radar, Cpu, Search, LayoutGrid, ScrollText, Sparkles, LineChart, Shield, PlayCircle,
-  Briefcase, Orbit, Coffee, Banknote, Factory, type LucideIcon,
+  Briefcase, Orbit, Coffee, Banknote, Factory, CircleDollarSign, type LucideIcon,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -87,6 +87,13 @@ export const STEEL_NAV: typeof NAV = [
   { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
 ]
 export const STEEL_ALL = STEEL_NAV.flatMap((g) => g.items)
+/** Sidebar do Modo USDT: quem converte reais em USDT para pagar fornecedor no exterior. */
+export const USDT_NAV: typeof NAV = [
+  { group: 'USDT', items: [{ to: '/usdt', label: 'Painel USDT', icon: CircleDollarSign, desc: 'USDT/BRL, prêmio sobre o dólar comercial e o melhor momento de converter' }, ...keep('/mercado', '/concierge', '/projecoes', '/radar', '/noticias')] },
+  { group: 'Ferramentas', items: keep('/calculadora', '/simulador', '/historico') },
+  { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
+]
+export const USDT_ALL = USDT_NAV.flatMap((g) => g.items)
 /** Nome e descrição do item no modo escolhido (no modo câmbio, as telas falam de moeda). */
 export const itemLabel = (i: NavItem, fxOnly: boolean) => (fxOnly && i.fxLabel) || i.label
 export const itemDesc = (i: NavItem, fxOnly: boolean) => (fxOnly && i.fxDesc) || i.desc
