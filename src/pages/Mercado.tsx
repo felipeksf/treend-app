@@ -255,7 +255,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
                   <div style={{ display: 'grid', placeItems: 'center' }}><Gauge value={f.index ?? 0} color={z.c} size={150} label="ÍNDICE TREEND" /></div>
                   <div className="frame-zone" style={{ color: z.c }}>{z.label}</div>
                   <div className="frame-scale"><i style={{ left: `${100 - (f.index ?? 50)}%` }} /></div>
-                  <div className="row between tiny faint">{side === 'sell' ? <><span>Acima da média</span><span>Abaixo da média</span></> : <><span>Abaixo da média</span><span>Acima da média</span></>}</div>
+                  <div className="row between tiny faint">{side === 'sell' ? <><span>Acima da média</span><span>Abaixo da média</span></> : <><span>Acima da média</span><span>Abaixo da média</span></>}</div>
                 </div>
               )
             })}

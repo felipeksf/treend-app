@@ -324,5 +324,5 @@ function RsiBar({ rsi }: { rsi: number | null }) {
 }
 
 let sideNow: 'buy' | 'sell' = 'buy'
-const signalLabel = (x: number) => (sideNow === 'sell' ? (x >= 70 ? 'Acima da média' : x >= 45 ? 'Neutro' : 'Abaixo da média') : x >= 70 ? 'Abaixo da média' : x >= 45 ? 'Neutro' : 'Acima da média')
+const signalLabel = (x: number) => (sideNow === 'sell' ? (x >= 70 ? 'Acima da média' : x >= 45 ? 'Neutro' : 'Abaixo da média') : x >= 70 ? 'Acima da média' : x >= 45 ? 'Neutro' : 'Abaixo da média')
 

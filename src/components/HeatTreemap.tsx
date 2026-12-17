@@ -101,7 +101,7 @@ export default function HeatTreemap({ rows, grouped, onPick, limit = 120 }: { ro
     <div className="tm">
       <div className="row between wrap gap-12" style={{ marginBottom: 10 }}>
         <Seg value={frame} onChange={setFrame} options={FRAMES.map((f) => ({ value: f.key, label: f.label }))} />
-        <div className="tm-legend"><span>Muito acima da média</span><i /><span>Muito abaixo da média</span></div>
+        <div className="tm-legend"><span>Muito abaixo da média</span><i /><span>Muito acima da média</span></div>
       </div>
       <div className="tm-box" ref={box} style={{ height: H }} onMouseLeave={() => setTip(null)}>
         {layout.groups.map((g) => (

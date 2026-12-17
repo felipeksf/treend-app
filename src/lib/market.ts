@@ -28,10 +28,10 @@ export const indexFromRsi = (r: number | null) => {
 
 export const zoneOf = (i: number | null) =>
   i == null ? { label: 'Sem dados', c: 'var(--text-3)' }
-    : i >= 90 ? { label: 'Muito abaixo da média', c: 'var(--up)' }
-    : i >= 70 ? { label: 'Abaixo da média', c: 'var(--up)' }
-    : i > 20 && i < 45 ? { label: 'Acima da média', c: 'var(--orange)' }
-    : i <= 20 ? { label: 'Muito acima da média', c: 'var(--down)' }
+    : i >= 90 ? { label: 'Muito acima da média', c: 'var(--up)' }
+    : i >= 70 ? { label: 'Acima da média', c: 'var(--up)' }
+    : i > 20 && i < 45 ? { label: 'Abaixo da média', c: 'var(--orange)' }
+    : i <= 20 ? { label: 'Muito abaixo da média', c: 'var(--down)' }
     : { label: 'Neutro', c: 'var(--amber)' }
 
 /* Curated TradingView symbols for FX (FX_IDC, the default BRL feed on TradingView) and crypto (Binance). */
