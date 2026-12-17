@@ -93,9 +93,9 @@ export function Meter({ value }: { value: number }) {
         <div className="knob" style={{ left: `${Math.max(2, Math.min(98, value))}%` }} />
       </div>
       <div className="meter-legend">
-        <span>Pressão</span>
-        <span>Equilíbrio</span>
-        <span>Interessante</span>
+        <span>Leitura baixa</span>
+        <span>Neutro</span>
+        <span>Leitura alta</span>
       </div>
     </div>
   )

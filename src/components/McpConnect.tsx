@@ -104,7 +104,7 @@ export default function McpConnect() {
           <Steps items={[
             <>O Grok aceita servidores MCP remotos pela <b>API da xAI</b> (ferramenta <code>mcp</code> nas chamadas ao modelo).</>,
             <>Crie uma chave em <b>console.x.ai</b> e inclua a Treend como ferramenta remota:<Code>{JSON.stringify({ model: 'grok-4', tools: [{ type: 'mcp', server_label: 'treend', server_url: url }], input: fxOnly ? 'Como está o dólar em todas as janelas de operação?' : 'Quais as 5 maiores índices Treend em Ações B3 hoje?' }, null, 2)}</Code></>,
-            <>O Grok chama as ferramentas da Treend ({fxOnly ? <><b>projecoes_cambio</b>, <b>concierge_cambio</b></> : <><b>analisar_ativo</b>, <b>ranking_oportunidades</b></>}…) e responde com os índices na conversa.</>,
+            <>O Grok chama as ferramentas da Treend ({fxOnly ? <><b>projecoes_cambio</b>, <b>concierge_cambio</b></> : <><b>analisar_ativo</b>, <b>ranking_indice</b></>}…) e responde com os índices na conversa.</>,
             <span className="small muted">Conexão via API: o app do Grok (grok.com) ainda não permite adicionar conectores MCP personalizados.</span>,
           ]} />
         )}
@@ -114,7 +114,7 @@ export default function McpConnect() {
             <>Para testar direto no terminal:<Code>{`curl -s -X POST ${url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"analisar_ativo","arguments":{"ativo":"${fxOnly ? 'USD' : 'VALE3'}"}}}'`}</Code></>,
             fxOnly
               ? <>Ferramentas de câmbio: <b>analisar_ativo</b>, <b>projecoes_cambio</b>, <b>concierge_cambio</b>, <b>visao_geral_mercado</b> e <b>noticias</b> — para dólar, euro, libra, yuan, iene e as demais moedas.</>
-              : <>Ferramentas disponíveis: <b>listar_classes</b>, <b>buscar_ativo</b>, <b>analisar_ativo</b>, <b>ranking_oportunidades</b> e <b>visao_geral_mercado</b> — para Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.</>,
+              : <>Ferramentas disponíveis: <b>listar_classes</b>, <b>buscar_ativo</b>, <b>analisar_ativo</b>, <b>ranking_indice</b> e <b>visao_geral_mercado</b> — para Ações B3, Stocks, Cripto, Commodities, Câmbio e FIIs.</>,
           ]} />
         )}
         <a className="tiny faint row gap-4" href={`${MCP_URL}/health`} target="_blank" rel="noreferrer"><ExternalLink size={12} /> Status do servidor</a>

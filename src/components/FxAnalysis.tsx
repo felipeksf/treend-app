@@ -18,7 +18,7 @@ export default function FxAnalysis({ currency = 'USD' }: { currency?: string }) 
   return <div className="stack gap-16">
     <div className="card pad">
       <div className="row between wrap gap-12"><h2>{currency}/BRL · Câmbio</h2><b className="mono">{quotes?.[currency] ? `R$ ${num(quotes[currency].bid, 4)}` : '—'}</b></div>
-      <p className="small muted" style={{ margin: '12px 0' }}>Scores por perfil e frequência de operação. Quanto maior o score, mais favorável o cenário para o perfil selecionado.</p>
+      <p className="small muted" style={{ margin: '12px 0' }}>Scores por perfil e frequência de operação. Quanto maior o score, mais alta a leitura para o perfil selecionado.</p>
       <FxProfileSwitch value={profile} onChange={setProfile} />
     </div>
     {!supported && <div className="card pad">Esta moeda não possui score no câmbio do app clássico.</div>}

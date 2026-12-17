@@ -29,7 +29,7 @@ function flip<T extends { scores: { heat_x: number }[] }>(list: T[] | undefined,
 }
 const zoneFor = (v: number | null, side: Side) => {
   const z = zoneOf(v)
-  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Ótimo para vender' : v >= 60 ? 'Bom para vender' : v >= 45 ? 'Neutro para vender' : 'Ruim para vender' }
+  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Muito acima da média' : v >= 60 ? 'Acima da média' : v >= 45 ? 'Neutro' : 'Abaixo da média' }
 }
 const dash = (v: number | null, d = 2) => (v == null ? '—' : num(v, d))
 
@@ -76,7 +76,7 @@ function Board() {
 
       <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
         <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
-        <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média, bom para comprar (visão do importador).' : 'Índice alto = preço esticado, bom para vender (visão do exportador e do produtor).'}</span>
+        <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média (visão de quem compra).' : 'Índice alto = preço acima da média (visão de quem vende: exportador e produtor).'}</span>
       </div>
 
       {view === 'blocks' ? (

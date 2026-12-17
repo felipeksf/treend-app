@@ -99,12 +99,12 @@ function GenericAssetProjections({ cls, onView }: { cls: ClassKey; onView?: (v: 
 
           {view === 'bars' ? (
             <div className="grid g-2">
-              {([[-1, 'Para quem compra', 'Quanto menor, melhor para comprar.', TrendingDown], [1, 'Para quem vende', 'Quanto maior, melhor para vender.', TrendingUp]] as const).map(([dir, t, d, I]) => {
+              {([[-1, 'Para quem compra', 'Faixas abaixo do preço atual.', TrendingDown], [1, 'Para quem vende', 'Faixas acima do preço atual.', TrendingUp]] as const).map(([dir, t, d, I]) => {
                 const zs = zones(dir)
                 const maxDev = Math.max(0.0001, ...zs.map((z) => Math.abs(z.pct)))
                 return (
                   <div key={t} className="card">
-                    <div className="card-h"><h3><I style={{ color: 'var(--up)' }} />{t}</h3><span className="pill tone" style={{ ['--c' as string]: 'var(--up)' }}><span className="d" />Cenário otimista</span></div>
+                    <div className="card-h"><h3><I style={{ color: 'var(--up)' }} />{t}</h3><span className="pill tone" style={{ ['--c' as string]: 'var(--up)' }}><span className="d" />Faixa superior</span></div>
                     <div className="card-b">
                       <div className="small faint" style={{ marginBottom: 14 }}>{d}</div>
                       <div className="stack gap-8">
@@ -129,7 +129,7 @@ function GenericAssetProjections({ cls, onView }: { cls: ClassKey; onView?: (v: 
           <div className="grid g-2">
             {([[-1, 'Zonas inferiores', 'abaixo do preço atual', TrendingDown, 'var(--up)'], [1, 'Zonas superiores', 'acima do preço atual', TrendingUp, 'var(--down)']] as const).map(([dir, t, d, I, c]) => (
               <div key={t} className="card">
-                <div className="card-h"><h3><I style={{ color: c }} /> {t}<Hint text="Zonas projetadas a partir da amplitude média de oscilação do ativo no tempo gráfico escolhido. Quanto mais distante do preço atual, mais rara — e mais vantajosa — a zona." /></h3><span className="tiny faint">{d}</span></div>
+                <div className="card-h"><h3><I style={{ color: c }} /> {t}<Hint text="Zonas projetadas a partir da amplitude média de oscilação do ativo no tempo gráfico escolhido. Quanto mais distante do preço atual, mais rara a zona." /></h3><span className="tiny faint">{d}</span></div>
                 <div>
                   {zones(dir).map((z) => (
                     <div key={z.z} className="proj-row" style={{ ['--c' as string]: c, ['--w' as string]: `${(z.z / 6) * 100}%` }}>

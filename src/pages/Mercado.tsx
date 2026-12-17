@@ -239,7 +239,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
       ) : (
         <>
           <div className="row between wrap" style={{ marginBottom: 12, gap: 8 }}>
-            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Índice Treend por tempo gráfico<Hint text="O índice Treend vai de 0 a 100 em cada tempo gráfico. Acima de 90, muito abaixo da média; abaixo de 20, preço esticado. Use a melhor janela para planejar a sua operação." /></h2>
+            <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Índice Treend por tempo gráfico<Hint text="O índice Treend vai de 0 a 100 em cada tempo gráfico. Acima de 90, muito abaixo da média; abaixo de 20, preço muito acima da média. Use a melhor janela para planejar a sua operação." /></h2>
             <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
             <span className="row gap-8 tiny faint">{data && `Atualizado há ${timeAgo(new Date(data.at).toISOString())}`}<button className="icon-btn" title="Atualizar" onClick={() => refetch()}><RefreshCw className={isFetching ? 'spin' : ''} /></button></span>
           </div>
@@ -248,14 +248,14 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
               // Quero vender mirrors the index (like the exportador score in câmbio): stretched price = good to sell.
               const f = side === 'sell' && f0.index != null ? { ...f0, index: 100 - f0.index } : f0
               const z0 = zoneOf(f.index)
-              const z = side === 'sell' ? { ...z0, label: f.index! >= 70 ? 'Bom para vender' : f.index! >= 45 ? 'Neutro para vender' : 'Ruim para vender' } : z0
+              const z = side === 'sell' ? { ...z0, label: f.index! >= 70 ? 'Acima da média' : f.index! >= 45 ? 'Neutro' : 'Abaixo da média' } : z0
               return (
                 <div key={f.key} className={`card frame-card ${best?.key === f.key ? 'best' : ''}`} style={{ ['--c' as string]: z.c, cursor: 'pointer' }} role="button" title="Criar radar neste tempo gráfico" onClick={() => setRadar(f.key)}>
                   <div className="row between"><span className="small muted">{f.label}</span>{best?.key === f.key && <span className="pill tone" style={{ ['--c' as string]: 'var(--brand)' }}>Índice mais alto</span>}</div>
                   <div style={{ display: 'grid', placeItems: 'center' }}><Gauge value={f.index ?? 0} color={z.c} size={150} label="ÍNDICE TREEND" /></div>
                   <div className="frame-zone" style={{ color: z.c }}>{z.label}</div>
                   <div className="frame-scale"><i style={{ left: `${100 - (f.index ?? 50)}%` }} /></div>
-                  <div className="row between tiny faint">{side === 'sell' ? <><span>Bom p/ vender</span><span>Ruim p/ vender</span></> : <><span>Abaixo da média</span><span>Esticado</span></>}</div>
+                  <div className="row between tiny faint">{side === 'sell' ? <><span>Acima da média</span><span>Abaixo da média</span></> : <><span>Abaixo da média</span><span>Acima da média</span></>}</div>
                 </div>
               )
             })}

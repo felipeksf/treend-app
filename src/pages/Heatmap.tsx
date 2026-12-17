@@ -18,8 +18,8 @@ import { HELP } from '../lib/help'
 
 const LEGEND = [
   { t: 'Crítica', c: 'var(--down)', r: '0–19' },
-  { t: 'Atenção', c: 'var(--orange)', r: '20–35' },
-  { t: 'Cautela', c: 'var(--orange)', r: '36–44' },
+  { t: 'Muito baixa', c: 'var(--orange)', r: '20–35' },
+  { t: 'Baixa', c: 'var(--orange)', r: '36–44' },
   { t: 'Moderada', c: 'var(--amber)', r: '45–49' },
   { t: 'Moderada-Alta', c: 'var(--lime)', r: '50–79' },
   { t: 'Alta', c: 'var(--up)', r: '80–89' },

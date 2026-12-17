@@ -125,7 +125,7 @@ function FxConcierge({ tabs }: { tabs: React.ReactNode }) {
                 <p style={{ fontSize: 16, lineHeight: 1.65, margin: 0 }}>
                   Você quer {a.p.buys ? 'comprar' : 'vender'} <b className="mono">{asked.ccy} {compact(asked.amount)}</b> — cerca de <b className="mono">{money(a.brl, 'BRL', 0)}</b> à cotação atual de <b className="mono">R$ {num(a.q?.bid ?? 0, 4)}</b>.
                   O índice Treend para esse perfil está em <b style={{ color: a.g.color }}>{Math.round(a.s?.heat_x ?? 50)}/100 ({a.g.label.toLowerCase()})</b>, com volatilidade de {num(a.vol, 1)}% e momentum de {num(a.mom, 1)}.
-                  {' '}{a.favorable ? 'A leitura atual está na faixa favorável para esse perfil, em termos estatísticos.' : 'A leitura atual está abaixo da faixa favorável para esse perfil, em termos estatísticos.'}
+                  {' '}{a.favorable ? 'A leitura atual está na faixa superior do índice para esse perfil, em termos estatísticos.' : 'A leitura atual está abaixo da faixa superior do índice para esse perfil, em termos estatísticos.'}
                 </p>
               </div>
             </div>

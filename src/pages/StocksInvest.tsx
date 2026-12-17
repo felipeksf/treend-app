@@ -313,16 +313,16 @@ function RsiBar({ rsi }: { rsi: number | null }) {
   const v = Math.max(0, Math.min(100, rsi ?? 50))
   return (
     <div>
-      <div className="row between tiny faint" style={{ marginBottom: 8 }}><span>Pressão de preço<Hint text="Quanto o preço já subiu ou caiu na janela. À esquerda: espaço para compra; à direita: preço esticado." /></span><b className="mono" style={{ color: 'var(--text)' }}>{rsi != null ? num(rsi, 1) : '—'}</b></div>
+      <div className="row between tiny faint" style={{ marginBottom: 8 }}><span>Pressão de preço<Hint text="Quanto o preço já subiu ou caiu na janela. À esquerda: preço abaixo da média; à direita: preço muito acima da média." /></span><b className="mono" style={{ color: 'var(--text)' }}>{rsi != null ? num(rsi, 1) : '—'}</b></div>
       <div className="rsi-bar">
         <i style={{ left: '30%' }} /><i style={{ left: '70%' }} />
         <div className="knob" style={{ left: `${v}%` }} />
       </div>
-      <div className="meter-legend"><span>Abaixo da média</span><span>Neutro</span><span>Esticado</span></div>
+      <div className="meter-legend"><span>Abaixo da média</span><span>Neutro</span><span>Acima da média</span></div>
     </div>
   )
 }
 
 let sideNow: 'buy' | 'sell' = 'buy'
-const signalLabel = (x: number) => (sideNow === 'sell' ? (x >= 70 ? 'Bom p/ vender' : x >= 45 ? 'Neutro' : 'Ruim p/ vender') : x >= 70 ? 'Abaixo da média' : x >= 45 ? 'Neutro' : 'Esticado')
+const signalLabel = (x: number) => (sideNow === 'sell' ? (x >= 70 ? 'Acima da média' : x >= 45 ? 'Neutro' : 'Abaixo da média') : x >= 70 ? 'Abaixo da média' : x >= 45 ? 'Neutro' : 'Acima da média')
 

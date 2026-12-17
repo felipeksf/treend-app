@@ -120,7 +120,7 @@ export default function Radar() {
         <h3>Novo alerta</h3>
         <p className="small muted" style={{ marginTop: 0 }}>Você será notificado quando a cotação atingir a zona escolhida.</p>
         <div className="stack gap-16" style={{ marginTop: 18 }}>
-          <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média (bom para comprar, visão do importador). Quero vender: avisa quando o preço está esticado (bom para vender, visão do exportador)." /></label>
+          <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média (visão do importador). Quero vender: avisa quando o preço está acima da média (visão do exportador)." /></label>
             <Seg value={acls === 'fx' ? (BUYERS.includes(form.profile_type) ? 'buy' : 'sell') : aside} onChange={(v) => { setAside(v as 'buy' | 'sell'); if (acls === 'fx') setForm({ ...form, profile_type: v === 'buy' ? 'importador' : 'exportador' }) }} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
           </div>
           {!fxOnly && <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={usdtSel ? 'usdt' : acls} onChange={(v) => { if (v === 'usdt') { setUsdtSel(true); setAcls('crypto'); setPicked(USDT_ASSET) } else { setUsdtSel(false); setAcls(v as ClassKey); setPicked(null) } }} options={[...CLASS_LIST.filter((c) => !isSector() || c.key === 'commod').map((c) => ({ value: c.key, label: classOpt(c.key, c.emoji, c.label) })), ...(isSector() ? [] : [{ value: 'usdt', label: <span className="row gap-8"><CircleDollarSign size={16} color="#26a17b" /> USDT (dólar digital)</span> }])]} /></div>}
@@ -128,7 +128,7 @@ export default function Radar() {
           <div className="field"><label>Perfil<Hint text={HELP.profile} /></label><Select value={form.profile_type} onChange={(v) => setForm({ ...form, profile_type: v })} options={PROFILES.filter((p) => BUYERS.includes(p.key) === (acls === 'fx' ? BUYERS.includes(form.profile_type) : aside === 'buy')).map((p) => ({ value: p.key, label: p.label }))} /></div>
           <div className="field"><label>Moeda</label><Seg value={form.currency} onChange={(v) => setForm({ ...form, currency: v })} options={CURRENCIES.map((c) => ({ value: c, label: c }))} /></div>
           <div className="field"><label>Janela<Hint text={HELP.frequency} /></label><Select value={form.frequency} onChange={(v) => setForm({ ...form, frequency: v })} options={FREQUENCIES.map((f) => ({ value: f.key, label: f.label }))} /></div>
-          <div className="field"><label>Zona alvo<Hint text={HELP.zones} /></label><Seg value={form.zone} onChange={(v) => setForm({ ...form, zone: v })} options={['1', '2', '3', '4', '5', '6'].map((z) => ({ value: z, label: `Z${z}` }))} /><span className="tiny faint">Zonas mais altas são mais raras e mais vantajosas.</span></div>
+          <div className="field"><label>Zona alvo<Hint text={HELP.zones} /></label><Seg value={form.zone} onChange={(v) => setForm({ ...form, zone: v })} options={['1', '2', '3', '4', '5', '6'].map((z) => ({ value: z, label: `Z${z}` }))} /><span className="tiny faint">Zonas mais altas são mais raras.</span></div>
           <div className="field"><div className="row between"><label>Máximo de alertas por dia</label><b className="mono">{form.max}</b></div><input type="range" min={1} max={10} value={form.max} onChange={(e) => setForm({ ...form, max: +e.target.value })} /></div>
           <div className="row gap-8" style={{ justifyContent: 'flex-end' }}>
             <button className="btn ghost" onClick={() => setOpen(false)}>Cancelar</button>
@@ -145,10 +145,10 @@ export default function Radar() {
             </div>
             <div className="field"><label>Tempo gráfico<Hint text="O radar acompanha o índice Treend no tempo gráfico escolhido." /></label><Seg value={aframe} onChange={setAframe} options={ALERT_FRAMES.map((x) => ({ value: x.key, label: x.label }))} /></div>
             <div className="field">
-              {usdtSel && <span className="tiny faint">{aside === 'buy' ? 'Quero comprar USDT: avisa quando o USDT estiver abaixo da média (bom para converter reais em USDT).' : 'Quero vender USDT: avisa quando o USDT estiver esticado (bom para converter USDT em reais).'}</span>}
+              {usdtSel && <span className="tiny faint">{aside === 'buy' ? 'Quero comprar USDT: avisa quando o USDT estiver abaixo da média.' : 'Quero vender USDT: avisa quando o USDT estiver acima da média.'}</span>}
               <div className="row between"><label>{aside === 'buy' ? 'Avise quando o índice de compra chegar a' : 'Avise quando o índice de venda chegar a'}</label><b className="mono" style={{ fontSize: 18 }}>{atarget}</b></div>
               <input type="range" min={50} max={100} step={5} value={atarget} onChange={(e) => setAtarget(+e.target.value)} />
-              <div className="row between tiny faint"><span>50 · interessante</span><span>100 · máxima</span></div>
+              <div className="row between tiny faint"><span>50 · moderada</span><span>100 · máxima</span></div>
             </div>
             <div className="row gap-8" style={{ justifyContent: 'flex-end' }}>
               <button className="btn ghost" onClick={() => setOpen(false)}>Cancelar</button>

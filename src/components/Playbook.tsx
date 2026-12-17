@@ -21,7 +21,7 @@ const ALL_CHAPTERS: Ch[] = [
     k: '01', t: 'O que é a Treend',
     body: (<>
       <h2>Timing <span className="serif">quantitativo.</span></h2>
-      <p className="pb-lead">A Treend não tenta adivinhar o futuro nem dizer qual ativo é “bom”. Ela mede, com estatística, <b>quão esticado ou descontado o preço está agora</b> — e transforma isso em um índice simples de 0 a 100.</p>
+      <p className="pb-lead">A Treend não tenta adivinhar o futuro nem dizer qual ativo é “bom”. Ela mede, com estatística, <b>quão acima ou abaixo da própria média o preço está agora</b> — e transforma isso em um índice simples de 0 a 100.</p>
       <div className="pb-stat"><b className="mono">+2.000h</b><span>Algoritmos treinados em <b>mais de 2.000 horas de análises</b> de mercado — o método por trás de cada índice Treend.</span></div>
       <div className="pb-grid">
         <div className="pb-card"><b>Mede</b><span>A distância do preço em relação ao seu próprio comportamento recente, em cada tempo gráfico.</span></div>
@@ -50,10 +50,10 @@ const ALL_CHAPTERS: Ch[] = [
           <div className="pb-vs-h">Treend · timing quantitativo</div>
           <ul>
             <li><b>Pergunta:</b> quando agir?</li>
-            <li><b>Olha para:</b> o comportamento estatístico de cada oportunidade</li>
+            <li><b>Olha para:</b> o comportamento estatístico de cada ativo</li>
             <li><b>Horizonte:</b> de horas a meses, você escolhe a janela</li>
             <li><b>Ritmo:</b> contínuo, atualizado em minutos</li>
-            <li><b>Resposta:</b> “agora o preço está descontado (ou esticado) nesta janela”</li>
+            <li><b>Resposta:</b> “agora o preço está abaixo (ou acima) da média nesta janela”</li>
           </ul>
         </div>
       </div>
@@ -69,8 +69,8 @@ const ALL_CHAPTERS: Ch[] = [
         <Zone c="var(--up)" r="90+" l="Muito abaixo da média" d="Desconto estatisticamente raro em relação ao padrão recente do ativo." />
         <Zone c="#5fbf8f" r="70–89" l="Abaixo da média" d="Preço abaixo do comportamento usual, sem atingir o nível mais raro." />
         <Zone c="var(--amber)" r="45–69" l="Neutro" d="Preço próximo do comportamento usual: sem desconto nem excesso relevantes." />
-        <Zone c="var(--orange)" r="21–44" l="Atenção" d="Preço acima do comportamento usual na janela." />
-        <Zone c="var(--down)" r="≤ 20" l="Esticado" d="Preço esticado: excesso estatisticamente raro em relação ao padrão recente." />
+        <Zone c="var(--orange)" r="21–44" l="Acima da média" d="Preço acima do comportamento usual na janela." />
+        <Zone c="var(--down)" r="≤ 20" l="Muito acima da média" d="Preço muito acima do padrão recente, uma leitura estatisticamente rara." />
       </div>
     </>),
   },
@@ -94,9 +94,9 @@ const ALL_CHAPTERS: Ch[] = [
       <div className="pb-modes">
         {([
           ['b3', 'Ações B3 · Stocks', 'Use o fundamento para escolher a empresa e a Treend para o momento. Em Stocks, o resultado em reais também depende do dólar.', '🇧🇷 🇺🇸'],
-          ['fx', 'Câmbio', 'No câmbio, o score é calibrado por perfil: quanto maior, mais favorável para Importador, Exportador, Agente de Turismo ou Freelancer. Frequências: Última hora, 1x ao dia, 1x na semana, 2x no mês e 1x ao mês.', 'R$'],
+          ['fx', 'Câmbio', 'No câmbio, o score é calibrado por perfil: quanto maior, mais alta a leitura para Importador, Exportador, Agente de Turismo ou Freelancer. Frequências: Última hora, 1x ao dia, 1x na semana, 2x no mês e 1x ao mês.', 'R$'],
           ['crypto', 'Cripto', 'Mercado 24/7 e volátil: as janelas curtas mudam rápido, as longas dão o contexto.', '₿'],
-          ['fii', 'FIIs', 'Índice lido junto com o P/VP — aqui o timing encontra o fundamento: índice alto com P/VP abaixo de 1 é a assimetria mais interessante.', '🏢'],
+          ['fii', 'FIIs', 'Índice lido junto com o P/VP — aqui o timing encontra o fundamento: índice alto com P/VP abaixo de 1 é a leitura que combina os dois sinais.', '🏢'],
           ['commod', 'Commodities', 'Contratos futuros contínuos, com leitura principal no diário. Úteis para quem compra insumos ou investe.', '🛢️'],
         ] as [ClassKey, string, string, string][]).map(([k, t, d, e]) => (
           <div key={k} className="pb-mode" style={{ background: k === 'b3' ? `linear-gradient(145deg, #0b3d2e 0%, #10a36e 55%, #2453e0 130%)` : ART[k] }}>

@@ -29,12 +29,12 @@ export default function AssetAlertModal({ asset, frame = 'd1', current, onClose 
         </div>
       </div>
       <div className="stack gap-16" style={{ marginTop: 18 }}>
-        <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média. Quero vender: avisa quando o preço está esticado (índice de venda = 100 − índice de compra)." /></label><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /></div>
+        <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média. Quero vender: avisa quando o preço está acima da média (índice de venda = 100 − índice de compra)." /></label><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /></div>
         <div className="field"><label>Tempo gráfico<Hint text="O radar acompanha o índice Treend no tempo gráfico escolhido." /></label><Seg value={f} onChange={setF} options={ALERT_FRAMES.map((x) => ({ value: x.key, label: x.label }))} /></div>
         <div className="field">
           <div className="row between"><label>{side === 'buy' ? 'Avise quando o índice de compra chegar a' : 'Avise quando o índice de venda chegar a'}</label><b className="mono" style={{ fontSize: 18 }}>{target}</b></div>
           <input type="range" min={50} max={100} step={5} value={target} onChange={(e) => setTarget(+e.target.value)} />
-          <div className="row between tiny faint"><span>50 · interessante</span><span>100 · máxima</span></div>
+          <div className="row between tiny faint"><span>50 · moderada</span><span>100 · máxima</span></div>
         </div>
         <label className="row gap-8 small" style={{ cursor: 'pointer' }}>
           <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} style={{ accentColor: 'var(--brand)', width: 16, height: 16 }} />

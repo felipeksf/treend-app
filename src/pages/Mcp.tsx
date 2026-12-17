@@ -20,12 +20,12 @@ const EXAMPLES = [
   { q: 'Como está o Bitcoin em todos os tempos gráficos?', a: 'O Bitcoin aparece neutro no diário e no semanal, com o 4 horas mais pressionado. Veja a melhor janela antes de decidir.' },
 ]
 const FX_EXAMPLES = [
-  { q: 'Sou importador e preciso pagar US$ 80 mil até o fim do mês. Fecho agora?', a: 'No perfil Importador, o score do dólar está na zona neutra no diário e mais favorável na janela mensal: a leitura sugere escalonar o fechamento em vez de levar tudo de uma vez.' },
+  { q: 'Sou importador e preciso pagar US$ 80 mil até o fim do mês. Fecho agora?', a: 'No perfil Importador, o score do dólar está na zona neutra no diário e mais alto na janela mensal: as janelas mostram leituras diferentes, e a decisão de como e quando fechar é sua.' },
   { q: 'Quais as zonas de preço do euro na janela semanal?', a: 'As zonas projetadas do euro saem do score por perfil e frequência: cada zona traz o preço de referência para compra e para venda naquela janela.' },
-  { q: 'Como está o dólar, o euro e a libra hoje?', a: 'A leitura de câmbio compara as moedas por janela de operação e aponta qual está mais favorável para o seu perfil neste momento.' },
+  { q: 'Como está o dólar, o euro e a libra hoje?', a: 'A leitura de câmbio compara as moedas por janela de operação e mostra o índice de cada uma para o seu perfil neste momento.' },
 ]
 const TOOL_GROUPS = [
-  { t: 'Mercado e índice Treend', d: 'Busca, análise por tempo gráfico, ranking e visão geral de todas as classes.', tools: ['listar_classes', 'buscar_ativo', 'analisar_ativo', 'ranking_oportunidades', 'visao_geral_mercado'] },
+  { t: 'Mercado e índice Treend', d: 'Busca, análise por tempo gráfico, ranking e visão geral de todas as classes.', tools: ['listar_classes', 'buscar_ativo', 'analisar_ativo', 'ranking_indice', 'visao_geral_mercado'] },
   { t: 'Câmbio, projeções e notícias', d: 'Zonas por perfil e por ativo, concierge de câmbio e notícias do mercado.', tools: ['projecoes_cambio', 'projecoes_ativo', 'concierge_cambio', 'noticias'] },
   { t: 'Café e aço', d: 'Painéis do setor, calculadoras por saca ou tonelada e notícias filtradas.', tools: ['painel_cafe', 'painel_aco', 'calculadora_cafe', 'calculadora_aco', 'noticias_setor'] },
   { t: 'Calculadoras e simuladores', d: 'Resultado de operações, cenários, economia de spread e CMP por janela.', tools: ['calculadora_ativo', 'simulador_ativo', 'calculadora_cambio', 'simulador_cambio', 'calcular_cmp'] },

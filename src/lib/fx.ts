@@ -22,11 +22,11 @@ export type Signal = { label: string; tone: 'up' | 'mid' | 'warn' | 'down'; colo
 
 /** Same thresholds the classic app uses for heat_x. */
 export const signal = (x: number): Signal => {
-  if (x >= 90) return { label: 'Muito Alta', tone: 'up', color: 'var(--up)', summary: 'Cenário Excepcional' }
-  if (x >= 80) return { label: 'Alta', tone: 'up', color: 'var(--up)', summary: 'Cenário Interessante' }
-  if (x >= 50) return { label: 'Moderada-Alta', tone: 'mid', color: 'var(--lime)', summary: 'Cenário OK' }
-  if (x >= 45) return { label: 'Moderada', tone: 'mid', color: 'var(--amber)', summary: 'Cenário Neutro' }
-  if (x >= 36) return { label: 'Cautela', tone: 'warn', color: 'var(--orange)', summary: 'Cautela' }
-  if (x >= 20) return { label: 'Atenção', tone: 'warn', color: 'var(--orange)', summary: 'Cautela' }
-  return { label: 'Crítica', tone: 'down', color: 'var(--down)', summary: 'Cenário Pessimista' }
+  if (x >= 90) return { label: 'Muito Alta', tone: 'up', color: 'var(--up)', summary: 'Leitura muito alta' }
+  if (x >= 80) return { label: 'Alta', tone: 'up', color: 'var(--up)', summary: 'Leitura alta' }
+  if (x >= 50) return { label: 'Moderada-Alta', tone: 'mid', color: 'var(--lime)', summary: 'Leitura moderada-alta' }
+  if (x >= 45) return { label: 'Moderada', tone: 'mid', color: 'var(--amber)', summary: 'Leitura neutra' }
+  if (x >= 36) return { label: 'Baixa', tone: 'warn', color: 'var(--orange)', summary: 'Leitura baixa' }
+  if (x >= 20) return { label: 'Muito baixa', tone: 'warn', color: 'var(--orange)', summary: 'Leitura muito baixa' }
+  return { label: 'Mínima', tone: 'down', color: 'var(--down)', summary: 'Leitura mínima' }
 }

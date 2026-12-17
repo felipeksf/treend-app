@@ -22,19 +22,19 @@ export type Reading = number | { x: number; y?: number | null; vol?: number | nu
 export type BlockRow = { id: string; title: ReactNode; sub?: ReactNode; right?: ReactNode; scores: (Reading | null)[]; onOpen?: () => void; onBlock?: (i: number) => void }
 
 export const LEGEND = [
-  { t: 'Crítica', c: 'var(--down)', r: '0–19' }, { t: 'Atenção', c: 'var(--orange)', r: '20–35' }, { t: 'Cautela', c: 'var(--orange)', r: '36–44' },
+  { t: 'Mínima', c: 'var(--down)', r: '0–19' }, { t: 'Muito baixa', c: 'var(--orange)', r: '20–35' }, { t: 'Baixa', c: 'var(--orange)', r: '36–44' },
   { t: 'Moderada', c: 'var(--amber)', r: '45–49' }, { t: 'Moderada-Alta', c: 'var(--lime)', r: '50–79' }, { t: 'Alta', c: 'var(--up)', r: '80–89' }, { t: 'Muito Alta', c: 'var(--up)', r: '90–100' },
 ]
 
 // Same texts and thresholds as the classic HeatmapBlock.
 const classic = (x: number) =>
-  x >= 90 ? { zone: 'Zona Muito Alta', tip: 'Condições muito otimistas.', up: true } :
-  x >= 80 ? { zone: 'Zona Alta', tip: 'Condições otimistas.', up: true } :
-  x >= 50 ? { zone: 'Cenário moderado-alto', tip: 'Cenário moderado para alto.', up: true } :
-  x >= 45 ? { zone: 'Cenário intermediário', tip: 'Cenário neutro. Avalie com atenção.', up: true } :
-  x >= 20 ? { zone: 'Cautela', tip: 'Pressão no preço. Atenção.', up: false } :
-  { zone: 'Cenário Crítico', tip: 'Momento de atenção.', up: false }
-const zoneMsg = (x: number) => (x <= 20 ? 'Cenário pessimista para tomada de decisão' : x <= 40 ? 'Cenário não saudável para tomada de decisão' : x <= 60 ? 'Cenário Neutro para tomada de decisão' : x <= 80 ? 'Cenário OK para tomada de decisão' : 'Cenário interessante para tomada de decisão')
+  x >= 90 ? { zone: 'Zona muito alta', tip: 'Leitura muito alta na janela.', up: true } :
+  x >= 80 ? { zone: 'Zona alta', tip: 'Leitura alta na janela.', up: true } :
+  x >= 50 ? { zone: 'Zona moderada-alta', tip: 'Leitura moderada para alta.', up: true } :
+  x >= 45 ? { zone: 'Zona intermediária', tip: 'Leitura neutra.', up: true } :
+  x >= 20 ? { zone: 'Zona baixa', tip: 'Leitura baixa na janela.', up: false } :
+  { zone: 'Zona mínima', tip: 'Leitura mínima na janela.', up: false }
+const zoneMsg = (x: number) => (x <= 20 ? 'Leitura mínima na janela' : x <= 40 ? 'Leitura baixa na janela' : x <= 60 ? 'Leitura neutra na janela' : x <= 80 ? 'Leitura moderada-alta na janela' : 'Leitura alta na janela')
 
 function Block({ label, r, onClick }: { label: string; r: Reading | null; onClick?: () => void }) {
   if (r == null) return <div className="cb-block off"><div className="cb-top"><b>{label}</b></div><div className="cb-empty">sem dado</div></div>
@@ -60,7 +60,7 @@ function Block({ label, r, onClick }: { label: string; r: Reading | null; onClic
       <div className="cb-field" title={zoneMsg(x)}>
         <span className="cb-dot" style={{ left: `${x}%`, top: `${Math.min(92, Math.max(8, y))}%` }} />
       </div>
-      <div className="cb-leg"><span><i style={{ background: 'var(--down)' }} />Pressão</span><span><i style={{ background: 'var(--amber)' }} />Equilíbrio</span><span><i style={{ background: 'var(--up)' }} />Interessante</span></div>
+      <div className="cb-leg"><span><i style={{ background: 'var(--down)' }} />Leitura baixa</span><span><i style={{ background: 'var(--amber)' }} />Neutro</span><span><i style={{ background: 'var(--up)' }} />Leitura alta</span></div>
     </button>
   )
 }

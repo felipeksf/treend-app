@@ -53,11 +53,11 @@ export default function AssetSimulator({ cls }: { cls: ClassKey }) {
   const extra = zoneEntry && e ? (amount / f / zoneEntry * p - amount / f / e * p) * f : null
   const z = zoneOf(data?.index ?? null)
   const scen = useMemo(() => (sigma == null ? [] : [
-    { t: 'Pessimista', pct: -2 * sigma, c: 'var(--down)' },
-    { t: 'Desfavorável', pct: -sigma, c: 'var(--orange)' },
+    { t: 'Queda forte', pct: -2 * sigma, c: 'var(--down)' },
+    { t: 'Queda', pct: -sigma, c: 'var(--orange)' },
     { t: 'Base', pct: 0, c: 'var(--text-3)' },
-    { t: 'Favorável', pct: sigma, c: 'var(--lime)' },
-    { t: 'Otimista', pct: 2 * sigma, c: 'var(--up)' },
+    { t: 'Alta', pct: sigma, c: 'var(--lime)' },
+    { t: 'Alta forte', pct: 2 * sigma, c: 'var(--up)' },
   ]), [sigma])
 
   return (

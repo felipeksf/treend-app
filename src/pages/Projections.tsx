@@ -57,7 +57,7 @@ function FxProjections({ tabs }: { tabs: React.ReactNode }) {
         eyebrow="Projeções de preço"
         title="Zonas de"
         accent="intensidade."
-        sub="O cenário otimista para cada perfil, em seis zonas. Quanto mais profunda a zona, mais rara — e mais vantajosa — a cotação."
+        sub="Faixas de preço projetadas para cada perfil, em seis zonas. Quanto mais profunda a zona, mais rara a cotação."
         actions={<Link to="/radar" className="btn btn-alert"><Bell /> Criar alerta</Link>}
       />
 
@@ -81,10 +81,10 @@ function FxProjections({ tabs }: { tabs: React.ReactNode }) {
               <div key={p.key} className="card">
                 <div className="card-h">
                   <h3>{buys ? <TrendingDown style={{ color: 'var(--up)' }} /> : <TrendingUp style={{ color: 'var(--up)' }} />}{p.label}</h3>
-                  <span className="pill tone" style={{ ['--c' as string]: 'var(--up)' }}><span className="d" />Cenário otimista</span><Hint text={HELP.zones} />
+                  <span className="pill tone" style={{ ['--c' as string]: 'var(--up)' }}><span className="d" />Faixa superior</span><Hint text={HELP.zones} />
                 </div>
                 <div className="card-b">
-                  <div className="small faint" style={{ marginBottom: 14 }}>{buys ? 'Quanto menor, melhor para comprar.' : 'Quanto maior, melhor para vender.'}</div>
+                  <div className="small faint" style={{ marginBottom: 14 }}>{buys ? 'Faixas abaixo do preço atual.' : 'Faixas acima do preço atual.'}</div>
                   {isLoading && [0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{ padding: '7px 0' }}><Skel h={30} /></div>)}
                   {!isLoading && rows.length === 0 && <div className="faint small">Sem projeções para esta combinação.</div>}
                   <div className="stack gap-8">

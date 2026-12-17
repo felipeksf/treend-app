@@ -27,7 +27,7 @@ const idx = (r: { scores: { frequency: string; heat_x: number }[] }, f: string) 
 const flip = (list: SteelRow[] | undefined, side: Side) => (side === 'buy' || !list ? list : list.map((r) => ({ ...r, scores: r.scores.map((x) => ({ ...x, heat_x: 100 - x.heat_x })) })))
 const zoneFor = (v: number | null, side: Side) => {
   const z = zoneOf(v)
-  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Ótimo para vender' : v >= 60 ? 'Bom para vender' : v >= 45 ? 'Neutro para vender' : 'Ruim para vender' }
+  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Muito acima da média' : v >= 60 ? 'Acima da média' : v >= 45 ? 'Neutro' : 'Abaixo da média' }
 }
 const pct = (v: number | null) => (v == null ? '—' : <span style={{ color: v >= 0 ? 'var(--up)' : 'var(--down)' }}>{v >= 0 ? '+' : ''}{num(v, 1)}%</span>)
 export default function MarketBoard() {
@@ -74,7 +74,7 @@ function Board({ m }: { m: MarketMode }) {
     <>
       <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
         <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
-        <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média, bom para comprar (visão de quem compra).' : 'Índice alto = preço esticado, bom para vender (visão de quem produz e vende).'}</span>
+        <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média (visão de quem compra).' : 'Índice alto = preço acima da média (visão de quem produz e vende).'}</span>
       </div>
       <div className="row between wrap small muted" style={{ gap: 8, marginBottom: 12 }}>
         <span>Dólar usado na conversão: <b className="mono">{usd ? `R$ ${num(usd, 4)}` : '—'}</b></span>

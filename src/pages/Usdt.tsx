@@ -33,9 +33,9 @@ function Board() {
   const { data: q } = useQuotes()
   const [view, setView] = useView()
   const [side, setSide] = useState<'buy' | 'sell'>('buy')
-  // Quero vender (USDT → reais): o índice inverte, alto = USDT esticado, bom para vender.
+  // Quero vender (USDT → reais): o índice inverte, alto = USDT acima da média.
   const ix = (v: number | null) => (v == null ? null : side === 'buy' ? v : 100 - v)
-  const zoneFor = (v: number | null) => { const z = zoneOf(v); return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Ótimo para vender' : v >= 60 ? 'Bom para vender' : v >= 45 ? 'Neutro para vender' : 'Ruim para vender' } }
+  const zoneFor = (v: number | null) => { const z = zoneOf(v); return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Muito acima da média' : v >= 60 ? 'Acima da média' : v >= 45 ? 'Neutro' : 'Abaixo da média' } }
   const nav = useNavigate()
   const usd = q?.USD?.bid ?? null
   const { data: a, isLoading, error, refetch, dataUpdatedAt } = useQuery({ queryKey: ['usdt-analysis'], queryFn: () => analyze(USDT), staleTime: 60_000, refetchInterval: 2 * 60_000 })
@@ -48,7 +48,7 @@ function Board() {
     <>
       <div className="row between wrap" style={{ gap: 8, marginBottom: 12 }}>
         <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
-        <span className="tiny faint">{side === 'buy' ? 'Índice alto = USDT abaixo da média, melhor para quem converte reais em USDT.' : 'Índice alto = USDT esticado, melhor para quem converte USDT em reais.'}</span>
+        <span className="tiny faint">{side === 'buy' ? 'Índice alto = USDT abaixo da média, leitura de quem converte reais em USDT.' : 'Índice alto = USDT acima da média, leitura de quem converte USDT em reais.'}</span>
       </div>
       {view === 'blocks' ? (panel.isLoading ? <Skel h={300} /> : (
         <ClassicBlocks rows={(panel.data ?? []).map((r) => ({
@@ -64,7 +64,7 @@ function Board() {
       </div>
 
       <div className="row between wrap" style={{ gap: 8, marginBottom: 10 }}>
-        <h3 style={{ margin: 0 }}>Índice Treend do USDT/BRL<Hint text={side === 'buy' ? 'Índice alto = USDT abaixo da média naquela frequência (mais barato para quem vai comprar USDT com reais).' : 'Índice alto = USDT acima da média naquela frequência (melhor para quem vai vender USDT por reais).'} /></h3>
+        <h3 style={{ margin: 0 }}>Índice Treend do USDT/BRL<Hint text={side === 'buy' ? 'Índice alto = USDT abaixo da média naquela frequência.' : 'Índice alto = USDT acima da média naquela frequência.'} /></h3>
         {a && <span className="tiny faint">Atualizado há {timeAgo(new Date(dataUpdatedAt).toISOString())}</span>}
       </div>
       {isLoading ? <Skel h={170} /> : error || !a ? (
