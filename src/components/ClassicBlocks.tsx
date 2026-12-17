@@ -6,14 +6,14 @@ import { Gauge, Seg } from './ui'
 /* Visualização "Blocos clássicos": a leitura do app clássico da Treend — cada ativo com as 5 janelas em blocos
  * completos (score, confiança e cenário pelas mesmas faixas do clássico), nas cores e layout do novo app. */
 
-export type View = 'cards' | 'blocks'
+export type View = 'cards' | 'blocks' | 'logos'
 const KEY = 'treend-v2-panel-view'
 export function useView(): [View, (v: View) => void] {
-  const [v, setV] = useState<View>(() => { try { return localStorage.getItem(KEY) === 'blocks' ? 'blocks' : 'cards' } catch { return 'cards' } })
+  const [v, setV] = useState<View>(() => { try { return (localStorage.getItem(KEY) as View | null) === 'blocks' ? 'blocks' : localStorage.getItem(KEY) === 'logos' ? 'logos' : 'cards' } catch { return 'cards' } })
   return [v, (n) => { setV(n); try { localStorage.setItem(KEY, n) } catch { /* ignore */ } }]
 }
-export const ViewSwitch = ({ value, onChange }: { value: View; onChange: (v: View) => void }) => (
-  <Seg value={value} onChange={onChange} options={[{ value: 'cards', label: 'Cards' }, { value: 'blocks', label: 'Painel' }]} />
+export const ViewSwitch = ({ value, onChange, logos = false }: { value: View; onChange: (v: View) => void; logos?: boolean }) => (
+  <Seg value={!logos && value === 'logos' ? 'cards' : value} onChange={onChange} options={[{ value: 'cards', label: 'Cards' }, { value: 'blocks', label: 'Painel' }, ...(logos ? [{ value: 'logos' as View, label: 'Logos' }] : [])]} />
 )
 
 export const WINDOWS = ['Última hora', '1x ao dia', '1x na semana', '2x no mês', '1x ao mês']

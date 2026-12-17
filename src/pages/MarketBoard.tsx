@@ -78,7 +78,7 @@ function Board({ m }: { m: MarketMode }) {
   return (
     <>
       <div className="row between wrap" style={{ gap: 8, marginBottom: 14 }}>
-        <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
+        <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} logos /></div>
         <span className="tiny faint">{side === 'buy' ? 'Índice alto = preço abaixo da média (visão de quem compra).' : 'Índice alto = preço acima da média (visão de quem produz e vende).'}</span>
       </div>
       <div className="row between wrap small muted" style={{ gap: 8, marginBottom: 12 }}>
@@ -86,7 +86,7 @@ function Board({ m }: { m: MarketMode }) {
         <span className="tiny faint">Atualizado há {timeAgo(new Date(dataUpdatedAt).toISOString())}</span>
       </div>
 
-      {view === 'blocks' ? (<>
+      {view === 'logos' ? (<LogoWall m={m} data={data} onOpen={(r) => openAsset(nav, r, 'commod')} />) : view === 'blocks' ? (<>
         <div className="row between wrap" style={{ gap: 12, marginBottom: 12 }}>
           <h3 style={{ margin: 0 }}>Ativos de {m.short.toLowerCase()}<Hint text={group.hint} /></h3>
           <Seg value={group.key} onChange={setG} options={groups.map((x) => ({ value: x.key, label: x.label }))} />
@@ -173,6 +173,33 @@ function Headlines({ m }: { m: MarketMode }) {
             <div className="tiny faint" style={{ marginTop: 4 }}>{n.source} · {timeAgo(new Date(n.pubDate).toISOString())}</div>
           </div>
         </a>
+      ))}
+    </div>
+  )
+}
+
+/** Visão "Logos": as logos reais de todos os ativos do modo, por grupo. Clique abre o painel do ativo com as 5 janelas. */
+function LogoWall({ m, data, onOpen }: { m: MarketMode; data: SteelRow[]; onOpen: (r: SteelRow) => void }) {
+  const groups = STEEL_GROUPS.map((g) => ({ g, rows: data.filter((r) => r.group === g.key) })).filter((x) => x.rows.length)
+  return (
+    <div className="card pad" style={{ marginBottom: 16 }}>
+      <div className="row between wrap" style={{ gap: 8, marginBottom: 12 }}>
+        <h3 style={{ margin: 0 }}>Ativos de {m.short.toLowerCase()}</h3>
+        <span className="tiny faint">Clique numa logo para abrir o painel com as 5 janelas do índice.</span>
+      </div>
+      {groups.map(({ g, rows }) => (
+        <section key={g.key} style={{ marginBottom: 18 }}>
+          <div className="tiny faint lg-h">{g.label}<Hint text={g.hint} /></div>
+          <div className="lg-grid">
+            {rows.map((r) => (
+              <button key={r.symbol} className="lg-tile" title={`${r.name} · ${r.note}`} onClick={() => onOpen(r)}>
+                <span className="lg-logo">{r.logo ? <img src={r.logo} alt={r.name} loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).replaceWith(Object.assign(document.createElement('b'), { textContent: r.ticker.slice(0, 3) })) }} /> : <b>{r.ticker.replace(/[^A-Z]/g, '').slice(0, 3)}</b>}</span>
+                <span className="lg-name">{r.name}</span>
+                <span className="lg-tk mono">{r.ticker}</span>
+              </button>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   )

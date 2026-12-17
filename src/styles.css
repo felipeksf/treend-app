@@ -2650,3 +2650,15 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
   .mk-search input{height:46px;font-size:14px}
 }
 @media (max-width:400px){.mk-state{font-size:0;gap:0;padding:5px}.mk-state svg{width:13px;height:13px}}
+
+/* Modos: visão Logos */
+.lg-h { text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+.lg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.lg-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 10px; border: 1px solid var(--line, rgba(0,0,0,.08)); border-radius: 16px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; min-width: 0; transition: transform .15s, box-shadow .15s; }
+.lg-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(0,0,0,.35); }
+.lg-logo { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface-2, #f2f2f2); }
+.lg-logo img { width: 100%; height: 100%; object-fit: cover; }
+.lg-logo b { font-size: 13px; color: var(--text-2); }
+.lg-name { font-size: 12.5px; font-weight: 600; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-tk { font-size: 11px; color: var(--text-3); }
+@media (max-width: 520px) { .lg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .lg-logo { width: 44px; height: 44px; } }
