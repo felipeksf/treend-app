@@ -60,7 +60,7 @@ export default function ModesMenu() {
   ]
   // o modo ligado aparece no botão Modos mesmo quando não está nos favoritos
   const active: { label: string; icon: LucideIcon } | undefined = modes.find((m) => m.on)
-    ?? (activeKey === 'cafe' ? { label: 'Modo café', icon: Coffee } : activeKey === 'aco' ? { label: 'Modo aço', icon: Factory } : mk ? { label: mk.label, icon: Shapes } : undefined)
+    ?? (activeKey === 'cafe' ? { label: 'Modo café', icon: Coffee } : activeKey === 'aco' ? { label: 'Modo aço', icon: Factory } : mk ? { label: `Modo ${mk.short}`, icon: Shapes } : undefined)
 
   useEffect(() => {
     if (!open) return

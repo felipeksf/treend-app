@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Check, Power, Search, Star } from 'lucide-react'
 import { useFavModes } from '../lib/favModes'
 import { PageHeader } from '../components/ui'
@@ -62,6 +62,28 @@ function ModeSearch({ open }: { open: (key: string) => void }) {
 /** Todos os modos (setores, mercados e moedas), para montar a seção de favoritos. */
 export const ALL_CARDS: Card[] = [...LEGACY_MODES, ...MARKET_MODES.map((m) => ({ ...m, count: new Set(m.items.map((i) => i[0])).size })), ...CURRENCY_MODES]
 
+/** Grid sem buracos: reparte os cards em linhas equilibradas (diferença de no máximo 1 card entre linhas),
+ *  e cada linha estica os cards até a borda. Recalcula com a largura da tela. */
+function FullGrid({ children }: { children: ReactNode[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState(1200)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const n = children.length
+  const max = Math.max(1, Math.floor((w + 14) / 214))
+  const rows = Math.max(1, Math.ceil(n / max))
+  const base = Math.floor(n / rows), extra = n % rows
+  const out: ReactNode[][] = []
+  let i = 0
+  for (let r = 0; r < rows; r++) { const k = base + (r < extra ? 1 : 0); out.push(children.slice(i, i + k)); i += k }
+  return <div ref={ref} className="mk-grid">{out.map((row, r) => <div key={r} className="mk-row">{row}</div>)}</div>
+}
+
 export default function ModosHub() {
   const { active, toggle } = useModeSwitch()
   const { favs, isFav, toggleFav } = useFavModes()
@@ -85,7 +107,7 @@ export default function ModosHub() {
       {favs.length > 0 && (
         <section className="mk-sec">
           <div className="mk-sec-h"><h2>Favoritos</h2><span className="small muted">Seus modos prediletos, também no menu Modos do Sidecar.</span></div>
-          <div className="mk-grid">{ALL_CARDS.filter((m) => favs.includes(m.key)).map((m) => <Tile key={m.key} m={m} />)}</div>
+          <FullGrid>{ALL_CARDS.filter((m) => favs.includes(m.key)).map((m) => <Tile key={m.key} m={m} />)}</FullGrid>
         </section>
       )}
       {MARKET_CATEGORIES.map((cat) => {
@@ -96,13 +118,13 @@ export default function ModosHub() {
         return (
           <section key={cat.key} className="mk-sec">
             <div className="mk-sec-h"><h2>{cat.label}</h2><span className="small muted">{cat.desc}</span></div>
-            <div className="mk-grid">{list.map((m) => <Tile key={m.key} m={m} />)}</div>
+            <FullGrid>{list.map((m) => <Tile key={m.key} m={m} />)}</FullGrid>
           </section>
         )
       })}
       <section className="mk-sec">
         <div className="mk-sec-h"><h2>Moedas</h2><span className="small muted">Para quem opera câmbio e stablecoins.</span></div>
-        <div className="mk-grid">{CURRENCY_MODES.map((m) => <Tile key={m.key} m={m} />)}</div>
+        <FullGrid>{CURRENCY_MODES.map((m) => <Tile key={m.key} m={m} />)}</FullGrid>
       </section>
       <p className="tiny faint" style={{ marginTop: 16 }}>Além do câmbio, clima, estoques globais, frete e geopolítica também formam o preço das commodities. Conteúdo informativo, não é recomendação de investimento.</p>
     </div>

@@ -2627,3 +2627,10 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 .mk-opt-t span { font-size: 12.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mk-opt-cat { flex: none; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
 @media (max-width: 560px) { .mk-opt-cat { display: none; } }
+
+/* Tela Modos: nenhuma linha com blocos sobrando — os cards da última linha se esticam até fechar a linha. */
+.mk-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.mk-grid > .mk-card { flex: 1 1 200px; min-width: 0; }
+.mk-grid { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 14px; }
+.mk-row { display: flex; gap: 14px; }
+.mk-row > .mk-card { flex: 1 1 0; min-width: 0; }
