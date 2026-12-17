@@ -89,7 +89,7 @@ export const STEEL_NAV: typeof NAV = [
 export const STEEL_ALL = STEEL_NAV.flatMap((g) => g.items)
 /** Sidebar do Modo USDT: quem converte reais em USDT para pagar fornecedor no exterior. */
 export const USDT_NAV: typeof NAV = [
-  { group: 'USDT', items: [{ to: '/usdt', label: 'Painel USDT', icon: CircleDollarSign, desc: 'USDT/BRL, prêmio sobre o dólar comercial e o melhor momento de converter' }, ...keep('/mercado', '/concierge', '/projecoes', '/radar', '/noticias')] },
+  { group: 'USDT', items: [{ to: '/usdt', label: 'Painel USDT', icon: CircleDollarSign, desc: 'USDT/BRL, prêmio sobre o dólar comercial e o melhor momento de converter' }, { to: '/usdt-calculadora', label: 'Calculadora USDT', icon: Calculator, desc: 'Conversão, fornecedor, banco × USDT, economia, ganho e projeção anual' }, ...keep('/mercado', '/concierge', '/projecoes', '/radar', '/noticias')] },
   { group: 'Ferramentas', items: keep('/calculadora', '/simulador', '/historico') },
   { group: 'Conta', items: keep('/agenda', '/suporte', '/admin') },
 ]

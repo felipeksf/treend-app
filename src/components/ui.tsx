@@ -106,7 +106,7 @@ export function Gauge({ value, color, size = 132, label }: { value: number; colo
   const c = Math.PI * r
   const v = Math.max(0, Math.min(100, value))
   return (
-    <svg width={size} height={size / 2 + 18} viewBox={`0 0 ${size} ${size / 2 + 18}`}>
+    <svg width={size} height={size / 2 + 18} viewBox={`0 0 ${size} ${size / 2 + 18}`} overflow="visible">
       <path d={`M10 ${size / 2} A ${r} ${r} 0 0 1 ${size - 10} ${size / 2}`} stroke="var(--line-2)" strokeWidth="9" fill="none" strokeLinecap="round" />
       <path
         className="gauge-ring"
@@ -123,7 +123,8 @@ export function Gauge({ value, color, size = 132, label }: { value: number; colo
         {Math.round(v)}
       </text>
       {label && (
-        <text x={size / 2} y={size / 2 + 14} textAnchor="middle" fontSize="10" fill="var(--text-3)" letterSpacing="1.2">
+        // o rótulo encolhe para caber inteiro na largura do medidor (nada cortado)
+        <text x={size / 2} y={size / 2 + 14} textAnchor="middle" fontSize={Math.min(10, (size - 4) / (label.length * 0.72))} fill="var(--text-3)" letterSpacing={label.length > 14 ? 0.3 : 1.2}>
           {label}
         </text>
       )}

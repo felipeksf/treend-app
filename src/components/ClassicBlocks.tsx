@@ -52,8 +52,8 @@ function Block({ label, r, onClick }: { label: string; r: Reading | null; onClic
       <div className="cb-mid">
         <Gauge value={x} color={g.color} size={120} label={g.summary.toUpperCase()} />
         <div className="cb-stats">
-          <div><b>{vol.toFixed(1)}%</b><i>Volatilidade</i></div>
-          <div><b style={{ color: mom >= 0 ? 'var(--up)' : 'var(--down)' }}>{mom >= 0 ? '+' : ''}{mom.toFixed(1)}</b><i>Momentum</i></div>
+          <div><b>{vol.toFixed(1)}%</b><i title="Volatilidade">Volat.</i></div>
+          <div><b style={{ color: mom >= 0 ? 'var(--up)' : 'var(--down)' }}>{mom >= 0 ? '+' : ''}{mom.toFixed(1)}</b><i title="Momentum">Mom.</i></div>
           <div><b>{Math.round(x)}/100</b><i>Score</i></div>
         </div>
       </div>

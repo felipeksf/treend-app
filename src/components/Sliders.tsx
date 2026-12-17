@@ -3,7 +3,7 @@ import { ORDER, useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
 import { useQuery } from '@tanstack/react-query'
 import { priceDigits, scanClass, type ClassKey } from '../lib/classes'
-import { useCoffee, useSteel } from '../lib/coffeeMode'
+import { useCoffee, useSteel, useUsdt } from '../lib/coffeeMode'
 
 /* The two dashboard sliders from the classic app: live quotes and brands. */
 
@@ -119,9 +119,45 @@ export function AssetSlider({ k }: { k: ClassKey }) {
 }
 
 /** The two top sliders: currencies on top, the screen's assets below (brands when the screen has no asset type). */
+/** Modo USDT: cotação em reais das stablecoins do mercado. */
+const STABLES: [string, string][] = [
+  ['tether', 'USDT'], ['usd-coin', 'USDC'], ['ethena-usde', 'USDe'], ['dai', 'DAI'], ['usds', 'USDS'], ['first-digital-usd', 'FDUSD'],
+  ['paypal-usd', 'PYUSD'], ['true-usd', 'TUSD'], ['frax', 'FRAX'], ['paxos-standard', 'USDP'], ['gemini-dollar', 'GUSD'], ['liquity-usd', 'LUSD'],
+  ['usdd', 'USDD'], ['ripple-usd', 'RLUSD'], ['global-dollar', 'USDG'], ['falcon-finance', 'USDf'], ['euro-coin', 'EURC'], ['stasis-eurs', 'EURS'],
+  ['brz', 'BRZ'], ['tether-gold', 'XAUt'], ['pax-gold', 'PAXG'],
+]
+export function StablecoinSlider() {
+  const { data } = useQuery({
+    queryKey: ['stablecoins'], staleTime: 60_000, refetchInterval: 2 * 60_000,
+    queryFn: async () => {
+      const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${STABLES.map(([id]) => id).join(',')}&vs_currencies=brl&include_24hr_change=true`)
+      return (await r.json()) as Record<string, { brl?: number; brl_24h_change?: number }>
+    },
+  })
+  const list = STABLES.filter(([id]) => data?.[id]?.brl != null)
+  if (!list.length) return <div className="slider" />
+  const row = list.map(([id, code]) => {
+    const p = data![id].brl!, d = data![id].brl_24h_change ?? 0
+    return (
+      <span className="slide" key={id}>
+        <span className="slide-name">{code}</span>
+        <b className="mono">R$ {num(p, p < 1 ? 4 : 2)}</b>
+        <span className={`mono slide-d ${d > 0 ? 'up' : d < 0 ? 'down' : 'faint'}`}>{d >= 0 ? '+' : ''}{num(d, 2)}%</span>
+      </span>
+    )
+  })
+  return (
+    <div className="slider slow" aria-label="Cotações das stablecoins">
+      <div className="slider-track">{row}{row.map((r, i) => <span key={i} style={{ display: 'contents' }}>{r}</span>)}</div>
+    </div>
+  )
+}
+
 export function TopSliders({ k }: { k?: ClassKey | null }) {
   const [coffee] = useCoffee()
   const [steel] = useSteel()
+  const [usdt] = useUsdt()
+  if (usdt) return <div className="sliders"><QuotesSlider /><StablecoinSlider /></div>
   const cls = coffee || steel ? 'commod' : k && k !== 'fx' ? k : null
   return <div className="sliders"><QuotesSlider />{cls ? <AssetSlider key={cls} k={cls} /> : <BrandsSlider />}</div>
 }
