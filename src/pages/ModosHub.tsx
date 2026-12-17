@@ -1,4 +1,5 @@
-import { Check, Power, Star } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { Check, Power, Search, Star } from 'lucide-react'
 import { useFavModes } from '../lib/favModes'
 import { PageHeader } from '../components/ui'
 import { useModeSwitch } from '../components/ModesMenu'
@@ -7,7 +8,56 @@ import { CURRENCY_MODES, LEGACY_MODES, MARKET_CATEGORIES, MARKET_MODES } from '.
 /* Tela Modos: um card colorido por mercado (PDF "Commodities impactadas pelo câmbio"), por categoria.
  * Clicar liga o modo na plataforma inteira: cores, menu, sliders, buscas, mapa, bolhas, notícias. */
 
-type Card = { key: string; label: string; short: string; emoji: string; c1: string; c2: string; desc: string; count?: number }
+type Card = { key: string; label: string; short: string; emoji: string; c1: string; c2: string; desc: string; count?: number; cat?: string; terms?: string }
+
+const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const CAT_LABEL = Object.fromEntries(MARKET_CATEGORIES.map((c) => [c.key, c.label]))
+/** Todos os modos para a busca: nome, descrição, categoria e os ativos de cada mercado. */
+const SEARCH_CARDS: Card[] = [
+  ...MARKET_MODES.map((m) => ({ ...m, cat: CAT_LABEL[m.category], terms: [m.examples.join(' '), m.items.map((i) => `${i[2]} ${i[3] ?? ''} ${i[0].split(':')[1]}`).join(' ')].join(' ') })),
+  ...LEGACY_MODES.map((m) => ({ ...m, cat: CAT_LABEL[m.category], terms: m.key === 'cafe' ? 'arabica robusta conilon kc' : 'minerio siderurgia gerdau' })),
+  ...CURRENCY_MODES.map((m) => ({ ...m, cat: 'Moedas', terms: m.key === 'usdt' ? 'stablecoin tether cripto' : 'dolar euro moeda' })),
+]
+
+/** Busca da tela Modos: digita a commodity, escolhe no dropdown (com a cor do bloco) e cai no painel de scores. */
+function ModeSearch({ open }: { open: (key: string) => void }) {
+  const [q, setQ] = useState('')
+  const [hi, setHi] = useState(0)
+  const [focus, setFocus] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  const res = useMemo(() => {
+    const t = norm(q.trim())
+    if (!t) return []
+    const rank = (c: Card) => { const n = norm(`${c.short} ${c.label}`); return n.startsWith(t) || norm(c.short).startsWith(t) ? 0 : n.includes(t) ? 1 : norm(`${c.desc} ${c.cat ?? ''}`).includes(t) ? 2 : norm(c.terms ?? '').includes(t) ? 3 : 9 }
+    return SEARCH_CARDS.map((c) => [c, rank(c)] as const).filter(([, r]) => r < 9).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([c]) => c)
+  }, [q])
+  const go = (c: Card) => { setQ(''); setFocus(false); open(c.key) }
+  return (
+    <div className="mk-search" ref={box} onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setFocus(false) }}>
+      <Search size={18} className="mk-search-ic" />
+      <input value={q} placeholder="Busque uma commodity: soja, ouro, frango, lítio, ureia…" aria-label="Buscar modo" onFocus={() => setFocus(true)}
+        onChange={(e) => { setQ(e.target.value); setHi(0); setFocus(true) }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); setHi((h) => Math.min(h + 1, res.length - 1)) }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((h) => Math.max(h - 1, 0)) }
+          else if (e.key === 'Enter' && res[hi]) go(res[hi])
+          else if (e.key === 'Escape') setFocus(false)
+        }} />
+      {focus && q.trim() && (
+        <div className="mk-drop" role="listbox">
+          {!res.length && <div className="mk-drop-empty small muted">Nenhum modo encontrado para “{q}”.</div>}
+          {res.map((c, i) => (
+            <button key={c.key} type="button" role="option" aria-selected={i === hi} className={`mk-opt ${i === hi ? 'hi' : ''}`} onMouseEnter={() => setHi(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => go(c)}>
+              <span className="mk-swatch" style={{ background: `linear-gradient(145deg, ${c.c1}, ${c.c2})` }}>{c.emoji}</span>
+              <span className="mk-opt-t"><b>{c.short}</b><span>{c.desc}</span></span>
+              <span className="mk-opt-cat" style={{ color: c.c2, borderColor: c.c2 }}>{c.cat}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 /** Todos os modos (setores, mercados e moedas), para montar a seção de favoritos. */
 export const ALL_CARDS: Card[] = [...LEGACY_MODES, ...MARKET_MODES.map((m) => ({ ...m, count: new Set(m.items.map((i) => i[0])).size })), ...CURRENCY_MODES]
@@ -31,6 +81,7 @@ export default function ModosHub() {
   return (
     <div className="page">
       <PageHeader title="Modos da" accent="plataforma." sub="Escolha o mercado em que você atua. A Treend muda as cores, o menu, os sliders, a busca, o mapa, as bolhas e as notícias para mostrar só os ativos que mexem com aquele mercado. Um modo por vez; clique de novo para desligar." />
+      <ModeSearch open={(k) => toggle(k, true)} />
       {favs.length > 0 && (
         <section className="mk-sec">
           <div className="mk-sec-h"><h2>Favoritos</h2><span className="small muted">Seus modos prediletos, também no menu Modos do Sidecar.</span></div>
