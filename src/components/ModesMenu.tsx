@@ -6,6 +6,7 @@ import { useCoffee, useMarket, useSteel, useUsdt } from '../lib/coffeeMode'
 import { useFxMode } from '../lib/fxMode'
 import { resetUniverse } from '../lib/market'
 import { marketByKey } from '../lib/marketModesData'
+import { useFavModes } from '../lib/favModes'
 
 type Mode = { key: string; label: string; desc: string; icon: LucideIcon; on: boolean; set: (on: boolean) => void; home: string; sector?: boolean }
 
@@ -45,14 +46,17 @@ export default function ModesMenu() {
   const { active: activeKey, toggle } = useModeSwitch()
   const box = useRef<HTMLDivElement>(null)
   const mk = marketByKey(activeKey)
+  const { favs } = useFavModes()
 
   const modes: Mode[] = [
-    { key: 'cafe', label: 'Modo café', desc: 'Contratos, saca e câmbio do café', icon: Coffee, on: activeKey === 'cafe', set: () => {}, home: '/cafe', sector: true },
-    { key: 'aco', label: 'Modo aço', desc: 'Minério, aço, metais e siderúrgicas', icon: Factory, on: activeKey === 'aco', set: () => {}, home: '/aco', sector: true },
+    // fixos no Sidecar: só câmbio e USDT; café, aço e os demais ficam na tela Modos (e aparecem aqui se ligados ou favoritos)
+    ...(['cafe', 'aco'] as const).filter((k) => activeKey === k || favs.includes(k)).map((k) => (k === 'cafe'
+      ? { key: 'cafe', label: 'Modo café', desc: 'Contratos, saca e câmbio do café', icon: Coffee, on: activeKey === 'cafe', set: () => {}, home: '/cafe', sector: true }
+      : { key: 'aco', label: 'Modo aço', desc: 'Minério, aço, metais e siderúrgicas', icon: Factory, on: activeKey === 'aco', set: () => {}, home: '/aco', sector: true })),
     { key: 'cambio', label: 'Modo câmbio', desc: 'A plataforma inteira só com moedas', icon: Banknote, on: activeKey === 'cambio', set: () => {}, home: '/mercado' },
     { key: 'usdt', label: 'Modo USDT', desc: 'Para quem converte reais em USDT', icon: CircleDollarSign, on: activeKey === 'usdt', set: () => {}, home: '/usdt' },
     // o modo de mercado ligado aparece aqui para poder ser desligado; a lista completa fica na tela Modos
-    ...(mk ? [{ key: mk.key, label: mk.label, desc: mk.desc, icon: Shapes, on: true, set: () => {}, home: `/modo/${mk.key}`, sector: true }] : []),
+    ...[...new Set([...(mk ? [mk.key] : []), ...favs])].map((k) => marketByKey(k)).filter((m): m is NonNullable<typeof m> => !!m).map((m) => ({ key: m.key, label: m.label, desc: m.desc, icon: Shapes, on: activeKey === m.key, set: () => {}, home: `/modo/${m.key}`, sector: true })),
   ]
   const active = modes.find((m) => m.on)
 
@@ -92,7 +96,7 @@ export default function ModesMenu() {
           ))}
           <Link to="/modos" className="modes-row modes-all" onClick={() => setOpen(false)}>
             <Shapes size={17} />
-            <span className="modes-row-text"><b>Ver todos os modos</b><span>Soja, milho, petróleo, ouro, celulose e mais</span></span>
+            <span className="modes-row-text"><b>Modos</b><span>Café, aço, soja, milho, petróleo, ouro e mais</span></span>
             <ChevronRight size={15} />
           </Link>
         </div>

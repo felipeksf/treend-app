@@ -1,3 +1,4 @@
+import { ArrowLeftRight, Bitcoin, CircleDollarSign } from 'lucide-react'
 import { CLASS_LIST, type ClassKey } from '../lib/classes'
 import { useFxMode } from '../lib/fxMode'
 import type { Asset } from '../lib/market'
@@ -23,9 +24,11 @@ type Alert = { id: string; profile_type: string; currency: string; frequency: st
 
 export default function Radar() {
   const [fxOnly] = useFxMode()
-  const [aclsState, setAcls] = useState<ClassKey>(isSector() ? 'commod' : 'fx')
+  // USDT: opção própria no drop-down (cripto USDT/BRL já escolhido), com Quero comprar / Quero vender.
+  const [usdtSel, setUsdtSel] = useState(() => { try { return localStorage.getItem('treend-v2-usdt-mode') === '1' } catch { return false } })
+  const [aclsState, setAcls] = useState<ClassKey>(usdtSel ? 'crypto' : isSector() ? 'commod' : 'fx')
   const acls: ClassKey = fxOnly ? 'fx' : aclsState
-  const [picked, setPicked] = useState<Asset | null>(null)
+  const [picked, setPicked] = useState<Asset | null>(usdtSel ? USDT_ASSET : null)
   const [aframe, setAframe] = useState('d1')
   const [atarget, setAtarget] = useState(80)
   const [aside, setAside] = useState<'buy' | 'sell'>('buy')
@@ -120,7 +123,7 @@ export default function Radar() {
           <div className="field"><label>Seu objetivo<Hint text="Quero comprar: avisa quando o preço está abaixo da média (bom para comprar, visão do importador). Quero vender: avisa quando o preço está esticado (bom para vender, visão do exportador)." /></label>
             <Seg value={acls === 'fx' ? (BUYERS.includes(form.profile_type) ? 'buy' : 'sell') : aside} onChange={(v) => { setAside(v as 'buy' | 'sell'); if (acls === 'fx') setForm({ ...form, profile_type: v === 'buy' ? 'importador' : 'exportador' }) }} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
           </div>
-          {!fxOnly && <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={acls} onChange={(v) => { setAcls(v as ClassKey); setPicked(null) }} options={CLASS_LIST.filter((c) => !isSector() || c.key === 'commod').map((c) => ({ value: c.key, label: `${c.emoji} ${c.label}` }))} /></div>}
+          {!fxOnly && <div className="field"><label>Classe de ativo<Hint text="Escolha o mercado do alerta. Câmbio usa as zonas de preço por perfil; as demais classes acompanham o índice Treend do ativo no tempo gráfico escolhido." /></label><Select value={usdtSel ? 'usdt' : acls} onChange={(v) => { if (v === 'usdt') { setUsdtSel(true); setAcls('crypto'); setPicked(USDT_ASSET) } else { setUsdtSel(false); setAcls(v as ClassKey); setPicked(null) } }} options={[...CLASS_LIST.filter((c) => !isSector() || c.key === 'commod').map((c) => ({ value: c.key, label: classOpt(c.key, c.emoji, c.label) })), ...(isSector() ? [] : [{ value: 'usdt', label: <span className="row gap-8"><CircleDollarSign size={16} color="#26a17b" /> USDT (dólar digital)</span> }])]} /></div>}
           {acls === 'fx' ? (<>
           <div className="field"><label>Perfil<Hint text={HELP.profile} /></label><Select value={form.profile_type} onChange={(v) => setForm({ ...form, profile_type: v })} options={PROFILES.filter((p) => BUYERS.includes(p.key) === (acls === 'fx' ? BUYERS.includes(form.profile_type) : aside === 'buy')).map((p) => ({ value: p.key, label: p.label }))} /></div>
           <div className="field"><label>Moeda</label><Seg value={form.currency} onChange={(v) => setForm({ ...form, currency: v })} options={CURRENCIES.map((c) => ({ value: c, label: c }))} /></div>
@@ -142,6 +145,7 @@ export default function Radar() {
             </div>
             <div className="field"><label>Tempo gráfico<Hint text="O radar acompanha o índice Treend no tempo gráfico escolhido." /></label><Seg value={aframe} onChange={setAframe} options={ALERT_FRAMES.map((x) => ({ value: x.key, label: x.label }))} /></div>
             <div className="field">
+              {usdtSel && <span className="tiny faint">{aside === 'buy' ? 'Quero comprar USDT: avisa quando o USDT estiver abaixo da média (bom para converter reais em USDT).' : 'Quero vender USDT: avisa quando o USDT estiver esticado (bom para converter USDT em reais).'}</span>}
               <div className="row between"><label>{aside === 'buy' ? 'Avise quando o índice de compra chegar a' : 'Avise quando o índice de venda chegar a'}</label><b className="mono" style={{ fontSize: 18 }}>{atarget}</b></div>
               <input type="range" min={50} max={100} step={5} value={atarget} onChange={(e) => setAtarget(+e.target.value)} />
               <div className="row between tiny faint"><span>50 · interessante</span><span>100 · máxima</span></div>
@@ -152,7 +156,7 @@ export default function Radar() {
                 if (!picked) return
                 if ('Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission() } catch { /* ignore */ } }
                 addAlert({ symbol: picked.symbol, ticker: picked.ticker, name: picked.name, logo: picked.logo, cls: acls, frame: aframe, target: aside === 'sell' ? -atarget : atarget, notify: true })
-                toast('Radar criado — avisaremos quando a meta for atingida'); setOpen(false); setPicked(null)
+                toast('Radar criado — avisaremos quando a meta for atingida'); setOpen(false); setPicked(usdtSel ? USDT_ASSET : null)
               }}>Criar alerta</button>
             </div>
           </>)}
@@ -161,6 +165,12 @@ export default function Radar() {
     </div>
   )
 }
+
+/** Ícone de cada classe no drop-down: câmbio com ícone de câmbio, cripto com o Bitcoin dourado. */
+const classOpt = (k: string, emoji: string, label: string) => (
+  <span className="row gap-8">{k === 'fx' ? <ArrowLeftRight size={16} color="#2453e0" /> : k === 'crypto' ? <Bitcoin size={16} color="#f7931a" /> : <span>{emoji}</span>} {label}</span>
+)
+const USDT_ASSET: Asset = { symbol: 'BINANCE:USDTBRL', ticker: 'USDT/BRL', name: 'Tether (USDT) em reais', logo: null, sub: 'Cripto', currency: 'BRL' }
 
 function AssetRadars() {
   const list = useAssetAlerts()

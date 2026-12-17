@@ -2605,3 +2605,10 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 .mode-pill[data-mode='cafe'] { background: rgba(122, 74, 40, 0.12); color: #7a4a28; }
 .mode-pill[data-mode='aco'] { background: rgba(75, 83, 93, 0.12); color: #4b535d; }
 .mode-pill[data-mode='cambio'] { background: rgba(36, 83, 224, 0.12); color: #2453e0; }
+/* Tela Modos: estrelinha de favorito em cada card */
+.mk-card { position: relative; }
+.mk-star { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(0, 0, 0, 0.22); color: rgba(255, 255, 255, 0.85); cursor: pointer; transition: transform .15s; }
+.mk-star:hover { transform: scale(1.1); }
+.mk-star.on { color: #ffd34d; background: rgba(0, 0, 0, 0.35); }
+.mk-star.on svg { fill: #ffd34d; }
+.mk-card .mk-state { right: 52px; }
