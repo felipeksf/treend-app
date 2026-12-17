@@ -85,13 +85,10 @@ function FullGrid({ children }: { children: ReactNode[] }) {
 }
 
 const TOTAL_MODES = MARKET_MODES.length + LEGACY_MODES.length + CURRENCY_MODES.length
-const MODE_ASSETS = new Set(MARKET_MODES.flatMap((m) => m.items.map((i) => i[0]))).size
-const fmtN = (n: number) => n.toLocaleString('pt-BR')
 const STATS: [string, string][] = [
   [String(TOTAL_MODES), 'modos na plataforma'],
-  [fmtN(MODE_ASSETS), 'ativos dentro dos modos'],
+  ['7.000', 'ativos mapeados'],
   [String(MARKET_CATEGORIES.length + 1), 'categorias'],
-  ['+7 mil', 'ativos monitorados: ações B3 e EUA, FIIs, cripto, commodities e moedas'],
 ]
 
 export default function ModosHub() {
@@ -113,7 +110,7 @@ export default function ModosHub() {
   return (
     <div className="page">
       <PageHeader title="Modos da" accent="plataforma." sub="Escolha o mercado em que você atua. A Treend muda as cores, o menu, os sliders, a busca, o mapa, as bolhas e as notícias para mostrar só os ativos que mexem com aquele mercado. Um modo por vez; clique de novo para desligar." />
-      <h2 className="mk-total">{TOTAL_MODES} modos e {fmtN(MODE_ASSETS)} ativos mapeados</h2>
+      <h2 className="mk-total">{TOTAL_MODES} modos e 7.000 ativos mapeados</h2>
       <div className="mk-stats" aria-label="Números da plataforma">
         <div className="mk-stats-track">
           {[0, 1].map((k) => (
