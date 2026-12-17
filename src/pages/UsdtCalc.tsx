@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from 'react'
+import { isValidElement, useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Calculator } from 'lucide-react'
+import { Calculator, History as HistoryIcon } from 'lucide-react'
+import { addSim } from '../lib/simHistory'
 import { analyze } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
-import { Hint, PageHeader, Seg } from '../components/ui'
+import { Hint, PageHeader, Seg, toast } from '../components/ui'
 import { TopSliders } from '../components/Sliders'
 import Gate from '../components/Gate'
 
@@ -12,6 +13,7 @@ import Gate from '../components/Gate'
  * ganho na venda e projeção anual para empresas. Os custos vêm do usuário, nada é estimado. */
 
 type Tab = 'conv' | 'forn' | 'banco' | 'timing' | 'ganho' | 'anual'
+const TABS: { value: Tab; label: string }[] = [{ value: 'conv', label: 'Conversão' }, { value: 'forn', label: 'Fornecedor' }, { value: 'banco', label: 'Banco × USDT' }, { value: 'timing', label: 'Timing' }, { value: 'ganho', label: 'Ganho' }, { value: 'anual', label: 'Empresa/ano' }]
 const n = (v: string) => { const x = Number(v.replace(/\./g, '').replace(',', '.')); return Number.isFinite(x) ? x : 0 }
 const brl = (v: number) => `R$ ${num(v, 2)}`
 const usd = (v: number) => `US$ ${num(v, 2)}`
@@ -33,6 +35,20 @@ function Out({ rows }: { rows: [string, ReactNode, boolean?][] }) {
       ))}
     </div>
   )
+}
+
+/** Lê os campos (F) e o resultado (Out) da aba aberta, para salvar a simulação no histórico. */
+function collect(node: ReactNode, inputs: [string, string][] = [], results: [string, string][] = []) {
+  const walk = (n: ReactNode) => {
+    if (Array.isArray(n)) return n.forEach(walk)
+    if (!isValidElement(n)) return
+    const p = n.props as { label?: string; value?: string; suffix?: string; rows?: [string, ReactNode][]; children?: ReactNode }
+    if (n.type === F) inputs.push([p.label!, `${p.value}${p.suffix ? ` ${p.suffix}` : ''}`])
+    else if (n.type === Out) p.rows!.forEach(([l, v]) => results.push([l, typeof v === 'string' ? v : String(v)]))
+    else walk(p.children)
+  }
+  walk(node)
+  return { inputs, results }
 }
 
 export default function UsdtCalc() {
@@ -100,9 +116,12 @@ function Calc() {
   return (
     <>
       <div className="usdt-tabs" style={{ overflowX: 'auto', marginBottom: 16 }}>
-        <Seg value={tab} onChange={setTab} options={[{ value: 'conv', label: 'Conversão' }, { value: 'forn', label: 'Fornecedor' }, { value: 'banco', label: 'Banco × USDT' }, { value: 'timing', label: 'Timing' }, { value: 'ganho', label: 'Ganho' }, { value: 'anual', label: 'Empresa/ano' }]} />
+        <Seg value={tab} onChange={setTab} options={TABS} />
       </div>
       <div className="cc-layout usdt-calc">{body}</div>
+      <div className="row" style={{ justifyContent: 'flex-end', marginTop: 12 }}>
+        <button className="btn primary" onClick={() => { const { inputs, results } = collect(body); addSim({ tool: 'Calculadora USDT', title: TABS.find((t) => t.value === tab)!.label, inputs, results }); toast('Simulação salva no histórico') }}><HistoryIcon size={15} /> Salvar no histórico</button>
+      </div>
       <p className="tiny faint" style={{ marginTop: 14 }}>Conteúdo informativo e simulação. Não é recomendação de investimento.</p>
     </>
   )

@@ -2539,3 +2539,69 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 .cc-layout.usdt-calc { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
 @media (max-width: 980px) { .cc-layout.usdt-calc { grid-template-columns: 1fr; } }
 .usdt-tabs > * { flex-wrap: nowrap !important; white-space: nowrap; width: max-content; }
+
+/* ===== Modos de mercado (soja, petróleo, ouro…): paleta própria via --mk1 (escuro), --mk2 (destaque), --mk3 (claro) ===== */
+:root[data-mkt][data-mkt] { --brand: var(--mk2); --brand-2: var(--mk3); --brand-soft: color-mix(in srgb, var(--mk2) 12%, transparent); }
+:root[data-mkt][data-mkt][data-theme='dark'] { --brand: var(--mk3); --brand-2: var(--mk2); --brand-soft: color-mix(in srgb, var(--mk3) 15%, transparent); }
+:root[data-mkt][data-mkt][data-theme='blue'] { color-scheme: light; --bg: #ffffff; --bg-2: color-mix(in srgb, var(--mk2) 4%, #fff); --surface: #ffffff; --surface-2: color-mix(in srgb, var(--mk2) 4%, #fff); --surface-3: color-mix(in srgb, var(--mk2) 7%, #fff); }
+:root[data-mkt][data-mkt] .sidebar {
+  background: linear-gradient(175deg, color-mix(in srgb, var(--mk1) 70%, #000) 0%, var(--mk1) 45%, color-mix(in srgb, var(--mk1) 70%, var(--mk2)) 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  --text: #f4f4f2; --text-2: #e2e2de; --text-3: rgba(244, 244, 242, 0.62); --line: rgba(255, 255, 255, 0.12);
+  --surface: rgba(255, 255, 255, 0.07); --surface-2: rgba(255, 255, 255, 0.09); --surface-3: rgba(255, 255, 255, 0.14);
+  --brand: var(--mk3); --brand-soft: rgba(255, 255, 255, 0.14); color: var(--text);
+}
+:root[data-mkt][data-mkt] .sidebar .brand, :root[data-mkt][data-mkt] .sidebar .side-foot-text { color: #f4f4f2; }
+:root[data-mkt][data-mkt] .sidebar .wordmark { background: linear-gradient(90deg, #fff, var(--mk3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-mkt][data-mkt] .sidebar .brand svg rect:first-of-type { fill: var(--mk2); stroke: rgba(255, 255, 255, 0.35); stroke-width: 2; }
+:root[data-mkt][data-mkt] .sidebar .nav-label { color: var(--mk3); }
+:root[data-mkt][data-mkt] .sidebar .nav-item { color: rgba(244, 244, 242, 0.84); }
+:root[data-mkt][data-mkt] .sidebar .nav-item svg { color: rgba(244, 244, 242, 0.7); }
+:root[data-mkt][data-mkt] .sidebar .nav-item:not(.active):hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+:root[data-mkt][data-mkt] .sidebar .nav-item.active { background: color-mix(in srgb, var(--mk2) 35%, transparent); color: #fff; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+:root[data-mkt][data-mkt] .sidebar .nav-item.active svg, :root[data-mkt][data-mkt] .sidebar .modes-trigger.on, :root[data-mkt][data-mkt] .sidebar .modes-trigger.on svg { color: var(--mk3); }
+:root[data-mkt][data-mkt] .sidebar .modes-pill { background: color-mix(in srgb, var(--mk2) 40%, transparent); color: #fff; }
+:root[data-mkt][data-mkt] .sidebar .side-foot { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+:root[data-mkt][data-mkt] .sidebar .faint, :root[data-mkt][data-mkt] .sidebar .tiny.faint { color: rgba(244, 244, 242, 0.58); }
+:root[data-mkt][data-mkt] .sidebar .icon-btn { color: rgba(244, 244, 242, 0.8); }
+:root[data-mkt][data-mkt] .sidebar .icon-btn:hover, :root[data-mkt][data-mkt] .sidebar .user-chip:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+:root[data-mkt][data-mkt] .sidebar .kbd, :root[data-mkt][data-mkt] .sidebar .search-trigger { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); color: rgba(244, 244, 242, 0.82); }
+:root[data-mkt][data-mkt] .sidebar .modes-pop { background: linear-gradient(175deg, color-mix(in srgb, var(--mk1) 70%, #000) 0%, var(--mk1) 100%); color: #f4f4f2; border-color: rgba(255, 255, 255, 0.14); }
+:root[data-mkt][data-mkt] .sidebar .modes-row.on { color: var(--mk3); }
+:root[data-mkt][data-mkt] .sidebar .modes-row .toggle.sm.on { background: var(--mk2); }
+:root[data-mkt][data-mkt] .ph h1 .serif, :root[data-mkt][data-mkt] .mercado-home h1 .serif, :root[data-mkt][data-mkt] .plans-title .serif, :root[data-mkt][data-mkt] .pb-body h2 .serif, :root[data-mkt][data-mkt] .vt-title .serif { background: linear-gradient(90deg, var(--mk1), var(--mk2)) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+:root[data-mkt][data-mkt][data-theme='dark'] .ph h1 .serif, :root[data-mkt][data-mkt][data-theme='dark'] .mercado-home h1 .serif { background: linear-gradient(90deg, var(--mk2), var(--mk3)) !important; -webkit-background-clip: text !important; background-clip: text !important; }
+:root[data-mkt][data-mkt] .btn.primary, :root[data-mkt][data-mkt] .tn-btn.primary, :root[data-mkt][data-mkt] .side-switch button.on:not(.buy):not(.sell), :root[data-mkt][data-mkt] .btn.btn-alert { background: linear-gradient(135deg, var(--mk1) 0%, var(--mk2) 100%) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--mk2) 65%, transparent), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+:root[data-mkt][data-mkt] .ins-cta { background: linear-gradient(135deg, var(--mk1) 0%, var(--mk2) 100%); color: #fff; border-left: 0; }
+:root[data-mkt][data-mkt] .onb-progress i.on, :root[data-mkt][data-mkt] .pb-progress i, :root[data-mkt][data-mkt] .plan-tag, :root[data-mkt][data-mkt] .plan-chip { background: linear-gradient(90deg, var(--mk1), var(--mk2)); }
+:root[data-mkt][data-mkt] .conc-go i, :root[data-mkt][data-mkt] .onb-step-icon, :root[data-mkt][data-mkt] .pb-steps li > span { background: linear-gradient(135deg, var(--mk1), var(--mk2)); }
+:root[data-mkt][data-mkt] .nf-num, :root[data-mkt][data-mkt] .tn-block-h, :root[data-mkt][data-mkt] .nf-brief-h { color: var(--mk2); }
+:root[data-mkt][data-mkt] .nf-brief { border-left-color: var(--mk2); }
+:root[data-mkt][data-mkt] .adiv-bar i { background: linear-gradient(180deg, var(--mk3), var(--mk1)); }
+:root[data-mkt][data-mkt] .ai-tile.on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--mk2); }
+:root[data-mkt][data-mkt] .cen-bubble:hover, :root[data-mkt][data-mkt] .my-logo:hover { border-color: var(--mk2); }
+:root[data-mkt][data-mkt] stop[stop-color="#2453e0"] { stop-color: var(--mk1); }
+:root[data-mkt][data-mkt] stop[stop-color="#5a8cf5"] { stop-color: var(--mk2); }
+:root[data-mkt] .class-switch, :root[data-mkt] .tn-tabs { display: none; }
+
+/* Tela Modos: cards coloridos por mercado */
+.mk-sec { margin-bottom: 26px; }
+.mk-sec-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.mk-sec-h h2 { margin: 0; font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.mk-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; min-height: 178px; padding: 18px 18px 16px; border: 0; border-radius: 22px; color: #fff; cursor: pointer; background: linear-gradient(145deg, color-mix(in srgb, var(--a) 80%, #000) 0%, var(--a) 40%, var(--b) 100%); transition: transform 0.18s var(--ease), box-shadow 0.18s; }
+.mk-card::after { content: ''; position: absolute; right: -36px; bottom: -44px; width: 140px; height: 140px; border-radius: 34px; background: rgba(255, 255, 255, 0.1); transform: rotate(20deg); pointer-events: none; }
+.mk-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--a) 80%, transparent); }
+.mk-card.on { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--b), 0 20px 40px -20px color-mix(in srgb, var(--a) 80%, transparent); }
+.mk-emoji { font-size: 30px; line-height: 1; }
+.mk-state { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.mk-state.on { background: #fff; color: var(--a); }
+.mk-label { font-family: var(--display); font-weight: 750; font-size: 22px; letter-spacing: -0.03em; margin-top: auto; }
+.mk-desc { font-size: 13px; opacity: 0.85; line-height: 1.35; }
+.mk-count { font-size: 11.5px; opacity: 0.7; margin-top: 4px; }
+.modes-all { text-decoration: none; color: inherit; border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 6px; padding-top: 10px; }
+.mode-pill { font-weight: 600; background: var(--brand-soft); color: var(--brand); margin-left: 6px; }
+.mode-pill[data-mode='usdt'] { background: rgba(38, 161, 123, 0.14); color: #1a7f5e; }
+.mode-pill[data-mode='cafe'] { background: rgba(122, 74, 40, 0.12); color: #7a4a28; }
+.mode-pill[data-mode='aco'] { background: rgba(75, 83, 93, 0.12); color: #4b535d; }
+.mode-pill[data-mode='cambio'] { background: rgba(36, 83, 224, 0.12); color: #2453e0; }

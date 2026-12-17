@@ -7,6 +7,7 @@ import { CLASSES, type ClassKey } from '../lib/classes'
 import { FRAMES, zoneOf } from '../lib/market'
 import { Delta, Empty } from '../components/ui'
 import { dateBR, num } from '../lib/format'
+import { modeLabel } from '../lib/simHistory'
 
 const d1 = (h: { frames: { key: string; index: number | null }[] }) => h.frames.find((f) => f.key === 'd1')?.index ?? h.frames[0]?.index ?? null
 const Idx = ({ v }: { v: number | null }) => <b className="mono" style={{ color: zoneOf(v).c }}>{v == null ? '—' : Math.round(v)}</b>
@@ -67,7 +68,7 @@ export default function AssetHistory({ cls, quiet = false }: { cls: ClassKey; qu
                       {g.map((h) => (
                         <tr key={h.id}>
                           <td className="muted">{dateBR(h.at, true)}</td>
-                          <td>{h.source === 'radar' ? <span className="pill"><BellRing size={11} /> {h.note ?? 'Radar'}</span> : <span className="pill">Análise salva</span>}</td>
+                          <td>{h.source === 'radar' ? <span className="pill"><BellRing size={11} /> {h.note ?? 'Radar'}</span> : <span className="pill">Análise salva</span>}{modeLabel(h.mode) && <span className="pill mode-pill" data-mode={h.mode}>{modeLabel(h.mode)}</span>}</td>
                           <td className="mono" style={{ textAlign: 'right' }}>{h.price != null ? num(h.price, h.price < 10 ? 4 : 2) : '—'}</td>
                           {FRAMES.map((f) => { const x = h.frames.find((y) => y.key === f.key); return <td key={f.key} style={{ textAlign: 'right' }}>{x ? <Idx v={x.index} /> : <span className="faint">·</span>}</td> })}
                           <td style={{ textAlign: 'right' }}><button className="icon-btn" title="Excluir registro" onClick={() => removeHistory(h.id)}><Trash2 size={14} /></button></td>

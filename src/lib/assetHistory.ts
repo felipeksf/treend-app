@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FRAMES, indexFromRsi } from './market'
+import { currentMode } from './simHistory'
 
 /* Per-asset history for every asset class (stocks, US stocks, crypto, commodities, FIIs, FX pairs).
    Entries are snapshots of price + Treend index by timeframe, saved from the analysis screen or
@@ -17,6 +18,8 @@ export type HistEntry = {
   frames: { key: string; index: number | null }[]
   source: 'manual' | 'radar'
   note?: string
+  /** Modo em que o registro foi feito (usdt, cafe, aco, cambio, padrão…). */
+  mode?: string
   at: string
 }
 
@@ -25,7 +28,7 @@ const EVT = 'treend-v2-asset-history'
 
 export const loadHistory = (): HistEntry[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } }
 const save = (h: HistEntry[]) => { try { localStorage.setItem(KEY, JSON.stringify(h.slice(0, 1000))) } catch { /* ignore */ } window.dispatchEvent(new Event(EVT)) }
-export const addHistory = (e: Omit<HistEntry, 'id' | 'at'>) => save([{ ...e, id: crypto.randomUUID(), at: new Date().toISOString() }, ...loadHistory()])
+export const addHistory = (e: Omit<HistEntry, 'id' | 'at'>) => save([{ mode: currentMode(), ...e, id: crypto.randomUUID(), at: new Date().toISOString() }, ...loadHistory()])
 export const removeHistory = (id: string) => save(loadHistory().filter((x) => x.id !== id))
 export const removeAsset = (symbol: string) => save(loadHistory().filter((x) => x.symbol !== symbol))
 

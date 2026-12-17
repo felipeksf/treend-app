@@ -10,6 +10,8 @@ import AssetHistory from './HistoryAssets'
 import { CLASSES, CLASS_LIST, type ClassKey } from '../lib/classes'
 import { useFxMode } from '../lib/fxMode'
 import { useAssetHistory } from '../lib/assetHistory'
+import { modeLabel, removeSim, useSims } from '../lib/simHistory'
+import { Trash2 } from 'lucide-react'
 import { compact, dateBR, money, num } from '../lib/format'
 
 function FxHistory() {
@@ -114,6 +116,34 @@ function FxHistory() {
   )
 }
 
+/** Simulações salvas nas calculadoras, com o modo em que cada uma foi feita. */
+function SimHistory() {
+  const sims = useSims()
+  const modes = [...new Set(sims.map((x) => x.mode))]
+  const [m, setM] = useState('all')
+  if (!sims.length) return null
+  const list = sims.filter((x) => m === 'all' || x.mode === m)
+  return (
+    <section>
+      <div className="row between wrap" style={{ gap: 8, marginBottom: 10 }}>
+        <h3 className="hist-h" style={{ margin: 0 }}>Simulações salvas</h3>
+        {modes.length > 1 && <Seg value={m} onChange={setM} options={[{ value: 'all', label: 'Todos os modos' }, ...modes.map((x) => ({ value: x, label: modeLabel(x)! }))]} />}
+      </div>
+      <div className="grid g-3">
+        {list.map((x) => (
+          <div key={x.id} className="card pad stack gap-8">
+            <div className="row between" style={{ gap: 8 }}><span className="pill mode-pill" data-mode={x.mode}>{modeLabel(x.mode)}</span><button className="icon-btn" title="Remover" onClick={() => removeSim(x.id)}><Trash2 size={14} /></button></div>
+            <b>{x.tool} · {x.title}</b>
+            <div className="tiny faint">{dateBR(x.at, true)}</div>
+            <div className="small stack gap-4">{x.results.map(([l, v]) => <div key={l} className="row between" style={{ gap: 10 }}><span className="muted">{l}</span><b className="mono" style={{ textAlign: 'right' }}>{v}</b></div>)}</div>
+            <details className="tiny"><summary className="faint" style={{ cursor: 'pointer' }}>Dados usados</summary>{x.inputs.map(([l, v]) => <div key={l} className="row between" style={{ gap: 10 }}><span className="muted">{l}</span><span className="mono">{v}</span></div>)}</details>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function History() {
   const { data } = useDecisions()
   const hist = useAssetHistory()
@@ -135,6 +165,7 @@ export default function History() {
             ))}
           </div>
         )}
+        <div style={{ marginBottom: 24 }}><SimHistory /></div>
         {tab === 'all' ? (
           <div className="stack gap-24">
             <div className="grid g-3">
