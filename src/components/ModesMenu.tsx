@@ -49,16 +49,18 @@ export default function ModesMenu() {
   const { favs } = useFavModes()
 
   const modes: Mode[] = [
-    // fixos no Sidecar: só câmbio e USDT; café, aço e os demais ficam na tela Modos (e aparecem aqui se ligados ou favoritos)
-    ...(['cafe', 'aco'] as const).filter((k) => activeKey === k || favs.includes(k)).map((k) => (k === 'cafe'
+    // fixos no Sidecar: só câmbio e USDT; café, aço e os demais ficam na tela Modos (aparecem aqui só quando favoritados)
+    ...(['cafe', 'aco'] as const).filter((k) => favs.includes(k)).map((k) => (k === 'cafe'
       ? { key: 'cafe', label: 'Modo café', desc: 'Contratos, saca e câmbio do café', icon: Coffee, on: activeKey === 'cafe', set: () => {}, home: '/cafe', sector: true }
       : { key: 'aco', label: 'Modo aço', desc: 'Minério, aço, metais e siderúrgicas', icon: Factory, on: activeKey === 'aco', set: () => {}, home: '/aco', sector: true })),
     { key: 'cambio', label: 'Modo câmbio', desc: 'A plataforma inteira só com moedas', icon: Banknote, on: activeKey === 'cambio', set: () => {}, home: '/mercado' },
     { key: 'usdt', label: 'Modo USDT', desc: 'Para quem converte reais em USDT', icon: CircleDollarSign, on: activeKey === 'usdt', set: () => {}, home: '/usdt' },
     // o modo de mercado ligado aparece aqui para poder ser desligado; a lista completa fica na tela Modos
-    ...[...new Set([...(mk ? [mk.key] : []), ...favs])].map((k) => marketByKey(k)).filter((m): m is NonNullable<typeof m> => !!m).map((m) => ({ key: m.key, label: m.label, desc: m.desc, icon: Shapes, on: activeKey === m.key, set: () => {}, home: `/modo/${m.key}`, sector: true })),
+    ...favs.map((k) => marketByKey(k)).filter((m): m is NonNullable<typeof m> => !!m).map((m) => ({ key: m.key, label: m.label, desc: m.desc, icon: Shapes, on: activeKey === m.key, set: () => {}, home: `/modo/${m.key}`, sector: true })),
   ]
-  const active = modes.find((m) => m.on)
+  // o modo ligado aparece no botão Modos mesmo quando não está nos favoritos
+  const active: { label: string; icon: LucideIcon } | undefined = modes.find((m) => m.on)
+    ?? (activeKey === 'cafe' ? { label: 'Modo café', icon: Coffee } : activeKey === 'aco' ? { label: 'Modo aço', icon: Factory } : mk ? { label: mk.label, icon: Shapes } : undefined)
 
   useEffect(() => {
     if (!open) return
