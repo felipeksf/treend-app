@@ -35,7 +35,7 @@ export async function scanItems(items: MarketItem[], label: string, signal?: Abo
     if (scores.length < RSI_COLS.length) return []
     const code = s.split(':')[1].replace('1!', '')
     const change = n(2)
-    const logo = d[0] ?? d[13]
+    const logo = d[0] || d[13]
     return [{
       symbol: s, ticker: g === 'fx' && /^[A-Z]{6}$/.test(code) ? code.replace(/^(...)(...)$/, '$1/$2') : code, name: nm ?? String(d[3] ?? code),
       logo: logo ? `https://s3-symbol-logo.tradingview.com/${logo}.svg` : null,

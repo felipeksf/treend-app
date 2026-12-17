@@ -88,7 +88,7 @@ export async function scanSteel(signal?: AbortSignal): Promise<SteelRow[]> {
     if (scores.length < RSI_COLS.length) return [] // never show an asset with missing windows
     const code = it.s.split(':')[1].replace('1!', '')
     const change = n(2)
-    const logo = d[0] ?? d[13]
+    const logo = d[0] || d[13]
     return [{
       symbol: it.s, ticker: it.g === 'fx' ? code.replace(/^(...)(...)$/, '$1/$2') : code, name: it.name ?? String(d[3] ?? code),
       logo: logo ? `https://s3-symbol-logo.tradingview.com/${logo}.svg` : null,
