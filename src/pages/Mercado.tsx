@@ -7,7 +7,9 @@ import { toast } from '../components/ui'
 import { addHistory } from '../lib/assetHistory'
 import { History as HistoryIcon } from 'lucide-react'
 import { LOCALE } from '../lib/i18n'
-import { isCoffee, isSteel } from '../lib/coffeeMode'
+import { isCoffee, isSteel, marketKey } from '../lib/coffeeMode'
+import { marketByKey } from '../lib/marketModesData'
+const mm = () => marketByKey(marketKey())
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
@@ -128,7 +130,7 @@ export function SearchBox({ onPick, autoFocus, compact, cls, placeholder }: { on
           onChange={(e) => { setQ(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
-          placeholder={placeholder ?? (isCoffee() ? 'Ex.: Arábica, Robusta, Conilon, KC, ICF' : isSteel() ? 'Ex.: Minério, Gerdau, Usiminas, Cobre, Nucor' : cls ? CLASSES[cls].placeholder : 'Ex.: PETR4, Solana, Apple, Dólar, Ouro')}
+          placeholder={placeholder ?? (mm() ? `Ex.: ${mm()!.examples.join(', ')}` : isCoffee() ? 'Ex.: Arábica, Robusta, Conilon, KC, ICF' : isSteel() ? 'Ex.: Minério, Gerdau, Usiminas, Cobre, Nucor' : cls ? CLASSES[cls].placeholder : 'Ex.: PETR4, Solana, Apple, Dólar, Ouro')}
           aria-label="Buscar ativo"
           role="combobox"
           aria-expanded={open}
@@ -156,7 +158,7 @@ const ALL_SUGS = ['PETR4', 'Bitcoin', 'Dólar', 'AAPL', 'Ouro', 'MXRF11']
 
 function SearchHome({ onPick, cls, setCls }: { onPick: (a: Asset) => void; cls: ClassKey | null; setCls: (c: ClassKey | null) => void }) {
   const [fxOnly] = useFxMode()
-  const q = isCoffee() ? 'Qual contrato de café deseja analisar?' : isSteel() ? 'Qual ativo do aço deseja analisar?' : cls ? CLASSES[cls].question : 'O que deseja analisar agora?'
+  const q = mm() ? `Qual ativo de ${mm()!.short.toLowerCase()} deseja analisar?` : isCoffee() ? 'Qual contrato de café deseja analisar?' : isSteel() ? 'Qual ativo do aço deseja analisar?' : cls ? CLASSES[cls].question : 'O que deseja analisar agora?'
   const cut = q.lastIndexOf(' ')
   const run = async (s: string) => {
     const r = await searchAssets(s, undefined, cls ?? undefined)
@@ -174,7 +176,7 @@ function SearchHome({ onPick, cls, setCls }: { onPick: (a: Asset) => void; cls: 
       <SearchBox key={`s-${cls ?? 'all'}`} onPick={onPick} autoFocus cls={cls ?? undefined} />
       <div className="mercado-sugs">
         <span className="tiny faint">Sugestões</span>
-        {(isCoffee() ? ['Arábica', 'Robusta', 'KC', 'RC', 'ICF'] : isSteel() ? ['Minério', 'Gerdau', 'Usiminas', 'Cobre', 'Vale'] : cls ? SUGGESTIONS[cls] : ALL_SUGS).map((s) => <button key={s} className="chip" onClick={() => run(s)}>{s}</button>)}
+        {(mm() ? mm()!.examples : isCoffee() ? ['Arábica', 'Robusta', 'KC', 'RC', 'ICF'] : isSteel() ? ['Minério', 'Gerdau', 'Usiminas', 'Cobre', 'Vale'] : cls ? SUGGESTIONS[cls] : ALL_SUGS).map((s) => <button key={s} className="chip" onClick={() => run(s)}>{s}</button>)}
       </div>
     </div>
   )

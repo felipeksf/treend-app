@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useQuotes, ORDER } from '../lib/rates'
 import { num } from '../lib/format'
 import { useFxMode } from '../lib/fxMode'
-import { useCoffee, useSteel } from '../lib/coffeeMode'
+import { useMarket, useCoffee, useSteel } from '../lib/coffeeMode'
 import { CLASSES, priceDigits, scanClass, type ClassKey, type Row } from '../lib/classes'
 
 /* Faixa de cotações no topo, como no app clássico: muda conforme o tipo de ativo da tela
@@ -16,9 +16,10 @@ function useTickerClass(): ClassKey | null {
   const loc = useLocation()
   const [coffee] = useCoffee()
   const [steel] = useSteel()
+  const [mkt] = useMarket()
   const [fxOnly] = useFxMode()
   if (fxOnly) return null
-  if (coffee || steel) return 'commod'
+  if (coffee || steel || mkt) return 'commod'
   const m = loc.pathname.match(/^\/mercados\/([a-z0-9]+)/)
   const k = (m?.[1] ?? new URLSearchParams(loc.search).get('c') ?? PATH_CLASS[loc.pathname]) as ClassKey | undefined
   return k && k in CLASSES && k !== 'fx' ? k : null
@@ -42,13 +43,14 @@ const pctCell = (p: number | null) => p == null ? null : (
 function AssetTicker({ k }: { k: ClassKey }) {
   const [coffee] = useCoffee()
   const [steel] = useSteel()
+  const [mkt] = useMarket()
   const { data } = useQuery({
-    queryKey: ['ticker', k, coffee, steel],
+    queryKey: ['ticker', k, coffee, steel, mkt],
     queryFn: ({ signal }) => scanClass(k, { limit: 40, signal }),
     staleTime: 60_000, refetchInterval: 2 * 60_000,
   })
   const rows: Row[] = (data ?? []).filter((r) => r.price != null)
-  const list = (coffee || steel ? rows : [...rows].sort((a, b) => (b.value_traded ?? 0) - (a.value_traded ?? 0))).slice(0, 30)
+  const list = (coffee || steel || mkt ? rows : [...rows].sort((a, b) => (b.value_traded ?? 0) - (a.value_traded ?? 0))).slice(0, 30)
   if (!list.length) return null
   return (
     <Track second>

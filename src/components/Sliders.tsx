@@ -3,7 +3,7 @@ import { ORDER, useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
 import { useQuery } from '@tanstack/react-query'
 import { priceDigits, scanClass, type ClassKey } from '../lib/classes'
-import { useCoffee, useSteel, useUsdt } from '../lib/coffeeMode'
+import { useMarket, useCoffee, useSteel, useUsdt } from '../lib/coffeeMode'
 
 /* The two dashboard sliders from the classic app: live quotes and brands. */
 
@@ -99,9 +99,10 @@ export function BrandsSlider() {
 export function AssetSlider({ k }: { k: ClassKey }) {
   const [coffee] = useCoffee()
   const [steel] = useSteel()
-  const { data } = useQuery({ queryKey: ['ticker', k, coffee, steel], queryFn: ({ signal }) => scanClass(k, { limit: 40, signal }), staleTime: 60_000, refetchInterval: 2 * 60_000 })
+  const [mkt] = useMarket()
+  const { data } = useQuery({ queryKey: ['ticker', k, coffee, steel, mkt], queryFn: ({ signal }) => scanClass(k, { limit: 40, signal }), staleTime: 60_000, refetchInterval: 2 * 60_000 })
   const rows = (data ?? []).filter((r) => r.price != null)
-  const list = (coffee || steel ? rows : [...rows].sort((a, b) => (b.value_traded ?? 0) - (a.value_traded ?? 0))).slice(0, 30)
+  const list = (coffee || steel || mkt ? rows : [...rows].sort((a, b) => (b.value_traded ?? 0) - (a.value_traded ?? 0))).slice(0, 30)
   if (!list.length) return <div className="slider" />
   const row = list.map((r) => (
     <span className="slide" key={r.symbol}>
@@ -156,8 +157,9 @@ export function StablecoinSlider() {
 export function TopSliders({ k }: { k?: ClassKey | null }) {
   const [coffee] = useCoffee()
   const [steel] = useSteel()
+  const [mkt] = useMarket()
   const [usdt] = useUsdt()
   if (usdt) return <div className="sliders"><QuotesSlider /><StablecoinSlider /></div>
-  const cls = coffee || steel ? 'commod' : k && k !== 'fx' ? k : null
+  const cls = coffee || steel || mkt ? 'commod' : k && k !== 'fx' ? k : null
   return <div className="sliders"><QuotesSlider />{cls ? <AssetSlider key={cls} k={cls} /> : <BrandsSlider />}</div>
 }

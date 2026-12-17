@@ -3,9 +3,9 @@ import LangPicker from './LangPicker'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, Bell, CornerDownLeft, Menu, Moon, PanelLeft, Search, Sun, LogOut, Coins, ShieldAlert, Banknote } from 'lucide-react'
-import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, STEEL_ALL, STEEL_NAV, USDT_ALL, USDT_NAV, itemDesc, itemLabel } from './nav'
+import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, marketNav, STEEL_ALL, STEEL_NAV, USDT_ALL, USDT_NAV, itemDesc, itemLabel } from './nav'
 import ModesMenu from './ModesMenu'
-import { coffeeRedirect, isCoffee, isSteel, isUsdt, useCoffee, useSteel, useUsdt } from '../lib/coffeeMode'
+import { coffeeRedirect, isCoffee, isSteel, isUsdt, marketKey, useCoffee, useMarket, useSteel, useUsdt } from '../lib/coffeeMode'
 import { TreendLogo, Toaster, toast } from './ui'
 import { ALERT_FRAMES, alertLabel, checkAlerts } from '../lib/assetAlerts'
 import Ticker from './Ticker'
@@ -40,8 +40,9 @@ export default function Shell() {
   const [coffee] = useCoffee()
   const [steel] = useSteel()
   const [usdt] = useUsdt()
-  const groups = coffee ? COFFEE_NAV : steel ? STEEL_NAV : usdt ? USDT_NAV : NAV
-  const redirect = coffee || steel ? coffeeRedirect(loc.pathname, loc.search) : null
+  const [mkt] = useMarket()
+  const groups = mkt ? marketNav(mkt) : coffee ? COFFEE_NAV : steel ? STEEL_NAV : usdt ? USDT_NAV : NAV
+  const redirect = coffee || steel || mkt ? coffeeRedirect(loc.pathname, loc.search) : null
   const [fxOnly, setFxOnly] = useFxMode()
   // Primeiro acesso depois do login: popup explicando o modo câmbio, com a chavinha.
   const [fxIntro, setFxIntro] = useState(() => !fxIntroSeen())
@@ -93,7 +94,7 @@ export default function Shell() {
         return
       }
       if (mod && /^[1-9]$/.test(e.key)) {
-        const item = (isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : isUsdt() ? USDT_ALL : ALL).find((i) => i.kbd === e.key && !(isFxMode() && i.fxHide))
+        const item = (marketKey() ? marketNav(marketKey()!).flatMap((g) => g.items) : isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : isUsdt() ? USDT_ALL : ALL).find((i) => i.kbd === e.key && !(isFxMode() && i.fxHide))
         if (item) {
           e.preventDefault()
           nav(item.to)
@@ -261,7 +262,7 @@ function Palette({ onClose, isAdmin, fxOnly }: { onClose: () => void; isAdmin: b
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase()
-    const screens = (isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : ALL).filter((i) => (!i.adminOnly || isAdmin) && !(fxOnly && i.fxHide))
+    const screens = (marketKey() ? marketNav(marketKey()!).flatMap((g) => g.items) : isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : ALL).filter((i) => (!i.adminOnly || isAdmin) && !(fxOnly && i.fxHide))
       .map((i) => ({ i, label: itemLabel(i, fxOnly), desc: itemDesc(i, fxOnly) }))
       .filter(({ label, desc }) => !s || label.toLowerCase().includes(s) || desc.toLowerCase().includes(s))
       .map(({ i, label, desc }) => ({

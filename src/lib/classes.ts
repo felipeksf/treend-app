@@ -1,7 +1,8 @@
 import { categoryOf } from './sectors'
 import { useQuery } from '@tanstack/react-query'
 import { indexFromRsi } from './market'
-import { isCoffee, isSteel } from './coffeeMode'
+import { isCoffee, isSteel, marketKey } from './coffeeMode'
+import { scanMarket } from './marketScan'
 import { scanSteel } from './steel'
 import { scanCoffee } from './coffee'
 
@@ -46,6 +47,8 @@ export async function scanClass(key: ClassKey, opts: { limit?: number; search?: 
   // Only contracts with intraday data: illiquid ones (NYMEX KT, conilon, far maturities) have no 1–60 min candles.
   // Modo aço: "commodities" means the steel universe (raw materials, metals, steel stocks and FX).
   if (key === 'commod' && isSteel()) return scanSteel(signal)
+  // Modos de mercado (soja, petróleo, ouro…): "commodities" vira o universo daquele mercado.
+  if (key === 'commod' && marketKey()) return scanMarket(marketKey()!, signal)
   if (key === 'commod' && isCoffee()) return (await scanCoffee(signal)).filter((c) => c.scores.length === 5)
   const market = key === 'b3' ? 'brazil' : key === 'us' ? 'america' : key === 'crypto' ? 'crypto' : key === 'commod' ? 'futures' : 'forex'
   const valueCol = key === 'crypto' ? '24h_vol|5' : key === 'commod' ? 'volume' : 'Value.Traded'

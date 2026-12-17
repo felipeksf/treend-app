@@ -13,7 +13,7 @@ import AssetNews from '../components/AssetNews'
 import { useAssetNewsStore } from '../lib/assetNews'
 import { CLASSES, type ClassKey } from '../lib/classes'
 import { clsOf, type Asset } from '../lib/market'
-import { isCoffeeNews, isSteelNews, useCoffee, useSteel } from '../lib/coffeeMode'
+import { isCoffeeNews, isMarketNews, isSteelNews, useCoffee, useMarket, useSteel } from '../lib/coffeeMode'
 import { isFxMode, useFxMode } from '../lib/fxMode'
 
 /* Notícias — editorial, newsletter-style edition of the headlines that move every market. */
@@ -51,6 +51,7 @@ export default function News() {
   const nav = useNavigate()
   const [coffee] = useCoffee()
   const [steel] = useSteel()
+  const [mkt] = useMarket()
   const { data: feed, isLoading } = useNewsFeed()
   const { data: store } = useAssetNewsStore()
   const [fxOnly] = useFxMode()
@@ -91,9 +92,10 @@ export default function News() {
     return out
       .filter((n) => !coffee || isCoffeeNews(n.title, n.cls === 'commod'))
       .filter((n) => !steel || isSteelNews(n.title))
+      .filter((n) => !mkt || isMarketNews(n.title))
       .filter((n) => { const k = keyOf(clean(n.title)); if (seen.has(k)) return false; seen.add(k); return true })
       .sort((a, b) => b.pubDate.localeCompare(a.pubDate))
-  }, [feed, store, coffee, steel])
+  }, [feed, store, coffee, steel, mkt])
 
   const counts = useMemo(() => {
     const m: Record<string, number> = { all: stories.length }

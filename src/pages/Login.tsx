@@ -13,13 +13,14 @@ import { useFxMode } from '../lib/fxMode'
 function useNeutralTheme() {
   useEffect(() => {
     const root = document.documentElement
-    const strip = () => { delete root.dataset.coffee; delete root.dataset.steel }
+    const strip = () => { delete root.dataset.coffee; delete root.dataset.steel; delete root.dataset.mkt }
     strip()
-    const mo = new MutationObserver(() => { if (root.dataset.coffee || root.dataset.steel) strip() })
-    mo.observe(root, { attributes: true, attributeFilter: ['data-coffee', 'data-steel'] })
+    const mo = new MutationObserver(() => { if (root.dataset.coffee || root.dataset.steel || root.dataset.mkt) strip() })
+    mo.observe(root, { attributes: true, attributeFilter: ['data-coffee', 'data-steel', 'data-mkt'] })
     return () => {
       mo.disconnect()
       if (localStorage.getItem('treend-v2-coffee-mode') === 'true' || localStorage.getItem('treend-v2-coffee-mode') === '1') root.dataset.coffee = '1'
+      const mk = localStorage.getItem('treend-v2-market-mode'); if (mk) root.dataset.mkt = mk
       if (localStorage.getItem('treend-v2-steel-mode') === 'true' || localStorage.getItem('treend-v2-steel-mode') === '1') root.dataset.steel = '1'
     }
   }, [])

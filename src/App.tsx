@@ -9,7 +9,7 @@ import { supabase } from './lib/supabase'
 import { ONBOARDED_KEY } from './pages/Onboarding'
 import { useSubscription } from './lib/subscription'
 import { useRoles } from './lib/roles'
-import { isCoffee, isSteel } from './lib/coffeeMode'
+import { isCoffee, isSteel, marketKey } from './lib/coffeeMode'
 
 const Oferta = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Oferta })))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -44,6 +44,8 @@ const Cafe = lazy(() => import('./pages/Cafe'))
 const CafeCalc = lazy(() => import('./pages/CafeCalc'))
 const Aco = lazy(() => import('./pages/Aco'))
 const AcoCalc = lazy(() => import('./pages/AcoCalc'))
+const ModosHub = lazy(() => import('./pages/ModosHub'))
+const MarketBoard = lazy(() => import('./pages/MarketBoard'))
 const Usdt = lazy(() => import('./pages/Usdt'))
 const UsdtCalc = lazy(() => import('./pages/UsdtCalc'))
 const Fiis = lazy(() => import('./pages/Fiis'))
@@ -77,7 +79,7 @@ function Guard({ children }: { children: ReactNode }) {
 }
 
 /** Landing screen: the coffee board in Modo café. */
-const Home = () => <Navigate to={isCoffee() ? '/cafe' : isSteel() ? '/aco' : '/mercado'} replace />
+const Home = () => <Navigate to={marketKey() ? `/modo/${marketKey()}` : isCoffee() ? '/cafe' : isSteel() ? '/aco' : '/mercado'} replace />
 const Fallback = () => <div className="page" />
 
 export default function App() {
@@ -103,7 +105,7 @@ export default function App() {
             ['/visao-geral', Dashboard], ['/concierge', Concierge], ['/projecoes', Projections], ['/mapa', Heatmap], ['/radar', RadarPage],
             ['/calculadora', CalculatorPage], ['/simulador', Simulator], ['/historico', HistoryPage], ['/noticias', News],
             ['/reports', Reports], ['/agenda', Agenda], ['/academy', Academy], ...(SHOW_VIDEO_TUTORIALS ? [['/tutoriais', Tutorials] as const] : []), ['/suporte', Support],
-            ['/cmp', Cmp], ['/chat', Chat], ['/stocks-invest', StocksInvest], ['/admin/*', Admin], ['/mcp', Mcp], ['/acoes-b3', StocksB3], ['/mercado', Mercado], ['/meus-ativos', MeusAtivos], ['/cenarios', Cenarios], ['/mercados', Modos], ['/mercados/:cls', Modos], ['/cripto', Cripto], ['/mapa-cambio', Cambio], ['/commodities', Commodities], ['/cafe', Cafe], ['/cafe-calculadora', CafeCalc], ['/aco', Aco], ['/aco-calculadora', AcoCalc], ['/usdt', Usdt], ['/usdt-calculadora', UsdtCalc], ['/fiis', Fiis], ['/conta', Conta], ['/modo-cambio', ModoCambio],
+            ['/cmp', Cmp], ['/chat', Chat], ['/stocks-invest', StocksInvest], ['/admin/*', Admin], ['/mcp', Mcp], ['/acoes-b3', StocksB3], ['/mercado', Mercado], ['/meus-ativos', MeusAtivos], ['/cenarios', Cenarios], ['/mercados', Modos], ['/mercados/:cls', Modos], ['/cripto', Cripto], ['/mapa-cambio', Cambio], ['/commodities', Commodities], ['/cafe', Cafe], ['/cafe-calculadora', CafeCalc], ['/aco', Aco], ['/aco-calculadora', AcoCalc], ['/modos', ModosHub], ['/modo/:key', MarketBoard], ['/usdt', Usdt], ['/usdt-calculadora', UsdtCalc], ['/fiis', Fiis], ['/conta', Conta], ['/modo-cambio', ModoCambio],
           ] as const
         ).map(([p, C]) => (
           <Route key={p} path={p} element={<Suspense fallback={<Fallback />}><C /></Suspense>} />
