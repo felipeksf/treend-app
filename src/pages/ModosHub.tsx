@@ -84,6 +84,10 @@ function FullGrid({ children }: { children: ReactNode[] }) {
   return <div ref={ref} className="mk-grid">{out.map((row, r) => <div key={r} className="mk-row">{row}</div>)}</div>
 }
 
+const TOTAL_MODES = MARKET_MODES.length + LEGACY_MODES.length + CURRENCY_MODES.length
+const MODE_ASSETS = new Set(MARKET_MODES.flatMap((m) => m.items.map((i) => i[0]))).size
+const fmtN = (n: number) => n.toLocaleString('pt-BR')
+
 export default function ModosHub() {
   const { active, toggle } = useModeSwitch()
   const { favs, isFav, toggleFav } = useFavModes()
@@ -103,6 +107,13 @@ export default function ModosHub() {
   return (
     <div className="page">
       <PageHeader title="Modos da" accent="plataforma." sub="Escolha o mercado em que você atua. A Treend muda as cores, o menu, os sliders, a busca, o mapa, as bolhas e as notícias para mostrar só os ativos que mexem com aquele mercado. Um modo por vez; clique de novo para desligar." />
+      <h2 className="mk-total">{TOTAL_MODES} modos e {fmtN(MODE_ASSETS)} ativos mapeados</h2>
+      <div className="mk-stats">
+        <div><b>{TOTAL_MODES}</b><span>modos na plataforma</span></div>
+        <div><b>{fmtN(MODE_ASSETS)}</b><span>ativos dentro dos modos</span></div>
+        <div><b>{MARKET_CATEGORIES.length + 1}</b><span>categorias</span></div>
+        <div><b>+7 mil</b><span>ativos monitorados na plataforma (ações B3 e EUA, FIIs, cripto, commodities e moedas)</span></div>
+      </div>
       <ModeSearch open={(k) => toggle(k, true)} />
       <section className="mk-sec">
         <div className="mk-sec-h"><h2>Moedas</h2><span className="small muted">Para quem opera câmbio e stablecoins.</span></div>
