@@ -104,6 +104,10 @@ export default function ModosHub() {
     <div className="page">
       <PageHeader title="Modos da" accent="plataforma." sub="Escolha o mercado em que você atua. A Treend muda as cores, o menu, os sliders, a busca, o mapa, as bolhas e as notícias para mostrar só os ativos que mexem com aquele mercado. Um modo por vez; clique de novo para desligar." />
       <ModeSearch open={(k) => toggle(k, true)} />
+      <section className="mk-sec">
+        <div className="mk-sec-h"><h2>Moedas</h2><span className="small muted">Para quem opera câmbio e stablecoins.</span></div>
+        <FullGrid>{CURRENCY_MODES.map((m) => <Tile key={m.key} m={m} />)}</FullGrid>
+      </section>
       {favs.length > 0 && (
         <section className="mk-sec">
           <div className="mk-sec-h"><h2>Favoritos</h2><span className="small muted">Seus modos prediletos, também no menu Modos do Sidecar.</span></div>
@@ -122,10 +126,6 @@ export default function ModosHub() {
           </section>
         )
       })}
-      <section className="mk-sec">
-        <div className="mk-sec-h"><h2>Moedas</h2><span className="small muted">Para quem opera câmbio e stablecoins.</span></div>
-        <FullGrid>{CURRENCY_MODES.map((m) => <Tile key={m.key} m={m} />)}</FullGrid>
-      </section>
       <p className="tiny faint" style={{ marginTop: 16 }}>Além do câmbio, clima, estoques globais, frete e geopolítica também formam o preço das commodities. Conteúdo informativo, não é recomendação de investimento.</p>
     </div>
   )
