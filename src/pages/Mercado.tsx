@@ -11,6 +11,7 @@ import { isCoffee, isSteel, marketKey } from '../lib/coffeeMode'
 import { marketByKey } from '../lib/marketModesData'
 const mm = () => marketByKey(marketKey())
 import { useEffect, useMemo, useRef, useState } from 'react'
+import ClassicBlocks, { useView, ViewSwitch } from '../components/ClassicBlocks'
 import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, BellRing, Loader2, Mic, RefreshCw, Search } from 'lucide-react'
@@ -198,6 +199,7 @@ export function Result({ asset, cls, onBack, onPick, backLabel }: { asset: Asset
 function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; cls: ClassKey; onBack: () => void; onPick: (a: Asset) => void; backLabel?: string }) {
   const [radar, setRadar] = useState<string | null>(null)
   const [side, setSide] = useState<'buy' | 'sell'>('buy')
+  const [view, setView] = useView()
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['analysis', asset.symbol],
     queryFn: () => analyze(asset),
@@ -240,9 +242,16 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
         <>
           <div className="row between wrap" style={{ marginBottom: 12, gap: 8 }}>
             <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>Índice Treend por tempo gráfico<Hint text="O índice Treend vai de 0 a 100 em cada tempo gráfico. Acima de 90, muito abaixo da média; abaixo de 20, preço muito acima da média. Use a melhor janela para planejar a sua operação." /></h2>
-            <Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} />
+            <div className="row gap-8 wrap"><Seg value={side} onChange={setSide} options={[{ value: 'buy', label: 'Quero comprar' }, { value: 'sell', label: 'Quero vender' }]} /><ViewSwitch value={view} onChange={setView} /></div>
             <span className="row gap-8 tiny faint">{data && `Atualizado há ${timeAgo(new Date(data.at).toISOString())}`}<button className="icon-btn" title="Atualizar" onClick={() => refetch()}><RefreshCw className={isFetching ? 'spin' : ''} /></button></span>
           </div>
+          {view === 'blocks' && !isLoading && data ? (
+            <ClassicBlocks rows={[{
+              id: asset.symbol, title: asset.name, sub: asset.ticker,
+              scores: data.frames.map((f) => (f.index == null ? null : side === 'sell' ? 100 - f.index : f.index)),
+              onBlock: (i) => { const k = data.frames[i]?.key; if (k) setRadar(k) },
+            }]} />
+          ) : (
           <div className="frame-grid">
             {(isLoading ? [] : (data?.frames ?? []).filter((f) => f.index != null)).map((f0) => {
               // Quero vender mirrors the index (like the exportador score in câmbio): stretched price = good to sell.
@@ -261,6 +270,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
             })}
             {isLoading && [0, 1, 2, 3, 4].map((i) => <div key={i} className="card frame-card skeleton" style={{ height: 270 }} />)}
           </div>
+          )}
         </>
       )}
 
