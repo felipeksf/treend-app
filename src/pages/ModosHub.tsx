@@ -35,7 +35,7 @@ function ModeSearch({ open }: { open: (key: string) => void }) {
   return (
     <div className="mk-search" ref={box} onBlur={(e) => { if (!box.current?.contains(e.relatedTarget as Node)) setFocus(false) }}>
       <Search size={18} className="mk-search-ic" />
-      <input value={q} placeholder="Busque uma commodity: soja, ouro, frango, lítio, ureia…" aria-label="Buscar modo" onFocus={() => setFocus(true)}
+      <input value={q} placeholder="Busque: soja, ouro, frango, lítio…" aria-label="Buscar modo" onFocus={() => setFocus(true)}
         onChange={(e) => { setQ(e.target.value); setHi(0); setFocus(true) }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') { e.preventDefault(); setHi((h) => Math.min(h + 1, res.length - 1)) }
@@ -75,7 +75,7 @@ function FullGrid({ children }: { children: ReactNode[] }) {
     return () => ro.disconnect()
   }, [])
   const n = children.length
-  const max = Math.max(1, Math.floor((w + 14) / 214))
+  const max = Math.max(w < 720 ? 2 : 1, Math.floor((w + 14) / (w < 720 ? 150 : 214)))
   const rows = Math.max(1, Math.ceil(n / max))
   const base = Math.floor(n / rows), extra = n % rows
   const out: ReactNode[][] = []
