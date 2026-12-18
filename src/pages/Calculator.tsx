@@ -7,9 +7,10 @@ import { Calculator as CalcIcon, CheckCircle2, AlertTriangle, XCircle, Save } fr
 import { useQuotes } from '../lib/rates'
 import { useAddDecision, useTreendRate } from '../lib/decisions'
 import { PageHeader, Seg, toast, Hint } from '../components/ui'
-import { compact, money, num } from '../lib/format'
+import { compact, num } from '../lib/format'
 import { useProfile } from './Dashboard'
 import { HELP } from '../lib/help'
+import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
 
 const CCYS = ['USD', 'EUR', 'GBP', 'CNY']
 const FREQ = [
@@ -40,6 +41,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
   const [profile] = useProfile()
   const add = useAddDecision()
   const [ccy, setCcy] = useState('USD')
+  const { fmt } = useDisplayCcy()
   const [volume, setVolume] = useState(50000)
   const [spread, setSpread] = useState(1.5)
   const [ops, setOps] = useState('1')
@@ -79,6 +81,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
   return (
     <div className="page">
       {tabs}
+      <CcyPicker />
       <PageHeader eyebrow={<><CalcIcon size={13} /> Calculadora</>} title="Quanto custa o seu" accent="spread?" sub="Compare a taxa que você paga hoje com a referência Treend e veja o impacto real em 12 e 24 meses." actions={<button className="btn primary" onClick={save} disabled={add.isPending}><Save /> Salvar no histórico</button>} />
 
       <div className="grid g-side" style={{ alignItems: 'start' }}>
@@ -119,7 +122,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
                 <div>
                   <div className="small muted">Você pode economizar por mês<Hint text="Diferença entre o que você paga hoje e a taxa de referência Treend, multiplicada pelo seu volume e frequência." /></div>
                   <div className="big-px mono" style={{ marginTop: 10, color: r.month > 0 ? 'var(--text)' : 'var(--down)' }}><small>R$</small>{num(Math.max(0, r.month), 2)}</div>
-                  <div className="small faint" style={{ marginTop: 8 }}>{num(r.diffPct, 2)} p.p. acima da referência · {money(r.perOpBRL)} por operação</div>
+                  <div className="small faint" style={{ marginTop: 8 }}>{num(r.diffPct, 2)} p.p. acima da referência · {fmt(r.perOpBRL)} por operação</div>
                 </div>
                 <div className="grid g-2" style={{ gap: 10, minWidth: 280 }}>
                   <div className="card pad" style={{ background: 'var(--surface-2)', boxShadow: 'none' }}><div className="tiny faint">Em 12 meses</div><div className="mono" style={{ fontSize: 22, fontWeight: 550, marginTop: 4 }}>R$ {compact(Math.max(0, r.year))}</div></div>
@@ -132,7 +135,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
                     <CartesianGrid stroke="var(--line)" vertical={false} />
                     <XAxis dataKey="k" axisLine={false} tickLine={false} />
                     <YAxis tickFormatter={(v) => compact(v)} axisLine={false} tickLine={false} width={48} />
-                    <Tooltip cursor={{ fill: 'var(--surface-2)' }} content={({ payload }) => (payload?.[0] ? <div className="chart-tip"><div className="tiny faint">{payload[0].payload.k}</div><div className="mono">{money(payload[0].payload.v)}</div></div> : null)} />
+                    <Tooltip cursor={{ fill: 'var(--surface-2)' }} content={({ payload }) => (payload?.[0] ? <div className="chart-tip"><div className="tiny faint">{payload[0].payload.k}</div><div className="mono">{fmt(payload[0].payload.v)}</div></div> : null)} />
                     <Bar dataKey="v" radius={[8, 8, 0, 0]} maxBarSize={56}>
                       {bars.map((_, i) => <Cell key={i} fill="var(--brand)" fillOpacity={0.35 + i * 0.15} />)}
                     </Bar>

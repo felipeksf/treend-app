@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { BarChart3, ChevronDown, Save, Trash2 } from 'lucide-react'
-import { FREQUENCIES, pick, signal, useHeatmap, type HeatScore } from '../lib/heatmap'
+import { FREQUENCIES, pick, signal, useHeatmap, windowAdjust, type HeatScore } from '../lib/heatmap'
 import { useQuotes } from '../lib/rates'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
@@ -17,11 +17,9 @@ import { PROFILES } from '../lib/fx'
    window shifts the projected unit cost by up to ±8%, scaled per window. */
 const CCY = ['USD', 'EUR', 'GBP', 'CNY', 'USDT'] as const
 const COST_CCY = ['BRL', ...CCY] as const
-const STEP: Record<string, number> = { hourly: 0.002, daily: 0.005, weekly: 0.012, biweekly: 0.02, monthly: 0.035 }
-const MAX_ADJ = 0.08
 /** Score de referência para "momento ruim": o contraste mostra quanto vale escolher a hora certa. */
 const BAD_SCORE = 20
-const adjust = (score: number, freq: string) => Math.max(-MAX_ADJ, Math.min(MAX_ADJ, ((score - 50) / 50) * (STEP[freq] ?? 0.01)))
+const adjust = windowAdjust
 
 const parse = (v: string) => Number(String(v ?? '').replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) || 0
 

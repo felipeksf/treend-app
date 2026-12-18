@@ -3,7 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 import { Calculator as CalcIcon } from 'lucide-react'
 import { SearchBox } from '../pages/Mercado'
 import { CLASSES, type ClassKey } from '../lib/classes'
-import { searchAssets, type Asset } from '../lib/market'
+import { analyze, searchAssets, type Asset } from '../lib/market'
+import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
+import WindowProjection from './WindowProjection'
 import { useQuotes } from '../lib/rates'
 import { Hint, Seg, Skel } from './ui'
 import { num } from '../lib/format'
@@ -125,10 +127,15 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
     return { units, gBuy, gSell, fees, brlBuy, brlSell, brlFees, gross, profit, ir, net, ret, be, exemptOk, isUS, dps, provBruto, provLiq, total, totalRet, yoc, ceiling, beDiv }
   }, [mode, qty, amount, buy, sell, feePct, fixed, fxPct, tax, exempt, cls, usd, usdSell, R.exemptLimit, divs, price, dy, months, jcp, minDy])
 
-  const brl = (v: number) => `${v < 0 ? '−' : ''}R$ ${num(Math.abs(v), 2)}`
+  const D = useDisplayCcy()
+  const brl = (v: number) => `${v < 0 ? '−' : ''}${D.fmt(Math.abs(v))}`
+  const { data: an, isLoading: anLoading } = useQuery({ queryKey: ['calc-analysis', a?.symbol], queryFn: () => analyze(a!), enabled: !!a, refetchInterval: 60_000, staleTime: 30_000 })
+  const proj = (an?.frames ?? []).map((f) => ({ key: f.key, label: f.label, score: f.index }))
   const digits = (price ?? buy) < 10 ? 4 : 2
 
   return (
+    <>
+    <CcyPicker />
     <div className="grid g-side" style={{ alignItems: 'start' }}>
       <div className="card">
         <div className="card-b stack gap-16">
@@ -190,11 +197,11 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
               <div className="card-h"><h3>{cls === 'fii' ? 'Rendimentos' : 'Dividendos'} no período<Hint text="Estimativa com base no dividend yield informado; os proventos futuros podem ser diferentes dos passados." /></h3></div>
               <div className="calc-rows">
                 <div><span>{cls === 'fii' ? 'Rendimento' : 'Provento'} anual por {cls === 'fii' ? 'cota' : 'ação'}</span><b className="mono">R$ {num(r.dps, 4)}</b></div>
-                <div><span>Recebido em {months} {months === 1 ? 'mês' : 'meses'}{cls === 'b3' ? ` (líquido de IR sobre JCP)` : ''}</span><b className="mono up">+R$ {num(r.provLiq, 2)}</b></div>
+                <div><span>Recebido em {months} {months === 1 ? 'mês' : 'meses'}{cls === 'b3' ? ` (líquido de IR sobre JCP)` : ''}</span><b className="mono up">+{D.fmt(r.provLiq)}</b></div>
                 <div><span>Dividend yield sobre o seu preço de compra (yield on cost)</span><b className="mono">{num(r.yoc, 2)}%</b></div>
                 <div><span>Preço-teto pelo método Bazin (DY de {num(minDy, 1)}%)</span><b className="mono">R$ {num(r.ceiling, 2)}</b></div>
                 <div><span>Preço atual em relação ao preço-teto</span><b className="mono">{price && r.ceiling ? `${num(((price - r.ceiling) / r.ceiling) * 100, 1)}% ${price <= r.ceiling ? 'abaixo' : 'acima'}` : '—'}</b></div>
-                <div className="total"><span>Resultado total (preço + {cls === 'fii' ? 'rendimentos' : 'proventos'})</span><b className="mono" style={{ color: r.total >= 0 ? 'var(--up)' : 'var(--down)' }}>{r.total >= 0 ? '+' : '−'}R$ {num(Math.abs(r.total), 2)} · {r.totalRet >= 0 ? '+' : ''}{num(r.totalRet, 2)}%</b></div>
+                <div className="total"><span>Resultado total (preço + {cls === 'fii' ? 'rendimentos' : 'proventos'})</span><b className="mono" style={{ color: r.total >= 0 ? 'var(--up)' : 'var(--down)' }}>{r.total >= 0 ? '+' : '−'}{D.fmt(Math.abs(r.total))} · {r.totalRet >= 0 ? '+' : ''}{num(r.totalRet, 2)}%</b></div>
               </div>
             </div>
           )}
@@ -203,6 +210,7 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
             <div className="row between"><span className="muted">Preço de equilíbrio<Hint text="Preço de venda a partir do qual a operação cobre os custos (e o câmbio, em Stocks), antes do IR." /></span><b className="mono">{cc} {num(r.be, digits)}</b></div>
             <div className="tiny faint">{buy && r.be ? `${num(((r.be - buy) / buy) * 100, 2)}% acima do preço de compra` : ''}</div>
           </div>
+          <WindowProjection title={a?.ticker ?? R.title} rows={proj} vol={r.brlBuy} fmt={D.fmt} loading={anLoading} />
           <div className="card pad stack gap-8">
             {R.notes.map((n) => <div key={n} className="small muted">• {n}</div>)}
             <div className="tiny faint">Cálculo estimativo com finalidade informativa. Regras tributárias mudam e dependem da situação de cada investidor; não constitui recomendação de investimento nem orientação fiscal.</div>
@@ -210,5 +218,6 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
         </div>
       )}
     </div>
+    </>
   )
 }

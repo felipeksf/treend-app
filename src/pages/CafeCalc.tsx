@@ -6,6 +6,8 @@ import { useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
 import { Hint, PageHeader, Skel } from '../components/ui'
 import Gate from '../components/Gate'
+import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
+import WindowProjection, { useSymbolWindows } from '../components/WindowProjection'
 import Select from '../components/Select'
 
 /* Calculadora do café: custo, receita e margem por saca de 60 kg para quem exporta (vende) ou importa (compra).
@@ -16,7 +18,6 @@ type Side = 'exp' | 'imp'
 // Sacas de 60 kg por contrato de bolsa.
 const BAGS_PER_CONTRACT: Record<string, number> = { KC: 37500 / 132.277, RC: 10000 / 60, ICF: 100, CNL: 100, KT: 12500 / 132.277 }
 
-const brl = (v: number | null, d = 2) => (v == null || !Number.isFinite(v) ? '—' : `R$ ${num(v, d)}`)
 const usd = (v: number | null, d = 2) => (v == null || !Number.isFinite(v) ? '—' : `US$ ${num(v, d)}`)
 
 export default function CafeCalc() {
@@ -43,6 +44,7 @@ function Pick<T extends string>({ value, onChange, options }: { value: T; onChan
 }
 
 function Calc() {
+  const { fmt: brl } = useDisplayCcy()
   const { data, isLoading } = useQuery({ queryKey: ['coffee'], queryFn: ({ signal }) => scanCoffee(signal), staleTime: 60_000 })
   const { data: quotes } = useQuotes()
   const liveFx = quotes?.USD?.bid ?? null
@@ -70,6 +72,7 @@ function Calc() {
   const [sellBrl, setSellBrl] = useState(2600) // preço de revenda/valor interno R$/saca
 
   const c: Contract | undefined = conts.find((x) => x.root.root === root) ?? conts[0]
+  const pw = useSymbolWindows(c?.symbol, c?.symbol)
   const fx = fxIn ?? liveFx ?? 0
   const exch = c ? perBag(c.price, c.root.unit, fx).usd : null
   const px = priceIn ?? (exch != null ? exch + basis : null) // US$/saca FOB
@@ -106,7 +109,10 @@ function Calc() {
 
   if (isLoading) return <Skel h={420} />
 
+  const projVol = ((side === 'exp' ? r?.grossBrl : r?.landed) ?? 0) * bags
   return (
+    <>
+    <CcyPicker />
     <div className="cc-layout">
       <div className="card">
         <div className="card-b stack gap-16">
@@ -196,5 +202,7 @@ function Calc() {
         </>}
       </div>
     </div>
+    <WindowProjection sells={side === 'exp'} title={side === 'exp' ? 'receita da venda' : 'custo da compra'} rows={pw.rows} vol={Number.isFinite(projVol) ? projVol : 0} fmt={brl} loading={pw.loading} />
+    </>
   )
 }

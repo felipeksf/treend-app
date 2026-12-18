@@ -54,3 +54,7 @@ export const pick = (rows: HeatScore[] | undefined, profile: string, currency: s
 
 export const volatility = (s?: HeatScore) => (s?.volatility_pct ? s.volatility_pct : s ? (Math.abs(s.heat_x - 50) / 50) * 3 + 0.5 : 0)
 export const momentum = (s?: HeatScore) => (s?.momentum ? s.momentum : s ? ((s.heat_x - 50) / 50) * 1.5 : 0)
+
+/* Modelo do CMP: o score de cada janela desloca o valor projetado em até ±8%, em escala por janela. */
+export const WINDOW_STEP: Record<string, number> = { hourly: 0.002, daily: 0.005, weekly: 0.012, biweekly: 0.02, monthly: 0.035 }
+export const windowAdjust = (score: number, freq: string) => Math.max(-0.08, Math.min(0.08, ((score - 50) / 50) * (WINDOW_STEP[freq] ?? 0.01)))

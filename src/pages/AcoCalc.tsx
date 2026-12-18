@@ -5,6 +5,8 @@ import { useQuotes } from '../lib/rates'
 import { num } from '../lib/format'
 import { Hint, PageHeader, Skel } from '../components/ui'
 import Gate from '../components/Gate'
+import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
+import WindowProjection, { useSymbolWindows } from '../components/WindowProjection'
 import Select from '../components/Select'
 
 /* Calculadora do aço: custo, receita e margem por tonelada para quem exporta (vende) ou importa (compra)
@@ -26,7 +28,6 @@ async function prices(): Promise<Record<string, number>> {
   return Object.fromEntries(j.data.filter((x) => x.d[0] != null).map((x) => [x.s, x.d[0] as number]))
 }
 
-const brl = (v: number | null, d = 2) => (v == null || !Number.isFinite(v) ? '—' : `R$ ${num(v, d)}`)
 const usd = (v: number | null, d = 2) => (v == null || !Number.isFinite(v) ? '—' : `US$ ${num(v, d)}`)
 
 export default function AcoCalc() {
@@ -53,6 +54,7 @@ function Pick<T extends string>({ value, onChange, options }: { value: T; onChan
 }
 
 function Calc() {
+  const { fmt: brl } = useDisplayCcy()
   const { data, isLoading } = useQuery({ queryKey: ['steel-prices'], queryFn: prices, staleTime: 60_000 })
   const { data: quotes } = useQuotes()
   const liveFx = quotes?.USD?.bid ?? null
@@ -80,6 +82,7 @@ function Calc() {
   const [sellBrl, setSellBrl] = useState(5200) // preço de revenda/valor interno R$/t
 
   const c = avail.find((x) => x.k === root) ?? avail[0]
+  const pw = useSymbolWindows(c?.s, c?.s)
   const fx = fxIn ?? liveFx ?? 0
   const exch = c && data ? data[c.s] * c.toT : null
   const px = priceIn ?? (exch != null ? exch + basis : null) // US$/t FOB
@@ -116,7 +119,10 @@ function Calc() {
 
   if (isLoading) return <Skel h={420} />
 
+  const projVol = ((side === 'exp' ? r?.grossBrl : r?.landed) ?? 0) * bags
   return (
+    <>
+    <CcyPicker />
     <div className="cc-layout">
       <div className="card">
         <div className="card-b stack gap-16">
@@ -206,5 +212,7 @@ function Calc() {
         </>}
       </div>
     </div>
+    <WindowProjection sells={side === 'exp'} title={side === 'exp' ? 'receita da venda' : 'custo da compra'} rows={pw.rows} vol={Number.isFinite(projVol) ? projVol : 0} fmt={brl} loading={pw.loading} />
+    </>
   )
 }
