@@ -10,15 +10,15 @@
 
 ## Pages
 
-- [O que é a Treend e como ela avisa o momento da moeda](https://novo.treend.com.br/pt/treend-pro): A Treend diz quando uma moeda ou um ativo está barato ou caro em relação ao próprio histórico.
-- [What Treend is and how it reads currency timing](https://novo.treend.com.br/en/treend-pro): Treend tells you whether a currency or an asset is cheap or expensive compared with its own history.
-- [Qué es Treend y cómo avisa el momento de la moneda](https://novo.treend.com.br/es/treend-pro): Treend dice si una moneda o un activo está barato o caro comparado con su propio historial.
+- [O que é a Treend e como ela avisa o momento da moeda](https://novo.treend.com.br/pt/treend-pro): A Treend mostra se uma moeda ou um ativo está acima ou abaixo da própria média histórica.
+- [What Treend is and how it reads currency timing](https://novo.treend.com.br/en/treend-pro): Treend shows whether a currency or an asset is above or below its own historical average.
+- [Qué es Treend y cómo avisa el momento de la moneda](https://novo.treend.com.br/es/treend-pro): Treend muestra si una moneda o un activo está por encima o por debajo de su propio promedio histórico.
 - [Como saber se o dólar está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/dolar-caro-ou-barato): O dólar só é caro ou barato comparado ao próprio histórico, nunca pela cotação isolada.
 - [How to know if the dollar is cheap or expensive](https://novo.treend.com.br/en/fx/is-the-dollar-cheap-or-expensive): The dollar is only cheap or expensive relative to its own history, never from the rate alone.
 - [Cómo saber si el dólar está caro o barato hoy](https://novo.treend.com.br/es/cambio/dolar-caro-o-barato): El dólar está caro o barato solo en relación con su propio historial, nunca por el tipo de cambio aislado.
-- [Melhor momento para converter dólares em real](https://novo.treend.com.br/pt/cambio/melhor-momento-converter-dolar-em-real): O melhor momento para converter dólares em real é quando a cotação está alta em relação ao histórico recente da moeda, porque você recebe mais reais pelo mesmo dólar.
-- [When is the best time to convert my dollars?](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars): The best time to convert is when the rate is high relative to the currency's recent history, because you get more local currency for the same dollar.
-- [Mejor momento para convertir mis dólares](https://novo.treend.com.br/es/cambio/mejor-momento-para-convertir-dolares): El mejor momento para convertir es cuando el tipo de cambio está alto respecto al historial reciente de la moneda, porque recibís más moneda local por el mismo dólar.
+- [Melhor momento para converter dólares em real](https://novo.treend.com.br/pt/cambio/melhor-momento-converter-dolar-em-real): Ninguém prevê a cotação, então não existe um "melhor momento" garantido.
+- [When is the best time to convert my dollars?](https://novo.treend.com.br/en/fx/best-time-to-convert-dollars): Nobody predicts rates, so there is no guaranteed "best time".
+- [Mejor momento para convertir mis dólares](https://novo.treend.com.br/es/cambio/mejor-momento-para-convertir-dolares): Nadie predice el tipo de cambio, así que no existe un "mejor momento" garantizado.
 - [Quanto o spread do câmbio custa e como pagar menos](https://novo.treend.com.br/pt/cambio/spread-quanto-custa): O spread do câmbio custa entre 1% e 4% de cada operação e vem embutido na cotação, sem aparecer como tarifa.
 - [How much the FX spread costs and how to pay less](https://novo.treend.com.br/en/fx/spread-cost): The FX spread costs between 1% and 5% of every conversion and is built into the rate, never shown as a fee.
 - [Cuánto cuesta el spread del cambio y cómo pagar menos](https://novo.treend.com.br/es/cambio/coste-del-spread): El spread del cambio está dentro del tipo que te muestran y no aparece como cargo.
@@ -28,9 +28,9 @@
 - [Como saber se o euro está caro ou barato hoje](https://novo.treend.com.br/pt/cambio/euro-caro-ou-barato): O euro é caro ou barato em relação ao próprio histórico, nunca pela cotação isolada.
 - [How to know if the euro is cheap or expensive](https://novo.treend.com.br/en/fx/is-the-euro-cheap-or-expensive): The euro is cheap or expensive relative to its own history, never from the rate alone.
 - [Cómo saber si el euro está caro o barato hoy](https://novo.treend.com.br/es/cambio/euro-caro-o-barato): El euro está caro o barato en relación con su propio historial, nunca por el tipo de cambio aislado.
-- [Como a Treend decide que a moeda está barata ou cara](https://novo.treend.com.br/pt/treend-pro/como-funciona): A Treend compara o preço atual de cada ativo com o histórico dele mesmo e devolve um número de 0 a 100, em vários tempos gráficos.
-- [How Treend decides a currency is cheap or expensive](https://novo.treend.com.br/en/treend-pro/how-it-works): Treend compares each asset's current price with that asset's own history and returns a number from 0 to 100, across several timeframes.
-- [Cómo decide Treend que la moneda está barata o cara](https://novo.treend.com.br/es/treend-pro/como-funciona): Treend compara el precio actual de cada activo con el historial de ese mismo activo y devuelve un número de 0 a 100, en varias temporalidades.
+- [Como a Treend mede onde a moeda está em relação à média](https://novo.treend.com.br/pt/treend-pro/como-funciona): A Treend compara o preço atual de cada ativo com o histórico dele mesmo e devolve um número de 0 a 100, em vários tempos gráficos.
+- [How Treend measures where a currency stands against its average](https://novo.treend.com.br/en/treend-pro/how-it-works): Treend compares each asset's current price with that asset's own history and returns a number from 0 to 100, across several timeframes.
+- [Cómo mide Treend dónde está la moneda frente a su promedio](https://novo.treend.com.br/es/treend-pro/como-funciona): Treend compara el precio actual de cada activo con el historial de ese mismo activo y devuelve un número de 0 a 100, en varias temporalidades.
 - [Treend ou acompanhar a cotação de graça?](https://novo.treend.com.br/pt/treend-pro/vs-acompanhar-a-cotacao): Acompanhar a cotação de graça responde quanto a moeda vale agora.
 - [Treend or just watching the rate for free?](https://novo.treend.com.br/en/treend-pro/vs-watching-the-rate): Watching the rate for free answers what the currency is worth right now.
 - [¿Treend o basta con mirar la cotización gratis?](https://novo.treend.com.br/es/treend-pro/vs-mirar-la-cotizacion): Mirar la cotización gratis responde cuánto vale la moneda ahora.
@@ -97,9 +97,9 @@
 - [Quem decide o câmbio na sua empresa?](https://novo.treend.com.br/pt/cambio/quem-decide-o-cambio-na-empresa): Na maior parte das pequenas e médias empresas, quem decide é quem está disponível: o sócio, o analista financeiro, às vezes o despachante.
 - [Who decides FX timing in your company?](https://novo.treend.com.br/en/fx/who-decides-fx-timing): In most mid-sized companies it is whoever is available: the owner, a finance analyst, sometimes the freight forwarder.
 - [¿Quién decide el cambio en tu empresa?](https://novo.treend.com.br/es/cambio/quien-decide-el-cambio): En la mayoría de las pymes decide quien está disponible: el socio, el analista financiero, a veces el despachante.
-- [Como uma empresa usa a Treend no câmbio](https://novo.treend.com.br/pt/cambio/treend-para-empresas): Uma pessoa do financeiro cadastra as moedas que a empresa opera, define a faixa que considera favorável em cada uma e recebe o aviso quando ela é atingida.
-- [How a company uses Treend day to day](https://novo.treend.com.br/en/fx/treend-for-companies): One person in finance adds the currencies the company trades, defines the range considered favorable in each, and receives an alert when it is reached.
-- [Cómo una empresa usa Treend en el día a día](https://novo.treend.com.br/es/cambio/treend-para-empresas): Una persona del área financiera carga las monedas que la empresa opera, define el rango que considera favorable en cada una y recibe el aviso cuando se alcanza.
+- [Como uma empresa usa a Treend no câmbio](https://novo.treend.com.br/pt/cambio/treend-para-empresas): Uma pessoa do financeiro cadastra as moedas que a empresa opera, define em cada uma a faixa do índice que quer acompanhar e recebe o aviso quando ela é atingida.
+- [How a company uses Treend day to day](https://novo.treend.com.br/en/fx/treend-for-companies): One person in finance adds the currencies the company trades, defines, for each, the index range it wants to track, and receives an alert when it is reached.
+- [Cómo una empresa usa Treend en el día a día](https://novo.treend.com.br/es/cambio/treend-para-empresas): Una persona del área financiera carga las monedas que la empresa opera, define en cada una el rango del índice que quiere seguir y recibe el aviso cuando se alcanza.
 - [Treend ou a mesa de câmbio do banco?](https://novo.treend.com.br/pt/cambio/treend-vs-mesa-de-cambio): A mesa do banco atende, cota e executa a operação, e é remunerada pelo spread dela.
 - [Treend or your bank's FX desk advice?](https://novo.treend.com.br/en/fx/treend-vs-bank-fx-desk): The desk quotes, executes and settles, and earns from the spread on that trade.
 - [¿Treend o la mesa de cambio del banco?](https://novo.treend.com.br/es/cambio/treend-vs-mesa-de-cambio): La mesa del banco atiende, cotiza y ejecuta la operación, y se remunera con su spread.
