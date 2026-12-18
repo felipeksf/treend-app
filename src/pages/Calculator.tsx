@@ -11,6 +11,7 @@ import { compact, num } from '../lib/format'
 import { useProfile } from './Dashboard'
 import { HELP } from '../lib/help'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
+import CalcProfile from '../components/CalcProfile'
 import NumInput from '../components/NumInput'
 
 const CCYS = ['USD', 'EUR', 'GBP', 'CNY']
@@ -82,6 +83,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
   return (
     <div className="page">
       {tabs}
+      <CalcProfile />
       <CcyPicker />
       <PageHeader eyebrow={<><CalcIcon size={13} /> Calculadora</>} title="Quanto custa o seu" accent="spread?" sub="Compare a taxa que você paga hoje com a referência Treend e veja o impacto real em 12 e 24 meses." actions={<button className="btn primary" onClick={save} disabled={add.isPending}><Save /> Salvar no histórico</button>} />
 

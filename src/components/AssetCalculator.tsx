@@ -6,6 +6,7 @@ import { CLASSES, type ClassKey } from '../lib/classes'
 import { analyze, searchAssets, type Asset } from '../lib/market'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
 import WindowProjection from './WindowProjection'
+import CalcProfile, { useSells } from './CalcProfile'
 import { useQuotes } from '../lib/rates'
 import { Hint, Seg, Skel } from './ui'
 import { num } from '../lib/format'
@@ -129,6 +130,7 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
   }, [mode, qty, amount, buy, sell, feePct, fixed, fxPct, tax, exempt, cls, usd, usdSell, R.exemptLimit, divs, price, dy, months, jcp, minDy])
 
   const D = useDisplayCcy()
+  const sells = useSells()
   const brl = (v: number) => `${v < 0 ? '−' : ''}${D.fmt(Math.abs(v))}`
   const { data: an, isLoading: anLoading } = useQuery({ queryKey: ['calc-analysis', a?.symbol], queryFn: () => analyze(a!), enabled: !!a, refetchInterval: 60_000, staleTime: 30_000 })
   const proj = (an?.frames ?? []).map((f) => ({ key: f.key, label: f.label, score: f.index }))
@@ -136,6 +138,7 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
 
   return (
     <>
+    <CalcProfile />
     <CcyPicker />
     <div className="grid g-side" style={{ alignItems: 'start' }}>
       <div className="card">
@@ -211,7 +214,7 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
             <div className="row between"><span className="muted">Preço de equilíbrio<Hint text="Preço de venda a partir do qual a operação cobre os custos (e o câmbio, em Stocks), antes do IR." /></span><b className="mono">{cc} {num(r.be, digits)}</b></div>
             <div className="tiny faint">{buy && r.be ? `${num(((r.be - buy) / buy) * 100, 2)}% acima do preço de compra` : ''}</div>
           </div>
-          <WindowProjection title={a?.ticker ?? R.title} rows={proj} vol={r.brlBuy} fmt={D.fmt} loading={anLoading} />
+          <WindowProjection sells={sells} title={`${a?.ticker ?? R.title} · ${sells ? 'venda' : 'compra'}`} rows={proj} vol={sells ? r.brlSell : r.brlBuy} fmt={D.fmt} loading={anLoading} />
           <div className="card pad stack gap-8">
             {R.notes.map((n) => <div key={n} className="small muted">• {n}</div>)}
             <div className="tiny faint">Cálculo estimativo com finalidade informativa. Regras tributárias mudam e dependem da situação de cada investidor; não constitui recomendação de investimento nem orientação fiscal.</div>

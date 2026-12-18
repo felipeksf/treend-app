@@ -16,8 +16,9 @@ export const projAdjust = (score: number, key: string) => {
 
 export type WindowScore = { key: string; label: string; score: number | null }
 
-export default function WindowProjection({ title, rows, vol, fmt, loading, note, sells }: {
-  sells?: boolean; title: string; rows: WindowScore[]; vol: number; fmt: (brl: number, d?: number) => string; loading?: boolean; note?: string
+export default function WindowProjection({ title, rows, vol, fmt, loading, note, sells, calibrated }: {
+  /** sells: o valor é receita (ganho soma); calibrated: o índice já vem no ponto de vista do perfil (câmbio/USDT), não inverte. */
+  sells?: boolean; calibrated?: boolean; title: string; rows: WindowScore[]; vol: number; fmt: (brl: number, d?: number) => string; loading?: boolean; note?: string
 }) {
   if (!(vol > 0)) return null
   return (
@@ -33,7 +34,7 @@ export default function WindowProjection({ title, rows, vol, fmt, loading, note,
             <tbody>
               {rows.map((w) => {
                 // quem compra ganha com índice alto (paga menos); quem vende ganha com índice baixo (recebe mais)
-                const g = w.score == null ? null : vol * projAdjust(w.score, w.key) * (sells ? -1 : 1)
+                const g = w.score == null ? null : vol * projAdjust(w.score, w.key) * (sells && !calibrated ? -1 : 1)
                 return (
                   <tr key={w.key}>
                     <td>{w.label}</td>

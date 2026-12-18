@@ -12,6 +12,7 @@ import { autoComma, parseNum } from '../lib/parseNum'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
 import { FREQUENCIES, pick, useHeatmap } from '../lib/heatmap'
 import WindowProjection from '../components/WindowProjection'
+import CalcProfile, { useSells } from '../components/CalcProfile'
 import { useProfile } from '../lib/fxProfile'
 
 /* Calculadora USDT: conversão, pagamento a fornecedor, banco × USDT, economia pelo timing,
@@ -124,6 +125,7 @@ function Calc() {
 
   return (
     <>
+      <CalcProfile />
       <CcyPicker />
       <div className="usdt-tabs" style={{ overflowX: 'auto', marginBottom: 16 }}>
         <Seg value={tab} onChange={setTab} options={TABS} />
@@ -142,6 +144,7 @@ function Calc() {
 function Projection({ vol, fmt }: { vol: number; fmt: (brl: number, d?: number) => string }) {
   const { data: heat, isLoading } = useHeatmap()
   const [profile] = useProfile()
+  const sells = useSells()
   const rows = FREQUENCIES.map((f) => ({ key: f.key, label: f.label, score: pick(heat, profile, 'USDT', f.key)?.heat_x ?? null }))
-  return <WindowProjection title="USDT" rows={rows} vol={vol} fmt={fmt} loading={isLoading} />
+  return <WindowProjection calibrated sells={sells} title={`USDT · ${sells ? 'venda' : 'compra'}`} rows={rows} vol={vol} fmt={fmt} loading={isLoading} />
 }
