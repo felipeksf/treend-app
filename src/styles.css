@@ -2674,3 +2674,37 @@ body.reading-mode .tn-side:hover{filter:none;opacity:1}
 @keyframes mk-stats-roll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .mk-stats-track { animation: none; } .mk-stats { overflow-x: auto; } }
 @media (max-width: 720px) { .mk-total { font-size: 18px; } .mk-stat b { font-size: 19px; } .mk-stat { padding: 10px 20px; } }
+
+/* Calculadoras · campos "infinitos" estilo Apple: sem caixa nem borda, só o rótulo e o número grande. */
+.cc-grid { gap: 22px 28px; }
+.cc-field label { font-size: 13px; font-weight: 500; color: var(--text-3); min-height: 0; margin-bottom: 2px; }
+.cc-input { background: none; box-shadow: none; border-radius: 0; padding: 0; gap: 8px; align-items: baseline; }
+.cc-input:focus-within { box-shadow: none; }
+.cc-input .input {
+  font-family: var(--display); font-size: clamp(28px, 2.8vw, 36px); font-weight: 600; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums; text-align: left; height: auto; padding: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; outline: none; color: var(--text); caret-color: var(--brand);
+}
+.cc-input .input:focus { color: var(--brand); }
+.cc-input span { font-size: 15px; font-weight: 500; color: var(--text-3); }
+
+/* Calculadora de ativos (campos .field do cartão lateral) */
+.g-side > .card .field label { font-size: 13px; font-weight: 500; color: var(--text-3); }
+.g-side > .card .field .input.mono {
+  font-family: var(--display); font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums; border: 0; background: none; box-shadow: none; outline: none;
+  padding: 0; height: auto; border-radius: 0; caret-color: var(--brand);
+}
+.g-side > .card .field .input.mono:focus { color: var(--brand); }
+.g-side > .card .field .input.mono::-webkit-inner-spin-button, .cc-input .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.g-side > .card .field .input.mono, .cc-input .input[type='number'] { -moz-appearance: textfield; }
+
+/* Resultado principal da calculadora USDT em destaque */
+.out-row b.mono { font-family: var(--display); font-size: 19px; letter-spacing: -0.02em; }
+.out-row.strong b.mono { font-size: clamp(32px, 3.6vw, 42px); font-weight: 700; letter-spacing: -0.045em; }
+.out-row.strong > span { font-size: 15px; font-weight: 600; }
+
+@media (max-width: 640px) { .cc-grid { grid-template-columns: 1fr; } }
+/* unidade colada ao número (o campo cresce com o conteúdo) */
+.cc-input { justify-content: flex-start; }
+.cc-field .cc-input .input, .field .cc-input .input { flex: 0 1 auto; width: auto; field-sizing: content; min-width: 1ch; max-width: 100%; }

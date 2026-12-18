@@ -34,7 +34,7 @@ function Out({ rows }: { rows: [string, ReactNode, boolean?][] }) {
   return (
     <div className="card pad" style={{ display: 'grid', gap: 10 }}>
       {rows.map(([l, v, strong]) => (
-        <div key={l} className="row between" style={{ gap: 12, fontSize: strong ? 17 : 14 }}><span className={strong ? '' : 'muted'}>{l}</span><b className="mono" style={{ textAlign: 'right' }}>{v}</b></div>
+        <div key={l} className={`row between out-row${strong ? ' strong' : ''}`} style={{ gap: 12, fontSize: 14, alignItems: 'baseline' }}><span className={strong ? '' : 'muted'}>{l}</span><b className="mono" style={{ textAlign: 'right' }}>{v}</b></div>
       ))}
     </div>
   )
