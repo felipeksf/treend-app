@@ -9,6 +9,7 @@ import WindowProjection from './WindowProjection'
 import { useQuotes } from '../lib/rates'
 import { Hint, Seg, Skel } from './ui'
 import { num } from '../lib/format'
+import NumInput from './NumInput'
 
 /* Operation calculator for every asset class (FX keeps its spread calculator).
    Buy price, quantity (or amount), sell/target price and the costs that apply to each class →
@@ -143,20 +144,20 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
           {a && <div className="row gap-8"><span className="asset-logo" style={{ width: 32, height: 32 }}>{a.logo ? <img src={a.logo} alt="" /> : <b style={{ fontSize: 11 }}>{a.ticker.slice(0, 2)}</b>}</span><span><b>{a.ticker}</b><div className="tiny faint">{a.name}</div></span><span className="mono" style={{ marginLeft: 'auto' }}>{price != null ? `${cc} ${num(price, digits)}` : '—'}</span></div>}
           <div className="field"><label>Informar por</label><Seg value={mode} onChange={setMode} options={[{ value: 'amount', label: `Valor (${cc})` }, { value: 'qty', label: 'Quantidade' }]} /></div>
           {mode === 'amount'
-            ? <div className="field"><label>Valor investido ({cc})</label><input className="input mono" type="number" min={0} value={amount} onChange={(e) => setAmount(+e.target.value)} /></div>
-            : <div className="field"><label>Quantidade{cls === 'fii' ? ' de cotas' : cls === 'commod' ? ' (unidades da mercadoria)' : ''}</label><input className="input mono" type="number" min={0} step="any" value={qty} onChange={(e) => setQty(+e.target.value)} /></div>}
+            ? <div className="field"><label>Valor investido ({cc})</label><NumInput className="input mono" min={0} value={amount} onChange={setAmount} /></div>
+            : <div className="field"><label>Quantidade{cls === 'fii' ? ' de cotas' : cls === 'commod' ? ' (unidades da mercadoria)' : ''}</label><NumInput className="input mono" min={0} step="any" value={qty} onChange={setQty} /></div>}
           <div className="grid g-2" style={{ gap: 12 }}>
-            <div className="field"><label>Preço de compra ({cc})</label><input className="input mono" type="number" min={0} step="any" value={buy} onChange={(e) => setBuy(+e.target.value)} /></div>
-            <div className="field"><label>Preço de venda / alvo ({cc})</label><input className="input mono" type="number" min={0} step="any" value={sell} onChange={(e) => setSell(+e.target.value)} /></div>
+            <div className="field"><label>Preço de compra ({cc})</label><NumInput className="input mono" min={0} step="any" value={buy} onChange={setBuy} /></div>
+            <div className="field"><label>Preço de venda / alvo ({cc})</label><NumInput className="input mono" min={0} step="any" value={sell} onChange={setSell} /></div>
           </div>
           <details className="calc-costs" open>
             <summary>Custos e impostos de {R.title}<Hint text="Valores padrão aproximados. Ajuste conforme a sua corretora e a sua situação fiscal." /></summary>
             <div className="stack gap-12" style={{ marginTop: 12 }}>
-              <div className="field"><label>{R.feeLabel}</label><input className="input mono" type="number" step="any" min={0} value={feePct} onChange={(e) => setFeePct(+e.target.value)} /></div>
-              {R.fixedLabel && <div className="field"><label>{R.fixedLabel}</label><input className="input mono" type="number" step="any" min={0} value={fixed} onChange={(e) => setFixed(+e.target.value)} /></div>}
-              {R.fxLabel && <div className="field"><label>{R.fxLabel}</label><input className="input mono" type="number" step="any" min={0} value={fxPct} onChange={(e) => setFxPct(+e.target.value)} /></div>}
-              {r.isUS && <div className="field"><label>Dólar na venda (R$)<Hint text={`Na compra usamos o dólar de agora (R$ ${num(usd, 4)}). Informe outro valor para simular a variação do câmbio até a venda.`} /></label><input className="input mono" type="number" step="any" min={0} placeholder={num(usd, 4)} value={usdSell ?? ''} onChange={(e) => setUsdSell(e.target.value ? +e.target.value : null)} /></div>}
-              <div className="field"><label>IR sobre o lucro (%)</label><input className="input mono" type="number" step="any" min={0} value={tax} onChange={(e) => setTax(+e.target.value)} /></div>
+              <div className="field"><label>{R.feeLabel}</label><NumInput className="input mono" step="any" min={0} value={feePct} onChange={setFeePct} /></div>
+              {R.fixedLabel && <div className="field"><label>{R.fixedLabel}</label><NumInput className="input mono" step="any" min={0} value={fixed} onChange={setFixed} /></div>}
+              {R.fxLabel && <div className="field"><label>{R.fxLabel}</label><NumInput className="input mono" step="any" min={0} value={fxPct} onChange={setFxPct} /></div>}
+              {r.isUS && <div className="field"><label>Dólar na venda (R$)<Hint text={`Na compra usamos o dólar de agora (R$ ${num(usd, 4)}). Informe outro valor para simular a variação do câmbio até a venda.`} /></label><NumInput placeholder={num(usd, 4)} value={usdSell ?? NaN} onChange={(v) => setUsdSell(v || null)} /></div>}
+              <div className="field"><label>IR sobre o lucro (%)</label><NumInput className="input mono" step="any" min={0} value={tax} onChange={setTax} /></div>
               {R.exemptLabel && <label className="row gap-8 small" style={{ cursor: 'pointer' }}><input type="checkbox" checked={exempt} onChange={(e) => setExempt(e.target.checked)} style={{ accentColor: 'var(--brand)', width: 16, height: 16 }} />{R.exemptLabel}</label>}
             </div>
           </details>
@@ -164,10 +165,10 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
             <details className="calc-costs" open>
               <summary>{cls === 'fii' ? 'Rendimentos' : 'Dividendos e JCP'}<Hint text={cls === 'fii' ? 'Rendimentos mensais distribuídos pelo fundo, estimados pelo dividend yield dos últimos 12 meses.' : 'Proventos estimados pelo dividend yield dos últimos 12 meses sobre o preço atual. Dividendos são isentos; JCP tem 15% retidos na fonte.'} /></summary>
               <div className="stack gap-12" style={{ marginTop: 12 }}>
-                <div className="field"><label>Dividend yield 12 meses (%)</label><input className="input mono" type="number" step="any" min={0} value={dy} onChange={(e) => setDy(+e.target.value)} /><span className="tiny faint">{div?.dy != null ? `Dado atual do ativo: ${num(div.dy, 2)}%` : 'Sem dado disponível — informe manualmente.'}</span></div>
-                <div className="field"><label>Tempo com o ativo (meses)</label><input className="input mono" type="number" min={0} value={months} onChange={(e) => setMonths(Math.max(0, +e.target.value))} /></div>
-                {cls === 'b3' && <div className="field"><label>Parcela paga como JCP (%)<Hint text="Juros sobre capital próprio têm 15% de IR retido na fonte; dividendos são isentos para pessoa física." /></label><input className="input mono" type="number" min={0} max={100} value={jcp} onChange={(e) => setJcp(Math.min(100, Math.max(0, +e.target.value)))} /></div>}
-                <div className="field"><label>Dividend yield de referência (%)<Hint text="Usado no preço-teto pelo método Bazin: dividendo anual por ação dividido pelo yield de referência (6% é o padrão do método)." /></label><input className="input mono" type="number" step="any" min={0} value={minDy} onChange={(e) => setMinDy(+e.target.value)} /></div>
+                <div className="field"><label>Dividend yield 12 meses (%)</label><NumInput className="input mono" step="any" min={0} value={dy} onChange={setDy} /><span className="tiny faint">{div?.dy != null ? `Dado atual do ativo: ${num(div.dy, 2)}%` : 'Sem dado disponível — informe manualmente.'}</span></div>
+                <div className="field"><label>Tempo com o ativo (meses)</label><NumInput value={months} onChange={(v) => setMonths(Math.max(0, v))} /></div>
+                {cls === 'b3' && <div className="field"><label>Parcela paga como JCP (%)<Hint text="Juros sobre capital próprio têm 15% de IR retido na fonte; dividendos são isentos para pessoa física." /></label><NumInput value={jcp} onChange={(v) => setJcp(Math.min(100, Math.max(0, v)))} /></div>}
+                <div className="field"><label>Dividend yield de referência (%)<Hint text="Usado no preço-teto pelo método Bazin: dividendo anual por ação dividido pelo yield de referência (6% é o padrão do método)." /></label><NumInput className="input mono" step="any" min={0} value={minDy} onChange={setMinDy} /></div>
               </div>
             </details>
           )}

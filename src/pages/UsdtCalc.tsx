@@ -8,6 +8,7 @@ import { num } from '../lib/format'
 import { Hint, PageHeader, Seg, toast } from '../components/ui'
 import { TopSliders } from '../components/Sliders'
 import Gate from '../components/Gate'
+import { autoComma, parseNum } from '../lib/parseNum'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
 import { FREQUENCIES, pick, useHeatmap } from '../lib/heatmap'
 import WindowProjection from '../components/WindowProjection'
@@ -18,7 +19,7 @@ import { useProfile } from '../lib/fxProfile'
 
 type Tab = 'conv' | 'forn' | 'banco' | 'timing' | 'ganho' | 'anual'
 const TABS: { value: Tab; label: string }[] = [{ value: 'conv', label: 'Conversão' }, { value: 'forn', label: 'Fornecedor' }, { value: 'banco', label: 'Banco × USDT' }, { value: 'timing', label: 'Timing' }, { value: 'ganho', label: 'Ganho' }, { value: 'anual', label: 'Empresa/ano' }]
-const n = (v: string) => { const x = Number(v.replace(/\./g, '').replace(',', '.')); return Number.isFinite(x) ? x : 0 }
+const n = parseNum
 const usd = (v: number) => `US$ ${num(v, 2)}`
 const pct = (v: number) => `${num(v, 2)}%`
 
@@ -26,7 +27,7 @@ function F({ label, hint, value, set, suffix }: { label: string; hint?: string; 
   return (
     <div className="cc-field">
       <label>{label}{hint && <Hint text={hint} />}</label>
-      <div className="cc-input"><input className="input" inputMode="decimal" value={value} onChange={(e) => set(e.target.value)} />{suffix && <span>{suffix}</span>}</div>
+      <div className="cc-input"><input className="input" inputMode="decimal" value={value} onChange={(e) => set(autoComma(e.target.value))} />{suffix && <span>{suffix}</span>}</div>
     </div>
   )
 }

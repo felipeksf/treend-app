@@ -9,6 +9,7 @@ import Gate from '../components/Gate'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
 import WindowProjection, { useSymbolWindows } from '../components/WindowProjection'
 import Select from '../components/Select'
+import NumInput from '../components/NumInput'
 
 /* Calculadora do café: custo, receita e margem por saca de 60 kg para quem exporta (vende) ou importa (compra).
  * Preço de bolsa ao vivo (contrato contínuo), diferencial (basis), câmbio, custos logísticos e tributos,
@@ -34,7 +35,7 @@ function N({ label, value, set, suffix, step = 0.01, hint, digits = 2 }: { label
   return (
     <div className="field cc-field">
       <label>{label}{hint && <Hint text={hint} />}</label>
-      <div className="cc-input"><input className="input mono" type="number" step={step} value={shown} onChange={(e) => set(+e.target.value)} /><span>{suffix}</span></div>
+      <div className="cc-input"><NumInput className="input mono" step={step} value={shown} onChange={set} /><span>{suffix}</span></div>
     </div>
   )
 }

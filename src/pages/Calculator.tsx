@@ -11,6 +11,7 @@ import { compact, num } from '../lib/format'
 import { useProfile } from './Dashboard'
 import { HELP } from '../lib/help'
 import { CcyPicker, useDisplayCcy } from '../lib/displayCcy'
+import NumInput from '../components/NumInput'
 
 const CCYS = ['USD', 'EUR', 'GBP', 'CNY']
 const FREQ = [
@@ -93,7 +94,7 @@ function FxCalculator({ tabs }: { tabs: React.ReactNode }) {
             </div>
             <div className="field">
               <label>Volume por operação ({ccy})</label>
-              <div className="input-affix"><span>{ccy}</span><input className="input" type="number" min={0} value={volume} onChange={(e) => setVolume(+e.target.value)} /></div>
+              <div className="input-affix"><span>{ccy}</span><NumInput className="input" min={0} value={volume} onChange={setVolume} /></div>
               <div className="row gap-4 wrap">{[5000, 20000, 50000, 100000].map((v) => <button key={v} className="btn sm ghost" onClick={() => setVolume(v)}>{compact(v)}</button>)}</div>
             </div>
             <div className="field">
