@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom'
 import AssetAlertModal from '../components/AssetAlertModal'
 import { ALERT_FRAMES, alertLabel, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
 import { openAsset } from './Mercado'
+import { sideIdx } from '../lib/market'
 import { useQueryClient } from '@tanstack/react-query'
 import { Boxes, Lock, RefreshCw, Search, Trash2, TriangleAlert } from 'lucide-react'
 import { CLASSIC_URL } from '../lib/supabase'
@@ -181,13 +182,13 @@ function Board({ market }: { market: Market }) {
             </div>
           </div>
           <div className="card-b">
-            {bview === 'heat' ? <HeatTreemap rows={stocks as unknown as Row[]} grouped={(market === 'b3' || market === 'us') && cat === 'all'} onPick={(r) => openAsset(nav, r, market)} /> : bview === 'logos' ? (
+            {bview === 'heat' ? <HeatTreemap rows={stocks as unknown as Row[]} grouped={(market === 'b3' || market === 'us') && cat === 'all'} onPick={(r) => openAsset(nav, r, market, side)} /> : bview === 'logos' ? (
               <div className="my-logos board-logos">
                 {stocks.slice(page * PAGE, (page + 1) * PAGE).map((s) => {
                   const d1 = s.scores.find((x) => x.frequency === 'd1')?.heat_x ?? null
                   const r = s as unknown as Row
                   return (
-                    <div key={s.ticker} className="my-logo" role="button" onClick={() => openAsset(nav, r, market)} title={`${nameOf(s)}${r.category ? ` · ${r.category}` : ''}`}>
+                    <div key={s.ticker} className="my-logo" role="button" onClick={() => openAsset(nav, r, market, side)} title={`${nameOf(s)}${r.category ? ` · ${r.category}` : ''}`}>
                       <span className="row-my" style={{ position: 'absolute', top: 8, left: 8 }}><MyAssetButton compact cls={market} asset={{ symbol: r.symbol, ticker: s.ticker, name: nameOf(s), logo: s.logo ?? null, currency: r.cur || CLASSES[market].currency, sub: CLASSES[market].label }} /></span>
                       <span className="my-logo-img">{s.logo ? <img src={s.logo} alt="" /> : <b>{s.ticker.slice(0, 3)}</b>}</span>
                       <b className="my-logo-t">{s.ticker}</b>
@@ -204,7 +205,7 @@ function Board({ market }: { market: Market }) {
               <tbody>
                 {stocks.slice(page * PAGE, (page + 1) * PAGE).map((s) => (
                   <tr key={s.ticker}>
-                    <td className="lbl"><span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, s as unknown as Row, market)}><StockLogo src={s.logo} t={s.ticker} size={22} /><span>{s.ticker}{s.fii && <div className="tiny" style={{ color: s.fii.read.c, fontWeight: 600 }}>P/VP {s.fii.pvp != null ? num(s.fii.pvp, 2) : '—'} · {s.fii.read.label}</div>}</span></span><span className="row-my"><MyAssetButton compact cls={market} asset={{ symbol: (s as unknown as Row).symbol, ticker: s.ticker, name: (s as unknown as Row).name ?? s.ticker, logo: s.logo ?? null, currency: (s as unknown as Row).cur || CLASSES[market].currency, sub: CLASSES[market].label }} /></span></td>
+                    <td className="lbl"><span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, s as unknown as Row, market, side)}><StockLogo src={s.logo} t={s.ticker} size={22} /><span>{s.ticker}{s.fii && <div className="tiny" style={{ color: s.fii.read.c, fontWeight: 600 }}>P/VP {s.fii.pvp != null ? num(s.fii.pvp, 2) : '—'} · {s.fii.read.label}</div>}</span></span><span className="row-my"><MyAssetButton compact cls={market} asset={{ symbol: (s as unknown as Row).symbol, ticker: s.ticker, name: (s as unknown as Row).name ?? s.ticker, logo: s.logo ?? null, currency: (s as unknown as Row).cur || CLASSES[market].currency, sub: CLASSES[market].label }} /></span></td>
                     {FREQ.map((f) => {
                       const x = s.scores.find((y) => y.frequency === f.key)
                       if (!x) return <td key={f.key}><div className="heat-cell" style={{ ['--c' as string]: 'var(--line-3)', ['--a' as string]: '0%', opacity: 0.45, cursor: 'default' }}><b>—</b><span>Sem dado</span></div></td>
@@ -245,7 +246,7 @@ function Board({ market }: { market: Market }) {
             <div className="card feature" style={{ ['--c' as string]: sg.color }}>
               <div className="card-b stack gap-12">
                 <div className="row between insp-head">
-                  <span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, stock as unknown as Row, market)}><StockLogo src={stock.logo} t={stock.ticker} size={32} /><span><b>{stock.ticker}</b><div className="tiny faint">{nameOf(stock)} · {FREQ.find((f) => f.key === score.frequency)?.label}</div></span></span>
+                  <span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, stock as unknown as Row, market, side)}><StockLogo src={stock.logo} t={stock.ticker} size={32} /><span><b>{stock.ticker}</b><div className="tiny faint">{nameOf(stock)} · {FREQ.find((f) => f.key === score.frequency)?.label}</div></span></span>
                   <MyAssetButton compact cls={market} asset={{ symbol: (stock as unknown as Row).symbol, ticker: stock.ticker, name: nameOf(stock), logo: stock.logo ?? null, currency: (stock as unknown as Row).cur || CLASSES[market].currency, sub: CLASSES[market].label }} />
                   <span className="pill tone"><span className="d" />{sg.label}</span>
                 </div>
@@ -288,7 +289,7 @@ function Board({ market }: { market: Market }) {
               {ranked.map(({ s, x }) => {
                 const c = signal(x.heat_x)
                 return (
-                  <button key={s.ticker + x.frequency} className="list-row" style={{ width: '100%', background: 'none', border: 0, borderTop: '1px solid var(--line)', textAlign: 'left' }} onClick={() => openAsset(nav, s as unknown as Row, market)} title="Abrir análise completa">
+                  <button key={s.ticker + x.frequency} className="list-row" style={{ width: '100%', background: 'none', border: 0, borderTop: '1px solid var(--line)', textAlign: 'left' }} onClick={() => openAsset(nav, s as unknown as Row, market, side)} title="Abrir análise completa">
                     <StockLogo src={s.logo} t={s.ticker} size={26} />
                     <div style={{ flex: 1 }}><b>{s.ticker}</b> <span className="tiny faint">· {FREQ.find((f) => f.key === x.frequency)?.label} </span></div>
                     <b className="mono" style={{ color: c.color, fontSize: 18 }}>{Math.round(x.heat_x)}</b>
@@ -302,7 +303,7 @@ function Board({ market }: { market: Market }) {
       {alertFor && (() => {
         const st = stocks.find((x) => x.ticker === alertFor.t)
         if (!st) return null
-        return <AssetAlertModal key={alertFor.t + alertFor.f} asset={{ symbol: st.symbol ?? st.ticker, ticker: st.ticker, name: st.name ?? st.ticker, logo: st.logo, cls: market }} frame={alertFor.f} current={st.scores.find((x) => x.frequency === alertFor.f)?.heat_x ?? null} onClose={() => setAlertFor(null)} />
+        return <AssetAlertModal key={alertFor.t + alertFor.f} asset={{ symbol: st.symbol ?? st.ticker, ticker: st.ticker, name: st.name ?? st.ticker, logo: st.logo, cls: market }} frame={alertFor.f} current={sideIdx(st.scores.find((x) => x.frequency === alertFor.f)?.heat_x ?? null, side)} side={side} onClose={() => setAlertFor(null)} />
       })()}
       <p className="tiny faint" style={{ marginTop: 20, fontStyle: 'italic' }}>Conteúdo informativo baseado em dados de mercado. Não constitui recomendação de investimento.</p>
     </>

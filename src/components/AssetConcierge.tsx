@@ -3,7 +3,7 @@ import { isCoffee, isSteel } from '../lib/coffeeMode'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, BellRing, CheckCircle2, CornerDownLeft, ExternalLink, Newspaper, ShieldAlert, Target, TrendingUp } from 'lucide-react'
 import { CLASSES, fiiRead, type ClassKey } from '../lib/classes'
-import { FRAMES, clsOf, indexFromRsi, searchAssets, zoneOf, type Asset } from '../lib/market'
+import { FRAMES, clsOf, indexFromRsi, searchAssets, sideIdx, zoneForSide, type Asset, type Side } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { useAssetNewsStore } from '../lib/assetNews'
 import { signal } from '../lib/heatmap'
@@ -154,9 +154,11 @@ async function loadData(a: Asset) {
   const n = 2 + FRAMES.length
   let vp: number | null = null
   if (clsOf(a) === 'fii') { try { vp = (await (await fetch('/fii.json')).json()).funds?.[a.ticker]?.vp ?? null } catch { /* ignore */ } }
+  // Futuros: o scanner não tem RSI de 1 a 60 min; usa o cálculo do servidor, como em analyze().
+  const tf = clsOf(a) === 'commod' ? await (await import('../lib/coffee')).coffeeTfFor(a.symbol) : null
   return {
     price: d[0], change: d[1],
-    frames: FRAMES.map((f, i) => ({ ...f, index: indexFromRsi(d[2 + i]) })),
+    frames: FRAMES.map((f, i) => ({ ...f, index: indexFromRsi(tf ? tf[f.key] ?? null : d[2 + i]) })),
     atr: d[n], low: d[n + 1], high: d[n + 2], m1: d[n + 3], m3: d[n + 4], ytd: d[n + 5], vold: d[n + 6], vp,
   }
 }
@@ -212,8 +214,8 @@ export default function AssetConcierge({ cls }: { cls: Exclude<ClassKey, 'fx'> }
       )}
       {busy && <div className="card pad row gap-12" style={{ padding: 28 }}><span className="live"><i /></span><span className="muted">Lendo o ativo em cinco tempos gráficos, projetando zonas e cruzando com as notícias…</span></div>}
       {err && <div className="card pad muted">{err}</div>}
-      {res && <Answer p={res.p} d={res.d} usd={usd} news={(store?.bySymbol[res.p.asset.symbol] ?? []).slice(0, 3)} onRadar={() => setRadar(true)} onOpen={() => { try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(res.p.asset)) } catch { /* ignore */ } nav(`/mercado?c=${res.p.cls}&s=${encodeURIComponent(res.p.asset.symbol)}`) }} />}
-      {res && radar && <AssetAlertModal asset={{ symbol: res.p.asset.symbol, ticker: res.p.asset.ticker, name: res.p.asset.name, logo: res.p.asset.logo, cls: res.p.cls }} frame={frameFor(res.p.days)} onClose={() => setRadar(false)} />}
+      {res && <Answer p={res.p} d={res.d} usd={usd} news={(store?.bySymbol[res.p.asset.symbol] ?? []).slice(0, 3)} onRadar={() => setRadar(true)} onOpen={() => { try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(res.p.asset)) } catch { /* ignore */ } nav(`/mercado?c=${res.p.cls}&s=${encodeURIComponent(res.p.asset.symbol)}${res.p.intent === 'sell' ? '&lado=vender' : ''}`) }} />}
+      {res && radar && <AssetAlertModal asset={{ symbol: res.p.asset.symbol, ticker: res.p.asset.ticker, name: res.p.asset.name, logo: res.p.asset.logo, cls: res.p.cls }} frame={frameFor(res.p.days)} side={res.p.intent === 'sell' ? 'sell' : 'buy'} onClose={() => setRadar(false)} />}
     </>
   )
 }
@@ -231,14 +233,19 @@ function Answer({ p, d, usd, news, onRadar, onOpen }: { p: Parsed; d: Data; usd:
   const focus = extremes.length ? extremes.map((f) => f.key) : [fk0]
   const fk = extremes.length ? extremes.reduce((a, b) => (Math.abs((b.index ?? 50) - 50) > Math.abs((a.index ?? 50) - 50) ? b : a)).key : fk0
   const main = d.frames.find((f) => f.key === fk)?.index ?? d.frames.find((f) => f.key === 'd1')?.index ?? null
-  const z = zoneOf(main)
+  // A conta usa o índice de compra; o que aparece na tela segue o lado de quem pergunta (venda = 100 − compra).
+  const side: Side = p.intent === 'sell' ? 'sell' : 'buy'
+  const HOT = side === 'sell' ? 'abaixo de 10' : 'acima de 90', COLD = side === 'sell' ? 'acima de 80' : 'abaixo de 20'
+  const band = (buy: string, sell: string) => (side === 'sell' ? sell : buy)
+  const shownMain = sideIdx(main, side)
+  const z = zoneForSide(shownMain, side)
   const DAYS: Record<string, number> = { h1: 3, h4: 5, d1: 21, w1: 63, m1: 252 }
   const LBL: Record<string, string> = { h1: 'alguns dias', h4: 'alguns dias', d1: 'algumas semanas', w1: 'alguns meses', m1: '1 ano' }
   const effDays = p.horizonGiven ? p.days : DAYS[fk]
   const horizonTxt = p.horizonGiven ? p.horizon : LBL[fk]
   const names = (l: typeof hot) => { const n = l.map((f) => f.label.toLowerCase()); return n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n[n.length - 1]}` : n[0] ?? '' }
   const shortSide = (l: typeof hot) => l.every((f) => ['h1', 'h4', 'd1'].includes(f.key))
-  const g = signal(main ?? 50)
+  const g = signal(shownMain ?? 50)
   const valid = d.frames.filter((f) => f.index != null)
   const opp = valid.filter((f) => (f.index ?? 0) >= 70).length
   const str = valid.filter((f) => (f.index ?? 0) <= 30).length
@@ -267,19 +274,19 @@ function Answer({ p, d, usd, news, onRadar, onOpen }: { p: Parsed; d: Data; usd:
   const NOTE_HOT = 'Historicamente, leituras nessa faixa indicam preço descontado em relação ao comportamento recente do próprio ativo — um cenário estatisticamente mais raro.'
   const NOTE_COLD = 'Historicamente, leituras nessa faixa indicam preço muito acima da média em relação ao comportamento recente do próprio ativo — um cenário estatisticamente mais raro.'
   const verdict = hot.length && cold.length
-    ? `Leituras extremas em sentidos opostos: ${names(hot)} acima de 90 (preço descontado) e ${names(cold)} abaixo de 20 (preço muito acima da média). ${shortSide(hot) ? 'O curto prazo registra desconto, enquanto o ciclo maior segue em patamar elevado.' : 'O ciclo maior registra desconto, enquanto o curto prazo está acima da média.'} Divergências assim costumam indicar maior incerteza na direção do preço.`
+    ? `Leituras extremas em sentidos opostos: ${names(hot)} ${HOT} (preço descontado) e ${names(cold)} ${COLD} (preço muito acima da média). ${shortSide(hot) ? 'O curto prazo registra desconto, enquanto o ciclo maior segue em patamar elevado.' : 'O ciclo maior registra desconto, enquanto o curto prazo está acima da média.'} Divergências assim costumam indicar maior incerteza na direção do preço.`
     : hot.length
-      ? `${names(hot).charAt(0).toUpperCase() + names(hot).slice(1)} ${hot.length > 1 ? 'registram' : 'registra'} índice acima de 90${shortSide(hot) ? ', no curto prazo' : ', no ciclo maior'}. ${NOTE_HOT}` + (p.intent === 'sell' ? ' Para quem avalia vender, a leitura atual é de preço abaixo do padrão nessas janelas.' : holder ? ' Para quem já está posicionado, a leitura atual é de preço abaixo do padrão nessas janelas.' : '')
+      ? `${names(hot).charAt(0).toUpperCase() + names(hot).slice(1)} ${hot.length > 1 ? 'registram' : 'registra'} índice ${HOT}${shortSide(hot) ? ', no curto prazo' : ', no ciclo maior'}. ${NOTE_HOT}` + (p.intent === 'sell' ? ' Para quem avalia vender, a leitura atual é de preço abaixo do padrão nessas janelas.' : holder ? ' Para quem já está posicionado, a leitura atual é de preço abaixo do padrão nessas janelas.' : '')
       : cold.length
-        ? `${names(cold).charAt(0).toUpperCase() + names(cold).slice(1)} ${cold.length > 1 ? 'registram' : 'registra'} índice abaixo de 20${shortSide(cold) ? ', no curto prazo' : ', no ciclo maior'}. ${NOTE_COLD}` + (p.intent === 'buy' || p.intent === 'average' ? ' Para quem avalia comprar, a leitura atual é de preço acima do padrão nessas janelas.' : holder ? ' Para quem já está posicionado, a leitura atual é de preço acima do padrão nessas janelas.' : '')
-        : strength >= 70 ? 'Sem leituras extremas. O índice de referência está na faixa abaixo da média (70–89): preço abaixo do padrão recente, sem atingir o nível estatisticamente raro.'
-          : strength >= 45 ? 'Sem leituras extremas. O índice de referência está na faixa neutra (45–69): preço próximo do comportamento usual do ativo, sem desconto nem excesso relevantes.'
-          : strength > 20 ? 'Sem leituras extremas. O índice de referência está na faixa de atenção (21–44): preço acima do comportamento usual do ativo, sem atingir o nível estatisticamente raro.'
-          : 'Índice de referência em 20 ou menos: preço muito acima da média em relação ao comportamento recente do ativo.'
+        ? `${names(cold).charAt(0).toUpperCase() + names(cold).slice(1)} ${cold.length > 1 ? 'registram' : 'registra'} índice ${COLD}${shortSide(cold) ? ', no curto prazo' : ', no ciclo maior'}. ${NOTE_COLD}` + (p.intent === 'buy' || p.intent === 'average' ? ' Para quem avalia comprar, a leitura atual é de preço acima do padrão nessas janelas.' : holder ? ' Para quem já está posicionado, a leitura atual é de preço acima do padrão nessas janelas.' : '')
+        : main == null ? 'Índice indisponível para este ativo no momento.' : strength >= 70 ? `Sem leituras extremas. O índice de referência está na faixa ${band('abaixo da média (70–89)', 'de 11 a 30')}: preço abaixo do padrão recente, sem atingir o nível estatisticamente raro.`
+          : strength >= 45 ? `Sem leituras extremas. O índice de referência está na faixa neutra (${band('45–69', '31–55')}): preço próximo do comportamento usual do ativo, sem desconto nem excesso relevantes.`
+          : strength > 20 ? `Sem leituras extremas. O índice de referência está na faixa ${band('de atenção (21–44)', 'de 56 a 79')}: preço acima do comportamento usual do ativo, sem atingir o nível estatisticamente raro.`
+          : `Índice de referência em ${band('20 ou menos', '80 ou mais')}: preço muito acima da média em relação ao comportamento recente do ativo.`
 
   const reasons: string[] = []
-  if (extremes.length) reasons.push(`Destaque: ${extremes.map((f) => `${f.label.toLowerCase()} em ${Math.round(f.index!)}`).join(', ')} — ${hot.length && cold.length ? 'leituras extremas nos dois sentidos' : hot.length ? 'acima de 90, zona de muito abaixo da média' : 'abaixo de 20, preço muito acima da média'}. Leituras extremas como essas são raras e pesam mais que as demais janelas.`)
-  else reasons.push(`Sem leituras extremas (acima de 90 ou abaixo de 20). Referência: índice ${main != null ? Math.round(main) : '—'}/100 no tempo gráfico ${FRAMES.find((f) => f.key === fk)?.label.toLowerCase()}${p.horizonGiven ? `, o mais adequado ao seu prazo de ${p.horizon}` : ', usado quando o prazo não é informado'} (${z.label.toLowerCase()}).`)
+  if (extremes.length) reasons.push(`Destaque: ${extremes.map((f) => `${f.label.toLowerCase()} em ${Math.round(sideIdx(f.index!, side))}`).join(', ')} — ${hot.length && cold.length ? 'leituras extremas nos dois sentidos' : hot.length ? `${HOT}, preço muito abaixo da média` : `${COLD}, preço muito acima da média`}. Leituras extremas como essas são raras e pesam mais que as demais janelas.`)
+  else reasons.push(`Sem leituras extremas (${band('acima de 90 ou abaixo de 20', 'acima de 80 ou abaixo de 10')}). Referência: índice ${shownMain != null ? Math.round(shownMain) : '—'}/100 no tempo gráfico ${FRAMES.find((f) => f.key === fk)?.label.toLowerCase()}${p.horizonGiven ? `, o mais adequado ao seu prazo de ${p.horizon}` : ', usado quando o prazo não é informado'} (${z.label.toLowerCase()}).`)
   if (valid.length) reasons.push(opp >= 3 ? `${opp} de ${valid.length} tempos gráficos abaixo da média — alinhamento entre os prazos.` : str >= 3 ? `${str} de ${valid.length} tempos gráficos com preço muito acima da média — alinhamento de euforia.` : opp && str ? `Tempos gráficos divergentes (${opp} abaixo da média, ${str} acima da média): o curto e o longo prazo contam histórias diferentes.` : str ? `${str} de ${valid.length} janelas acima da média e nenhuma abaixo dela.` : opp ? `${opp} de ${valid.length} janelas abaixo da média e nenhuma acima dela.` : 'Nenhuma janela em extremo: o ativo está em equilíbrio entre os prazos.')
   if (longIdx != null && shortIdx != null && Math.abs(longIdx - shortIdx) >= 25) reasons.push(longIdx > shortIdx ? 'O longo prazo está mais descontado que o curto: o ciclo maior favorece, mas o gatilho de curto prazo ainda não veio.' : 'O curto prazo está mais descontado que o longo: pode ser uma correção pontual dentro de um ciclo ainda caro.')
   if (range != null) reasons.push(`Na faixa de 52 semanas (${cc} ${num(d.low!, digits)} a ${cc} ${num(d.high!, digits)}), o preço está a ${num(range, 0)}% do caminho entre a mínima e a máxima${range >= 85 ? ' — perto das máximas do ano' : range <= 15 ? ' — perto das mínimas do ano' : ''}.`)
@@ -324,7 +331,7 @@ function Answer({ p, d, usd, news, onRadar, onOpen }: { p: Parsed; d: Data; usd:
           </div>
         </div>
         <div className="card" style={{ display: 'grid', placeItems: 'center', padding: 20 }}>
-          <Gauge value={main ?? 50} color={g.color} size={180} label={extremes.length ? 'LEITURA EXTREMA' : 'ÍNDICE TREEND'} />
+          <Gauge value={shownMain ?? 50} color={g.color} size={180} label={extremes.length ? 'LEITURA EXTREMA' : 'ÍNDICE TREEND'} />
           <div style={{ fontWeight: 600, marginTop: -4, color: z.c }}>{z.label}</div>
           <div className="tiny faint">{extremes.length ? `Destaque: ${names(extremes)}` : `${FRAMES.find((f) => f.key === fk)?.label} · ${p.horizonGiven ? 'janela do seu prazo' : 'referência'}`}</div>
         </div>
@@ -334,9 +341,9 @@ function Answer({ p, d, usd, news, onRadar, onOpen }: { p: Parsed; d: Data; usd:
         <div className="card-h"><h3><CheckCircle2 /> Por que essa leitura</h3></div>
         <div className="card-b">
           <div className="conc-frames">
-            {d.frames.map((f) => { const zz = zoneOf(f.index); return (
+            {d.frames.map((f) => { const v = sideIdx(f.index, side), zz = zoneForSide(v, side); return (
               <div key={f.key} className={`conc-frame ${focus.includes(f.key) ? 'on' : ''} ${f.index != null && (f.index >= 90 || f.index <= 20) ? 'xt' : ''}`} style={{ ['--c' as string]: zz.c }}>
-                <span className="tiny faint">{f.label}</span><b className="mono">{f.index == null ? '—' : Math.round(f.index)}</b><span className="tiny" style={{ color: zz.c }}>{zz.label}</span>
+                <span className="tiny faint">{f.label}</span><b className="mono">{v == null ? '—' : Math.round(v)}</b><span className="tiny" style={{ color: zz.c }}>{zz.label}</span>
               </div>
             ) })}
           </div>

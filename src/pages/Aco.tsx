@@ -5,7 +5,7 @@ import { BellRing, Factory, Zap } from 'lucide-react'
 import { scanSteel, STEEL_GROUPS, type SteelGroup, type SteelRow } from '../lib/steel'
 import { isSteelNews } from '../lib/coffeeMode'
 import { priceDigits } from '../lib/classes'
-import { zoneOf } from '../lib/market'
+import { sideIdx, zoneOf } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { num, timeAgo } from '../lib/format'
 import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
@@ -78,7 +78,7 @@ function Board() {
           <Seg value={group.key} onChange={setG} options={groups.map((x) => ({ value: x.key, label: x.label }))} />
         </div>
         <ClassicBlocks rows={rows.map((r) => ({
-          id: r.symbol, title: r.name, sub: `${r.ticker} · ${r.note}`, onOpen: () => openAsset(nav, r, 'commod'), onBlock: () => setRadar(r),
+          id: r.symbol, title: r.name, sub: `${r.ticker} · ${r.note}`, onOpen: () => openAsset(nav, r, 'commod', side), onBlock: () => setRadar(r),
           right: <div style={{ textAlign: 'right' }}><b className="mono">{r.cur} {num(r.price ?? 0, priceDigits(r.price))}</b>{r.change_pct != null && <div><Delta v={r.change_pct} /></div>}</div>,
           scores: TFS.map(([k]) => idx(r, k)),
         }))} />
@@ -101,7 +101,7 @@ function Board() {
               <div className="cafe-tfs">{TFS.map(([k, l]) => { const v = idx(c, k); return <span key={k} style={{ color: zoneOf(v).c }}><i>{l}</i><b>{v != null ? Math.round(v) : '—'}</b></span> })}</div>
               <div className="row gap-8">
                 <button className="btn sm" onClick={() => setRadar(c)}><BellRing /> Radar</button>
-                <button className="btn sm primary" style={{ flex: 1 }} onClick={() => openAsset(nav, c, 'commod')}>Analisar</button>
+                <button className="btn sm primary" style={{ flex: 1 }} onClick={() => openAsset(nav, c, 'commod', side)}>Analisar</button>
               </div>
             </div>
           )
@@ -120,8 +120,8 @@ function Board() {
               {rows.map((r) => {
                 const brl = brlOf(r)
                 return (
-                  <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod')}>
-                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod') }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
+                  <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod', side)}>
+                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod', side) }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
                     <td className="mono">{r.cur ? `${r.cur} ` : ''}{num(r.price ?? 0, priceDigits(r.price))}{brl != null && <div className="tiny faint">R$ {num(brl, 2)}</div>}{r.cur === 'BRL' && r.price != null && usd ? <div className="tiny faint">US$ {num(r.price / usd, 2)}</div> : null}</td>
                     <td>{r.change_pct != null ? <Delta v={r.change_pct} /> : '—'}</td>
                     <td className="mono">{pct(r.perf.w)}</td>
@@ -139,7 +139,7 @@ function Board() {
       </>)}
 
       <Headlines />
-      {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={idx(radar, 'd1')} onClose={() => setRadar(null)} />}
+      {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={sideIdx(idx(radar, 'd1'), side)} side={side} onClose={() => setRadar(null)} />}
     </>
   )
 }

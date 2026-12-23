@@ -6,7 +6,7 @@ import { scanCoffee, perBag, ROOTS, UNIT_LABEL, type Contract } from '../lib/cof
 import { isCoffeeNews } from '../lib/coffeeMode'
 import { RELATED, scanRelated } from '../lib/coffeeRelated'
 import { priceDigits } from '../lib/classes'
-import { zoneOf } from '../lib/market'
+import { sideIdx, zoneOf } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { num, compact, timeAgo } from '../lib/format'
 import { Delta, Gauge, Hint, PageHeader, Seg, Skel } from '../components/ui'
@@ -82,7 +82,7 @@ function Board() {
       {view === 'blocks' ? (
         <ClassicBlocks rows={[...main, ...data.filter((c) => c.maturity && full(c) && !main.includes(c))].map((c) => ({
           id: c.symbol, title: `${c.root.kind} · ${c.root.place}${c.maturity ? ` · ${c.maturity.label}` : ''}`, sub: `${c.ticker} · ${c.root.exLabel}`,
-          onOpen: () => openAsset(nav, c, 'commod'), onBlock: () => setRadar(c),
+          onOpen: () => openAsset(nav, c, 'commod', side), onBlock: () => setRadar(c),
           right: <div style={{ textAlign: 'right' }}><b className="mono">{perBag(c.price, c.root.unit, usd).usd != null ? `US$ ${num(perBag(c.price, c.root.unit, usd).usd!, 2)}` : dash(c.price, priceDigits(c.price))}</b><div className="tiny faint">por saca{usd && perBag(c.price, c.root.unit, usd).brl != null ? ` · R$ ${num(perBag(c.price, c.root.unit, usd).brl!, 2)}` : ''}{c.change_pct != null && <> · <Delta v={c.change_pct} /></>}</div></div>,
           scores: TFS.map(([k]) => idx(c, k)),
         }))} />
@@ -114,7 +114,7 @@ function Board() {
               )}
               <div className="row gap-8" style={{ marginTop: 'auto' }}>
                 <button className="btn sm" style={{ flex: 1 }} onClick={() => setRadar(c)}><BellRing /> Radar</button>
-                <button className="btn sm primary" style={{ flex: 1 }} onClick={() => openAsset(nav, c, 'commod')}>Analisar <ArrowRight /></button>
+                <button className="btn sm primary" style={{ flex: 1 }} onClick={() => openAsset(nav, c, 'commod', side)}>Analisar <ArrowRight /></button>
               </div>
             </div>
           )
@@ -133,8 +133,8 @@ function Board() {
               <tbody>
                 {curve.map((c) => {
                   return (
-                    <tr key={c.symbol} onClick={() => openAsset(nav, c, 'commod')}>
-                      <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, c, 'commod') }}><b>{c.maturity!.label}</b></button> <span className="tiny faint">{c.symbol.split(':')[1]}</span></td>
+                    <tr key={c.symbol} onClick={() => openAsset(nav, c, 'commod', side)}>
+                      <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, c, 'commod', side) }}><b>{c.maturity!.label}</b></button> <span className="tiny faint">{c.symbol.split(':')[1]}</span></td>
                       <td className="mono">{dash(c.price, priceDigits(c.price))}</td>
                       <td>{c.change_pct != null ? <Delta v={c.change_pct} /> : '—'}</td>
                       <td className="mono">{dash(perBag(c.price, c.root.unit, usd).brl)}</td>
@@ -153,7 +153,7 @@ function Board() {
       </>)}
       <RelatedAssets side={side} />
       <Headlines />
-      {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={d1(radar)} onClose={() => setRadar(null)} />}
+      {radar && <AssetAlertModal asset={{ symbol: radar.symbol, ticker: radar.ticker, name: radar.name, logo: radar.logo, cls: 'commod' }} frame="d1" current={sideIdx(d1(radar), side)} side={side} onClose={() => setRadar(null)} />}
     </>
   )
 }
@@ -182,8 +182,8 @@ function RelatedAssets({ side }: { side: Side }) {
             <tbody>
               {rows.map((r) => {
                 return (
-                  <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod')}>
-                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod') }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
+                  <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod', side)}>
+                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod', side) }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
                     <td className="mono">{r.cur ? `${r.cur} ` : ''}{dash(r.price, priceDigits(r.price))}{r.cur === 'BRL' && r.price != null && usd ? <div className="tiny faint">US$ {num(r.price / usd, 2)}</div> : null}</td>
                     <td>{r.change_pct != null ? <Delta v={r.change_pct} /> : '—'}</td>
                     <td className="mono">{pct(r.perf.w)}</td>

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { num } from '../lib/format'
-import { analyze } from '../lib/market'
+import { analyze, sideIdx } from '../lib/market'
 import { WINDOW_STEP } from '../lib/heatmap'
 
 /* Projeção por janela, no modelo do CMP: o índice atual de cada janela (0–100) desloca o valor
@@ -17,7 +17,8 @@ export const projAdjust = (score: number, key: string) => {
 export type WindowScore = { key: string; label: string; score: number | null }
 
 export default function WindowProjection({ title, rows, vol, fmt, loading, note, sells, calibrated }: {
-  /** sells: o valor é receita (ganho soma); calibrated: o índice já vem no ponto de vista do perfil (câmbio/USDT), não inverte. */
+  /** sells: o valor é receita (ganho soma); calibrated: o índice já vem no ponto de vista do perfil (câmbio/USDT), não inverte.
+   *  Sem calibrated, rows traz o índice de compra e, para quem vende, a tabela mostra e usa o de venda (100 − índice). */
   sells?: boolean; calibrated?: boolean; title: string; rows: WindowScore[]; vol: number; fmt: (brl: number, d?: number) => string; loading?: boolean; note?: string
 }) {
   if (!(vol > 0)) return null
@@ -33,12 +34,13 @@ export default function WindowProjection({ title, rows, vol, fmt, loading, note,
             <thead><tr><th style={{ textAlign: 'left' }}>Janela</th><th>Índice</th><th>Valor projetado</th><th>Ganho / perda</th></tr></thead>
             <tbody>
               {rows.map((w) => {
-                // quem compra ganha com índice alto (paga menos); quem vende ganha com índice baixo (recebe mais)
-                const g = w.score == null ? null : vol * projAdjust(w.score, w.key) * (sells && !calibrated ? -1 : 1)
+                // índice alto é sempre favorável ao lado: quem compra paga menos, quem vende recebe mais
+                const score = sideIdx(w.score, sells && !calibrated ? 'sell' : 'buy')
+                const g = score == null ? null : vol * projAdjust(score, w.key)
                 return (
                   <tr key={w.key}>
                     <td>{w.label}</td>
-                    <td className="mono" style={{ textAlign: 'center' }}>{w.score == null ? '—' : num(w.score, 0)}</td>
+                    <td className="mono" style={{ textAlign: 'center' }}>{score == null ? '—' : num(score, 0)}</td>
                     <td className="mono" style={{ textAlign: 'right' }}>{g == null ? '—' : fmt(sells ? vol + g : vol - g)}</td>
                     <td className={`mono ${g == null ? '' : g >= 0 ? 'up' : 'down'}`} style={{ textAlign: 'right' }}>{g == null ? '—' : `${g >= 0 ? '+' : '−'}${fmt(Math.abs(g))}`}</td>
                   </tr>

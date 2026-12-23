@@ -16,7 +16,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, BellRing, Loader2, Mic, RefreshCw, Search } from 'lucide-react'
 import AssetAlertModal from '../components/AssetAlertModal'
-import { analyze, searchAssets, zoneOf, type Asset } from '../lib/market'
+import { analyze, searchAssets, sideIdx, zoneOf, type Asset, type Side } from '../lib/market'
 import { CLASSES, CLASS_LIST, scanClass, type ClassKey, type Row } from '../lib/classes'
 import { useFxMode } from '../lib/fxMode'
 import type { NavigateFunction } from 'react-router-dom'
@@ -33,10 +33,10 @@ const SUGGESTIONS: Record<ClassKey, string[]> = {
 }
 
 /** Open the analysis of a row coming from any class list (overview, heatmaps). */
-export function openAsset(nav: NavigateFunction, r: Row, k: ClassKey) {
+export function openAsset(nav: NavigateFunction, r: Row, k: ClassKey, side: Side = 'buy') {
   const a: Asset = { symbol: r.symbol, ticker: r.ticker, name: r.name, logo: r.logo, currency: r.cur || CLASSES[k].currency, sub: r.sector ? `${CLASSES[k].label} · ${r.sector}` : CLASSES[k].label }
   try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(a)) } catch { /* ignore */ }
-  nav(`/mercado?c=${k}&s=${encodeURIComponent(r.symbol)}`)
+  nav(`/mercado?c=${k}&s=${encodeURIComponent(r.symbol)}${side === 'sell' ? '&lado=vender' : ''}`)
 }
 
 function AssetLogo({ a, size = 36 }: { a: Asset; size?: number }) {
@@ -198,7 +198,9 @@ export function Result({ asset, cls, onBack, onPick, backLabel }: { asset: Asset
 
 function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; cls: ClassKey; onBack: () => void; onPick: (a: Asset) => void; backLabel?: string }) {
   const [radar, setRadar] = useState<string | null>(null)
-  const [side, setSide] = useState<'buy' | 'sell'>('buy')
+  // quem chega de um painel em Quero vender continua em Quero vender
+  const [params] = useSearchParams()
+  const [side, setSide] = useState<Side>(params.get('lado') === 'vender' ? 'sell' : 'buy')
   const [view, setView] = useView()
   const { data, isLoading, error, refetch, isFetching } = useQuery({
     queryKey: ['analysis', asset.symbol],
@@ -206,7 +208,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
     refetchInterval: 60_000,
     staleTime: 30_000,
   })
-  const best = useMemo(() => (data?.frames ?? []).filter((f) => f.index != null).sort((a, b) => (b.index ?? 0) - (a.index ?? 0))[0], [data])
+  const best = useMemo(() => (data?.frames ?? []).filter((f) => f.index != null).sort((a, b) => sideIdx(b.index ?? 0, side) - sideIdx(a.index ?? 0, side))[0], [data, side])
   const digits = (data?.price ?? 0) < 10 ? 4 : 2
 
   return (
@@ -277,7 +279,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
       {(cls === 'b3' || cls === 'us') && <AssetDividends symbol={asset.symbol} ticker={asset.ticker} currency={asset.currency} />}
       <div style={{ marginTop: 16 }}><AssetNews asset={asset} /></div>
 
-      {radar && <AssetAlertModal asset={{ symbol: asset.symbol, ticker: asset.ticker, name: asset.name, logo: asset.logo, cls }} frame={radar} current={data?.frames.find((f) => f.key === radar)?.index ?? null} onClose={() => setRadar(null)} />}
+      {radar && <AssetAlertModal asset={{ symbol: asset.symbol, ticker: asset.ticker, name: asset.name, logo: asset.logo, cls }} frame={radar} current={data?.frames.find((f) => f.key === radar)?.index ?? null} side={side} onClose={() => setRadar(null)} />}
       <p className="tiny faint" style={{ marginTop: 16 }}>Conteúdo informativo, não constitui recomendação de investimento.</p>
     </>
   )

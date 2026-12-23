@@ -26,6 +26,21 @@ export const indexFromRsi = (r: number | null) => {
   return Math.round(Math.max(0, Math.min(100, h)) * 10) / 10
 }
 
+/* REGRA ÚNICA DE LADO (todas as classes, igual ao importador/exportador do câmbio):
+   Quero comprar → perto de 100 com o preço descontado (RSI sobrevendido).
+   Quero vender  → perto de 100 com o preço esticado (RSI sobrecomprado) = 100 − índice de compra.
+   Todo número exibido para quem vende passa por aqui; dados salvos e alertas guardam sempre o índice de compra. */
+export type Side = 'buy' | 'sell'
+export const sideIdx = <T extends number | null | undefined>(i: T, side: Side): T => (side === 'sell' && i != null ? 100 - i : i) as T
+export function flipScores<T extends { scores: { heat_x: number }[] }>(r: T, side: Side): T {
+  return side === 'buy' ? r : { ...r, scores: r.scores.map((x) => ({ ...x, heat_x: 100 - x.heat_x })) }
+}
+/** Zona de um índice já no ponto de vista do lado escolhido. */
+export const zoneForSide = (v: number | null, side: Side) => {
+  const z = zoneOf(v)
+  return side === 'buy' || v == null ? z : { ...z, label: v >= 80 ? 'Muito acima da média' : v >= 60 ? 'Acima da média' : v >= 45 ? 'Neutro' : 'Abaixo da média' }
+}
+
 export const zoneOf = (i: number | null) =>
   i == null ? { label: 'Sem dados', c: 'var(--text-3)' }
     : i >= 90 ? { label: 'Muito acima da média', c: 'var(--up)' }

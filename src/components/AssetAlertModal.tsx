@@ -2,17 +2,19 @@ import { useState } from 'react'
 import { BellRing } from 'lucide-react'
 import { Hint, Modal, Seg, toast } from './ui'
 import { ALERT_FRAMES, addAlert } from '../lib/assetAlerts'
-import { zoneOf } from '../lib/market'
+import { sideIdx, zoneForSide, type Side } from '../lib/market'
 
 export type AlertTarget = { symbol: string; ticker: string; name: string; logo?: string | null; cls: string }
 
-/** Radar popup for any asset of any class: pick the timeframe and the target Treend index. */
-export default function AssetAlertModal({ asset, frame = 'd1', current, onClose }: { asset: AlertTarget; frame?: string; current?: number | null; onClose: () => void }) {
+/** Radar popup for any asset of any class: pick the timeframe and the target Treend index.
+    `current` is always the buying index; the popup mirrors it for whoever wants to sell. */
+export default function AssetAlertModal({ asset, frame = 'd1', current: buyIndex, side: side0 = 'buy', onClose }: { asset: AlertTarget; frame?: string; current?: number | null; side?: Side; onClose: () => void }) {
   const [f, setF] = useState(frame)
+  const [side, setSide] = useState<Side>(side0)
+  const current = sideIdx(buyIndex, side)
   const [target, setTarget] = useState(() => Math.min(95, Math.max(70, Math.ceil(((current ?? 60) + 10) / 5) * 5)))
   const [notify, setNotify] = useState(true)
-  const [side, setSide] = useState<'buy' | 'sell'>('buy')
-  const z = zoneOf(current ?? null)
+  const z = zoneForSide(current ?? null, side)
   const create = async () => {
     if (notify && 'Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission() } catch { /* ignore */ } }
     addAlert({ symbol: asset.symbol, ticker: asset.ticker, name: asset.name, logo: asset.logo, cls: asset.cls, frame: f, target: side === 'sell' ? -target : target, notify })

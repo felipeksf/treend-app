@@ -52,7 +52,7 @@ function Board() {
       </div>
       {view === 'blocks' ? (panel.isLoading ? <Skel h={300} /> : (
         <ClassicBlocks rows={(panel.data ?? []).map((r) => ({
-          id: r.asset.symbol, title: r.asset.name, sub: r.asset.ticker, onOpen: () => { try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(r.asset)) } catch { /* ignore */ } nav(`/mercado?c=crypto&s=${encodeURIComponent(r.asset.symbol)}`) },
+          id: r.asset.symbol, title: r.asset.name, sub: r.asset.ticker, onOpen: () => { try { sessionStorage.setItem('treend-v2-asset', JSON.stringify(r.asset)) } catch { /* ignore */ } nav(`/mercado?c=crypto&s=${encodeURIComponent(r.asset.symbol)}${side === 'sell' ? '&lado=vender' : ''}`) },
           right: <div style={{ textAlign: 'right' }}><b className="mono">R$ {r.price == null ? '—' : num(r.price, r.price > 100 ? 2 : 4)}</b>{r.change != null && <div><Delta v={r.change} /></div>}</div>,
           scores: r.frames.map((f) => ix(f.index)),
         }))} />
