@@ -118,12 +118,17 @@ export async function checkAlerts(): Promise<{ alert: AssetAlert; index: number 
   if (!r.ok) return []
   const rows: { s: string; d: (number | null)[] }[] = (await r.json()).data ?? []
   const bySym = new Map(rows.map((x) => [x.s, x.d]))
+  // Futuros: o scanner não tem RSI de 1 a 60 min; quem veio vazio é lido do servidor (coffee-tf), como nas telas.
+  const need = [...new Set(list.filter((a) => a.cls === 'commod' && !bySym.get(a.symbol)?.some((v) => v != null)).map((a) => a.symbol))]
+  const tf = need.length ? await (await import('./coffee')).freshRsi(need) : {}
   const today = new Date().toISOString().slice(0, 10)
   const fired: { alert: AssetAlert; index: number }[] = []
-  const next = list.map((a) => {
+  // relê a lista: a consulta leva alguns segundos e o usuário pode ter criado ou excluído radares nesse meio-tempo
+  const next = loadAlerts().map((a) => {
+    if (a.cls === 'fx') return a
     const d = bySym.get(a.symbol)
     const i = ALERT_FRAMES.findIndex((f) => f.key === a.frame)
-    const raw = d && i >= 0 ? indexFromRsi(d[i] ?? null) : null
+    const raw = i >= 0 ? indexFromRsi(d?.[i] ?? tf[a.symbol]?.[a.frame] ?? null) : null
     const idx = raw == null ? null : sideIndex(a, raw)
     const upd = { ...a, lastIndex: idx }
     if (idx != null && idx >= alertGoal(a) && a.lastFired !== today) {

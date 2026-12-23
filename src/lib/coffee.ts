@@ -174,6 +174,22 @@ export async function coffeeTfFor(symbol: string): Promise<Record<string, number
   return data?.[symbol] ?? null
 }
 
+/** RSI fresco, sem passar pelo cache das telas: um radar não pode disparar com leitura antiga. Falha = sem leitura. */
+export async function freshRsi(symbols: string[]): Promise<Record<string, Record<string, number>>> {
+  const parts: string[][] = []
+  for (let i = 0; i < symbols.length; i += 40) parts.push(symbols.slice(i, i + 40))
+  const got = await Promise.all(parts.map(async (p) => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
+        method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+        body: JSON.stringify({ symbols: p }),
+      })
+      return r.ok ? ((await r.json()).data ?? {}) as Record<string, Record<string, number>> : {}
+    } catch { return {} }
+  }))
+  return Object.assign({}, ...got)
+}
+
 /** Server-side 1–60 min RSI for any futures symbols (used by Modo aço too): cached first, refreshed in background. */
 export async function intradayRsi(symbols: string[]): Promise<Record<string, Record<string, number>>> {
   let cache = readTf()
