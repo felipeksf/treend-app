@@ -213,7 +213,7 @@ function Calc() {
         </>}
       </div>
     </div>
-    <WindowProjection sells={side === 'exp'} title={side === 'exp' ? 'receita da venda' : 'custo da compra'} rows={pw.rows} vol={Number.isFinite(projVol) ? projVol : 0} fmt={brl} loading={pw.loading} />
+    <WindowProjection symbol={c?.s} sells={side === 'exp'} title={side === 'exp' ? 'receita da venda' : 'custo da compra'} rows={pw.rows} vol={Number.isFinite(projVol) ? projVol : 0} fmt={brl} loading={pw.loading} />
     </>
   )
 }

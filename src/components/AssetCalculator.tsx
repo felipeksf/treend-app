@@ -214,7 +214,7 @@ export default function AssetCalculator({ cls }: { cls: Exclude<ClassKey, 'fx'> 
             <div className="row between"><span className="muted">Preço de equilíbrio<Hint text="Preço de venda a partir do qual a operação cobre os custos (e o câmbio, em Stocks), antes do IR." /></span><b className="mono">{cc} {num(r.be, digits)}</b></div>
             <div className="tiny faint">{buy && r.be ? `${num(((r.be - buy) / buy) * 100, 2)}% acima do preço de compra` : ''}</div>
           </div>
-          <WindowProjection sells={sells} title={`${a?.ticker ?? R.title} · ${sells ? 'venda' : 'compra'}`} rows={proj} vol={sells ? r.brlSell : r.brlBuy} fmt={D.fmt} loading={anLoading} />
+          <WindowProjection symbol={a?.symbol} sells={sells} title={`${a?.ticker ?? R.title} · ${sells ? 'venda' : 'compra'}`} rows={proj} vol={sells ? r.brlSell : r.brlBuy} fmt={D.fmt} loading={anLoading} />
           <div className="card pad stack gap-8">
             {R.notes.map((n) => <div key={n} className="small muted">• {n}</div>)}
             <div className="tiny faint">Cálculo estimativo com finalidade informativa. Regras tributárias mudam e dependem da situação de cada investidor; não constitui recomendação de investimento nem orientação fiscal.</div>

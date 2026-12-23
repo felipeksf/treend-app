@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BellRing } from 'lucide-react'
 import { Hint, Modal, Seg, toast } from './ui'
+import SpotTag from './SpotTag'
 import { ALERT_FRAMES, addAlert } from '../lib/assetAlerts'
 import { sideIdx, zoneForSide, type Side } from '../lib/market'
 
@@ -28,6 +29,7 @@ export default function AssetAlertModal({ asset, frame = 'd1', current: buyIndex
         <div>
           <h3 style={{ margin: 0 }}>Radar · {asset.ticker}</h3>
           <div className="small muted">{asset.name}{current != null && <> · índice atual <b style={{ color: z.c }}>{Math.round(current)}</b></>}</div>
+          <SpotTag symbol={asset.symbol} full />
         </div>
       </div>
       <div className="stack gap-16" style={{ marginTop: 18 }}>

@@ -16,6 +16,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, BellRing, Loader2, Mic, RefreshCw, Search } from 'lucide-react'
 import AssetAlertModal from '../components/AssetAlertModal'
+import SpotTag from '../components/SpotTag'
 import { analyze, searchAssets, sideIdx, zoneOf, type Asset, type Side } from '../lib/market'
 import { CLASSES, CLASS_LIST, scanClass, type ClassKey, type Row } from '../lib/classes'
 import { useFxMode } from '../lib/fxMode'
@@ -223,6 +224,7 @@ function AssetResult({ asset, cls, onBack, onPick, backLabel }: { asset: Asset; 
         <div style={{ flex: 1, minWidth: 200 }}>
           <div className="row gap-8 wrap"><h1 style={{ margin: 0, fontSize: 30, fontWeight: 700, letterSpacing: '-0.03em' }}>{asset.ticker}</h1><span className="pill">{asset.sub}</span></div>
           <div className="muted">{asset.name}</div>
+          <SpotTag symbol={asset.symbol} full />
         </div>
         <div style={{ textAlign: 'right' }}>
           <div className="mono" style={{ fontSize: 30, fontWeight: 700, letterSpacing: '-0.03em', fontFamily: 'var(--display)' }}>{data?.price != null ? `${asset.currency} ${num(data.price, digits)}` : '—'}</div>

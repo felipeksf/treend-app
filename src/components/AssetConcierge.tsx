@@ -3,6 +3,7 @@ import { isCoffee, isSteel } from '../lib/coffeeMode'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, BellRing, CheckCircle2, CornerDownLeft, ExternalLink, Newspaper, ShieldAlert, Target, TrendingUp } from 'lucide-react'
 import { CLASSES, fiiRead, type ClassKey } from '../lib/classes'
+import SpotTag from './SpotTag'
 import { FRAMES, clsOf, indexFromRsi, searchAssets, sideIdx, zoneForSide, type Asset, type Side } from '../lib/market'
 import { useQuotes } from '../lib/rates'
 import { useAssetNewsStore } from '../lib/assetNews'
@@ -317,7 +318,7 @@ function Answer({ p, d, usd, news, onRadar, onOpen }: { p: Parsed; d: Data; usd:
           <div className="card-b stack gap-12">
             <div className="row gap-12">
               <span className="asset-logo" style={{ width: 44, height: 44 }}>{a.logo ? <img src={a.logo} alt="" /> : <b>{a.ticker.slice(0, 2)}</b>}</span>
-              <div style={{ flex: 1 }}><b style={{ fontSize: 18 }}>{a.ticker}</b><div className="small muted">{a.name}</div></div>
+              <div style={{ flex: 1 }}><b style={{ fontSize: 18 }}>{a.ticker}</b><div className="small muted">{a.name}</div><SpotTag symbol={a.symbol} full /></div>
               <div style={{ textAlign: 'right' }}><b className="mono" style={{ fontSize: 20 }}>{cc} {num(price, digits)}</b><div className="tiny" style={{ color: (d.change ?? 0) >= 0 ? 'var(--up)' : 'var(--down)' }}>{pct(d.change, 2)} hoje</div></div>
             </div>
             <p style={{ fontSize: 16, lineHeight: 1.65, margin: 0 }}>

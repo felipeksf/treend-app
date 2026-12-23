@@ -12,6 +12,7 @@ import HeatTreemap from '../components/HeatTreemap'
 import { num } from '../lib/format'
 import Gate from '../components/Gate'
 import MyAssetButton from '../components/MyAssetButton'
+import SpotTag from '../components/SpotTag'
 import AssetAlertModal from '../components/AssetAlertModal'
 
 /* Cenários — the assets of a class as logo bubbles drifting in a slow spiral on the platform's own
@@ -249,7 +250,7 @@ function AssetPop({ r, k, side, onClose }: { r: Row; k: ClassKey; side: Side; on
           <b className="mono" style={{ fontSize: 24 }}>{r.price != null ? `${asset.currency} ${num(r.price, priceDigits(r.price))}` : '—'}</b>
           {r.change_pct != null && <span className="row gap-4"><Delta v={r.change_pct} /><span className="tiny faint">hoje</span></span>}
         </div>
-        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>1x na semana: {z.label}</div>
+        <div className="small" style={{ color: z.c, fontWeight: 600, marginBottom: 12 }}>1x na semana: {z.label}<SpotTag symbol={r.symbol} full /></div>
         <div className="cen-frames">
           {FRAMES.map(([f, l]) => {
             const v = r.scores.find((s) => s.frequency === f)?.heat_x ?? null

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { num } from '../lib/format'
+import SpotTag from './SpotTag'
 import { analyze, sideIdx } from '../lib/market'
 import { WINDOW_STEP } from '../lib/heatmap'
 
@@ -16,10 +17,10 @@ export const projAdjust = (score: number, key: string) => {
 
 export type WindowScore = { key: string; label: string; score: number | null }
 
-export default function WindowProjection({ title, rows, vol, fmt, loading, note, sells, calibrated }: {
+export default function WindowProjection({ title, rows, vol, fmt, loading, note, symbol, sells, calibrated }: {
   /** sells: o valor é receita (ganho soma); calibrated: o índice já vem no ponto de vista do perfil (câmbio/USDT), não inverte.
    *  Sem calibrated, rows traz o índice de compra e, para quem vende, a tabela mostra e usa o de venda (100 − índice). */
-  sells?: boolean; calibrated?: boolean; title: string; rows: WindowScore[]; vol: number; fmt: (brl: number, d?: number) => string; loading?: boolean; note?: string
+  symbol?: string; sells?: boolean; calibrated?: boolean; title: string; rows: WindowScore[]; vol: number; fmt: (brl: number, d?: number) => string; loading?: boolean; note?: string
 }) {
   if (!(vol > 0)) return null
   return (
@@ -51,6 +52,7 @@ export default function WindowProjection({ title, rows, vol, fmt, loading, note,
         </div>
       )}
       <p className="tiny faint" style={{ marginTop: 8 }}>{note ?? 'Mesmo modelo do CMP: cada janela desloca o valor em até ±8% conforme o índice.'} Simulação, não é recomendação.</p>
+      <SpotTag symbol={symbol} full />
     </div>
   )
 }

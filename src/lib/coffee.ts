@@ -1,6 +1,7 @@
 import { SUPABASE_URL, SUPABASE_KEY } from './supabase'
 import type { Row } from './classes'
 import { indexFromRsi } from './market'
+import { isSpotRef, spotRsi } from './spotRef'
 
 /* Coffee futures: every listed contract root, its continuous series and the open maturities. */
 
@@ -99,6 +100,19 @@ async function scan(tickers: string[], signal?: AbortSignal): Promise<Contract[]
 type TfCache = { at: number; data: Record<string, Record<string, number>>; empty: string[]; emptyAt: number }
 const TF_KEY = 'treend-v2-coffee-tf'
 const readTf = (): TfCache | null => { try { return JSON.parse(localStorage.getItem(TF_KEY) ?? 'null') } catch { return null } }
+/** Única porta para o RSI intradiário de futuros: referência à vista para quem tem (spotRef), servidor para o resto.
+ *  ok = false quando o servidor falhou, para não confundir falha com contrato sem negócios. */
+async function fetchTf(symbols: string[]): Promise<{ data: Record<string, Record<string, number>>; ok: boolean }> {
+  const server = symbols.filter((s) => !isSpotRef(s))
+  const [spot, rest] = await Promise.all([
+    spotRsi(symbols),
+    !server.length ? { data: {}, ok: true } : fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
+      method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      body: JSON.stringify({ symbols: server }),
+    }).then(async (r) => (r.ok ? { data: ((await r.json()).data ?? {}) as Record<string, Record<string, number>>, ok: true } : { data: {}, ok: false })).catch(() => ({ data: {}, ok: false })),
+  ])
+  return { data: { ...rest.data, ...spot }, ok: rest.ok }
+}
 const inflight = new Map<string, Promise<TfCache | null>>()
 
 /** Asks the server for the 5 frequencies. Contracts that had no intraday trades are skipped for 30 min, so the
@@ -109,16 +123,11 @@ function refreshTf(symbols: string[]): Promise<TfCache | null> {
   if (running) return running
   const old = readTf()
   const skipEmpty = old && Date.now() - old.emptyAt < 30 * 60_000 ? new Set(old.empty) : new Set<string>()
-  const ask = symbols.filter((s) => !skipEmpty.has(s)).slice(0, 40)
+  const ask = symbols.filter((s) => isSpotRef(s) || !skipEmpty.has(s)).slice(0, 40)
   if (!ask.length) return Promise.resolve(old)
-  const p = fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    body: JSON.stringify({ symbols: ask }),
-  }).then(async (r) => {
-    if (!r.ok) return old
-    const { data } = (await r.json()) as { data: Record<string, Record<string, number>> }
-    const empty = ask.filter((s) => !data[s] || !Object.keys(data[s]).length)
+  const p = fetchTf(ask).then(({ data, ok }) => {
+    if (!ok && !Object.keys(data).length) return old
+    const empty = ok ? ask.filter((s) => !isSpotRef(s) && (!data[s] || !Object.keys(data[s]).length)) : []
     const next: TfCache = {
       at: Date.now(), data: { ...(old?.data ?? {}), ...data },
       empty: skipEmpty.size ? [...skipEmpty, ...empty] : empty, emptyAt: skipEmpty.size ? old!.emptyAt : Date.now(),
@@ -165,28 +174,14 @@ export async function scanCoffee(signal?: AbortSignal): Promise<Contract[]> {
 export async function coffeeTfFor(symbol: string): Promise<Record<string, number> | null> {
   const c = readTf()
   if (c?.data[symbol] && Object.keys(c.data[symbol]).length) { if (Date.now() - c.at > 60_000) void refreshTf([symbol]); return c.data[symbol] }
-  const r = await fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
-    method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-    body: JSON.stringify({ symbols: [symbol] }),
-  }).catch(() => null)
-  if (!r?.ok) return null
-  const { data } = (await r.json()) as { data: Record<string, Record<string, number>> }
-  return data?.[symbol] ?? null
+  return (await fetchTf([symbol])).data[symbol] ?? null
 }
 
 /** RSI fresco, sem passar pelo cache das telas: um radar não pode disparar com leitura antiga. Falha = sem leitura. */
 export async function freshRsi(symbols: string[]): Promise<Record<string, Record<string, number>>> {
   const parts: string[][] = []
   for (let i = 0; i < symbols.length; i += 40) parts.push(symbols.slice(i, i + 40))
-  const got = await Promise.all(parts.map(async (p) => {
-    try {
-      const r = await fetch(`${SUPABASE_URL}/functions/v1/coffee-tf`, {
-        method: 'POST', headers: { 'content-type': 'application/json', apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
-        body: JSON.stringify({ symbols: p }),
-      })
-      return r.ok ? ((await r.json()).data ?? {}) as Record<string, Record<string, number>> : {}
-    } catch { return {} }
-  }))
+  const got = await Promise.all(parts.map(async (p) => (await fetchTf(p)).data))
   return Object.assign({}, ...got)
 }
 
@@ -194,7 +189,7 @@ export async function freshRsi(symbols: string[]): Promise<Record<string, Record
 export async function intradayRsi(symbols: string[]): Promise<Record<string, Record<string, number>>> {
   let cache = readTf()
   const skip = new Set(cache && Date.now() - cache.emptyAt < 30 * 60_000 ? cache.empty : [])
-  const missing = symbols.filter((s) => !cache?.data[s] && !skip.has(s))
+  const missing = symbols.filter((s) => (isSpotRef(s) ? !Object.keys(cache?.data[s] ?? {}).length : !cache?.data[s] && !skip.has(s)))
   if (!cache || missing.length) cache = (await refreshTf(symbols)) ?? cache
   else if (Date.now() - cache.at > 60_000) void refreshTf(symbols)
   return cache?.data ?? {}

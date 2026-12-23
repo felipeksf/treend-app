@@ -9,6 +9,7 @@ import { zoneOf } from '../lib/market'
 import { Delta, Gauge, Hint, Meter, Seg, Skel } from './ui'
 import AssetAlertModal from './AssetAlertModal'
 import { compact, num, timeAgo } from '../lib/format'
+import SpotTag from './SpotTag'
 import { openAsset } from '../pages/Mercado'
 import type { NewsItem } from '../pages/Dashboard'
 
@@ -80,7 +81,7 @@ export default function MarketHero({ k, rows, news }: { k: ClassKey; rows: Row[]
           </div>
           <div className="row wrap" style={{ alignItems: 'flex-end', gap: 18 }}>
             <div>
-              <div className="faint small ticker-link" role="button" onClick={() => openAsset(nav, hero, k)} style={{ marginBottom: 8 }}>{hero.name} · {hero.ticker}</div>
+              <div className="faint small ticker-link" role="button" onClick={() => openAsset(nav, hero, k)} style={{ marginBottom: 8 }}>{hero.name} · {hero.ticker} <SpotTag symbol={hero.symbol} /></div>
               <div className="big-px mono"><small>{cur}</small>{num(hero.price ?? 0, priceDigits(hero.price))}</div>
             </div>
             <div className="stack gap-4" style={{ paddingBottom: 6 }}>{hero.change_pct != null && <Delta v={hero.change_pct} />}<span className="tiny faint">hoje</span></div>

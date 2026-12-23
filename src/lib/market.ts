@@ -58,6 +58,7 @@ const FX: Asset[] = [
 
 import { CLASSES, scanClass, type ClassKey, type Row } from './classes'
 import { isSector } from './coffeeMode'
+import { isSpotRef } from './spotRef'
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -105,7 +106,9 @@ export async function searchAssets(q: string, signal?: AbortSignal, cls?: ClassK
       const score = t === s ? 0 : t.startsWith(s) ? 1 : nm.startsWith(s) ? 2 : nm.split(/[\s.,/-]+/).some((w) => w.startsWith(words[0])) ? 3 : 4
       return { r, score }
     }).filter((x): x is { r: Row; score: number } => !!x)
-    scored.sort((a, b) => a.score - b.score)
+    // Commodities: o mesmo nome existe em várias bolsas; no empate, vem antes quem tem índice, e entre eles o contrato de referência.
+    const pref = (r: Row) => (k !== 'commod' ? 0 : r.scores.length < 5 ? 2 : isSpotRef(r.symbol) ? 0 : 1)
+    scored.sort((a, b) => a.score - b.score || pref(a.r) - pref(b.r))
     let out = scored.slice(0, n).map((x) => x.r)
     if (!out.length && k !== 'commod') out = await scanClass(k, { search: q.trim(), limit: n, signal }).catch(() => [] as Row[])
     return out.map(toAsset(k))

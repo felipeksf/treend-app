@@ -55,5 +55,8 @@ export async function liveFor(symbols: string[]): Promise<Record<string, Live>> 
   })
   if (!r.ok) return {}
   const rows: { s: string; d: (number | null)[] }[] = (await r.json()).data ?? []
-  return Object.fromEntries(rows.map((x) => [x.s, { price: x.d[0], frames: FRAMES.map((f, i) => ({ key: f.key, index: indexFromRsi(x.d[1 + i]) })) }]))
+  // Futuros vêm sem RSI intradiário no scanner: mesma fonte das outras telas.
+  const need = rows.filter((x) => x.s.endsWith('1!') && x.d.slice(1).every((v) => v == null)).map((x) => x.s)
+  const tf = need.length ? await (await import('./coffee')).freshRsi(need) : {}
+  return Object.fromEntries(rows.map((x) => [x.s, { price: x.d[0], frames: FRAMES.map((f, i) => ({ key: f.key, index: indexFromRsi(x.d[1 + i] ?? tf[x.s]?.[f.key] ?? null) })) }]))
 }

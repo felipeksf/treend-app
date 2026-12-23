@@ -11,6 +11,7 @@ import AssetAlertModal from '../components/AssetAlertModal'
 import { ALERT_FRAMES, alertLabel, removeAlert, useAssetAlerts } from '../lib/assetAlerts'
 import { openAsset } from './Mercado'
 import { sideIdx } from '../lib/market'
+import SpotTag from '../components/SpotTag'
 import { useQueryClient } from '@tanstack/react-query'
 import { Boxes, Lock, RefreshCw, Search, Trash2, TriangleAlert } from 'lucide-react'
 import { CLASSIC_URL } from '../lib/supabase'
@@ -246,7 +247,7 @@ function Board({ market }: { market: Market }) {
             <div className="card feature" style={{ ['--c' as string]: sg.color }}>
               <div className="card-b stack gap-12">
                 <div className="row between insp-head">
-                  <span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, stock as unknown as Row, market, side)}><StockLogo src={stock.logo} t={stock.ticker} size={32} /><span><b>{stock.ticker}</b><div className="tiny faint">{nameOf(stock)} · {FREQ.find((f) => f.key === score.frequency)?.label}</div></span></span>
+                  <span className="row gap-8 ticker-link" role="button" title="Abrir análise completa" onClick={() => openAsset(nav, stock as unknown as Row, market, side)}><StockLogo src={stock.logo} t={stock.ticker} size={32} /><span><b>{stock.ticker}</b><div className="tiny faint">{nameOf(stock)} · {FREQ.find((f) => f.key === score.frequency)?.label}</div><SpotTag symbol={(stock as unknown as Row).symbol} /></span></span>
                   <MyAssetButton compact cls={market} asset={{ symbol: (stock as unknown as Row).symbol, ticker: stock.ticker, name: nameOf(stock), logo: stock.logo ?? null, currency: (stock as unknown as Row).cur || CLASSES[market].currency, sub: CLASSES[market].label }} />
                   <span className="pill tone"><span className="d" />{sg.label}</span>
                 </div>

@@ -18,6 +18,7 @@ import Gate from '../components/Gate'
 import { TopSliders } from '../components/Sliders'
 import { useNewsFeed } from './Dashboard'
 import { openAsset } from './Mercado'
+import SpotTag from '../components/SpotTag'
 
 /* Painel de um modo de mercado (soja, petróleo, ouro…): mesmo desenho do Painel do aço. */
 
@@ -92,7 +93,7 @@ function Board({ m }: { m: MarketMode }) {
           <Seg value={group.key} onChange={setG} options={groups.map((x) => ({ value: x.key, label: x.label }))} />
         </div>
         <ClassicBlocks rows={rows.map((r) => ({
-          id: r.symbol, title: r.name, sub: `${r.ticker} · ${r.note}`, onOpen: () => openAsset(nav, r, 'commod', side), onBlock: () => setRadar(r),
+          id: r.symbol, title: r.name, sub: <>{r.ticker} · {r.note} <SpotTag symbol={r.symbol} /></>, onOpen: () => openAsset(nav, r, 'commod', side), onBlock: () => setRadar(r),
           right: <div style={{ textAlign: 'right' }}><b className="mono">{r.cur} {num(r.price ?? 0, priceDigits(r.price))}</b>{r.change_pct != null && <div><Delta v={r.change_pct} /></div>}</div>,
           scores: TFS.map(([k]) => idx(r, k)),
         }))} />
@@ -103,7 +104,7 @@ function Board({ m }: { m: MarketMode }) {
           return (
             <div key={c.symbol} className="card pad cafe-card">
               <div className="row between cafe-head" style={{ alignItems: 'flex-start' }}>
-                <div style={{ minWidth: 0 }}><b className="cafe-name" title={c.name}>{c.name}</b><div className="tiny faint cafe-note" title={c.note}>{c.ticker} · {c.note}</div></div>
+                <div style={{ minWidth: 0 }}><b className="cafe-name" title={c.name}>{c.name}</b><div className="tiny faint cafe-note" title={c.note}>{c.ticker} · {c.note}</div><SpotTag symbol={c.symbol} /></div>
                 {c.change_pct != null && <Delta v={c.change_pct} />}
               </div>
               <div>
@@ -135,7 +136,7 @@ function Board({ m }: { m: MarketMode }) {
                 const brl = brlOf(r)
                 return (
                   <tr key={r.symbol} onClick={() => openAsset(nav, r, 'commod', side)}>
-                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod', side) }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span></td>
+                    <td><button className="cafe-link" onClick={(e) => { e.stopPropagation(); openAsset(nav, r, 'commod', side) }}><b>{r.ticker}</b></button> <span className="tiny faint">{r.note}</span> <SpotTag symbol={r.symbol} /></td>
                     <td className="mono">{r.cur ? `${r.cur} ` : ''}{num(r.price ?? 0, priceDigits(r.price))}{brl != null && <div className="tiny faint">R$ {num(brl, 2)}</div>}{r.cur === 'BRL' && r.price != null && usd ? <div className="tiny faint">US$ {num(r.price / usd, 2)}</div> : null}</td>
                     <td>{r.change_pct != null ? <Delta v={r.change_pct} /> : '—'}</td>
                     <td className="mono">{pct(r.perf.w)}</td>
