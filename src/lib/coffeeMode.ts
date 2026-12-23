@@ -30,7 +30,8 @@ export const marketKey = (): string | null => { try { const k = localStorage.get
 export const isMarket = () => marketKey() != null
 export const MARKET_EVT = MKT_EVT
 
-function paint() {
+/** Aplica no <html> as cores do modo ligado. */
+export function paint() {
   const root = document.documentElement
   if (isCoffee()) root.dataset.coffee = '1'
   else delete root.dataset.coffee

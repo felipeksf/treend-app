@@ -30,7 +30,8 @@ export function useDisplayCcy() {
   const sym = ok ? meta.sym : 'R$'
   const from = (brl: number) => (ok && rate ? brl / rate : brl)
   const to = (v: number) => (ok && rate ? v * rate : v)
-  const fmt = (brl: number | null, d = 2) => (brl == null || !Number.isFinite(brl) ? '—' : sym === 'USDT' ? `${num(from(brl), d)} USDT` : `${sym} ${num(from(brl), d)}`)
+  // espaço não separável: o símbolo nunca quebra de linha longe do valor (mobile)
+  const fmt = (brl: number | null, d = 2) => (brl == null || !Number.isFinite(brl) ? '—' : sym === 'USDT' ? `${num(from(brl), d)}\u00A0USDT` : `${sym}\u00A0${num(from(brl), d)}`)
   return { code: ok ? code : 'BRL', flag: ok ? meta.flag : '🇧🇷', sym, rate, set, from, to, fmt }
 }
 

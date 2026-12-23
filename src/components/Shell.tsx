@@ -3,7 +3,7 @@ import LangPicker from './LangPicker'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowUpRight, ChevronDown, Bell, CornerDownLeft, Menu, Moon, PanelLeft, Search, Sun, LogOut, Coins, ShieldAlert, Banknote } from 'lucide-react'
-import { ALL, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, marketNav, STEEL_ALL, STEEL_NAV, USDT_ALL, USDT_NAV, itemDesc, itemLabel } from './nav'
+import { ALL, BUSINESS_GROUP, CLASSIC, COFFEE_ALL, COFFEE_NAV, NAV, marketNav, STEEL_ALL, STEEL_NAV, USDT_ALL, USDT_NAV, itemDesc, itemLabel } from './nav'
 import ModesMenu from './ModesMenu'
 import { coffeeRedirect, isCoffee, isSteel, isUsdt, marketKey, useCoffee, useMarket, useSteel, useUsdt } from '../lib/coffeeMode'
 import { TreendLogo, Toaster, toast } from './ui'
@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query'
 import { searchAssets, clsOf, type Asset } from '../lib/market'
 import { navKey, useSidebarVisibility } from '../lib/sidebar'
 import { useRoles } from '../lib/roles'
+import { isBusiness, loginPath, useBusiness } from '../lib/businessMode'
 import { applyFxMode, isFxMode, useFxMode } from '../lib/fxMode'
 import FxModeIntro, { fxIntroSeen } from './FxModeIntro'
 
@@ -41,7 +42,9 @@ export default function Shell() {
   const [steel] = useSteel()
   const [usdt] = useUsdt()
   const [mkt] = useMarket()
-  const groups = mkt ? marketNav(mkt) : coffee ? COFFEE_NAV : steel ? STEEL_NAV : usdt ? USDT_NAV : NAV
+  const business = useBusiness()
+  const modeGroups = mkt ? marketNav(mkt) : coffee ? COFFEE_NAV : steel ? STEEL_NAV : usdt ? USDT_NAV : NAV
+  const groups = business ? [BUSINESS_GROUP, ...modeGroups] : modeGroups
   const redirect = coffee || steel || mkt ? coffeeRedirect(loc.pathname, loc.search) : null
   const [fxOnly, setFxOnly] = useFxMode()
   // Primeiro acesso depois do login: popup explicando o modo câmbio, com a chavinha.
@@ -173,7 +176,7 @@ export default function Shell() {
                 {email}
               </div>
             </NavLink>
-            <button className="icon-btn side-foot-text" title="Sair" onClick={() => signOut().then(() => nav('/login'))}>
+            <button className="icon-btn side-foot-text" title="Sair" onClick={() => signOut().then(() => nav(loginPath()))}>
               <LogOut />
             </button>
           </div>
@@ -262,7 +265,7 @@ function Palette({ onClose, isAdmin, fxOnly }: { onClose: () => void; isAdmin: b
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase()
-    const screens = (marketKey() ? marketNav(marketKey()!).flatMap((g) => g.items) : isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : ALL).filter((i) => (!i.adminOnly || isAdmin) && !(fxOnly && i.fxHide))
+    const screens = [...(isBusiness() ? BUSINESS_GROUP.items : []), ...(marketKey() ? marketNav(marketKey()!).flatMap((g) => g.items) : isCoffee() ? COFFEE_ALL : isSteel() ? STEEL_ALL : ALL)].filter((i) => (!i.adminOnly || isAdmin) && !(fxOnly && i.fxHide))
       .map((i) => ({ i, label: itemLabel(i, fxOnly), desc: itemDesc(i, fxOnly) }))
       .filter(({ label, desc }) => !s || label.toLowerCase().includes(s) || desc.toLowerCase().includes(s))
       .map(({ i, label, desc }) => ({

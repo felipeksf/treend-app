@@ -6,7 +6,7 @@ import { useFxMode } from '../lib/fxMode'
 /* Step-by-step connection of the Treend MCP server to ChatGPT, Claude, Gemini and custom agents. */
 
 export const MCP_URL = (import.meta.env.VITE_MCP_URL as string | undefined) || 'https://treend-mcp.treend.workers.dev'
-const LINK_KEY = 'treend-v2-mcp-link'
+export const MCP_LINK_KEY = 'treend-v2-mcp-link'
 const PLACEHOLDER = `${MCP_URL}/mcp/SEU_LINK_PESSOAL`
 
 const copy = async (t: string) => { try { await navigator.clipboard.writeText(t); toast('Copiado') } catch { toast('Não foi possível copiar') } }
@@ -44,10 +44,10 @@ export default function McpConnect() {
   // Pergunta de exemplo dos passos: no modo câmbio, sobre moeda.
   const ASK = fxOnly ? '“Como está o dólar em todas as janelas de operação?”' : '“Quais as 5 maiores índices Treend em Ações B3 hoje?”'
   const [tab, setTab] = useState<'gpt' | 'claude' | 'gemini' | 'grok' | 'agents'>('claude')
-  const [link, setLink] = useState(() => { try { return localStorage.getItem(LINK_KEY) || '' } catch { return '' } })
+  const [link, setLink] = useState(() => { try { return localStorage.getItem(MCP_LINK_KEY) || '' } catch { return '' } })
   const valid = /^https:\/\/\S+\/mcp\/tr_[A-Za-z0-9_-]{10,}$/.test(link.trim())
   const url = valid ? link.trim() : PLACEHOLDER
-  const save = (v: string) => { setLink(v); try { localStorage.setItem(LINK_KEY, v.trim()) } catch { /* ignore */ } }
+  const save = (v: string) => { setLink(v); try { localStorage.setItem(MCP_LINK_KEY, v.trim()) } catch { /* ignore */ } }
 
   return (
     <div className="card">

@@ -3,7 +3,7 @@ import { marketByKey } from '../lib/marketModesData'
 import {
   BarChart3, BookOpen, Calculator, CalendarDays, Compass, FlaskConical, Gauge, Grid3x3, History, LifeBuoy,
   MessagesSquare, Newspaper, Radar, Cpu, Search, LayoutGrid, ScrollText, Sparkles, LineChart, Shield, PlayCircle,
-  Briefcase, Orbit, Coffee, Banknote, Factory, CircleDollarSign, Shapes, Layers, type LucideIcon,
+  Briefcase, Building2, Orbit, Coffee, Banknote, Factory, CircleDollarSign, Shapes, Layers, type LucideIcon,
 } from 'lucide-react'
 
 export type NavItem = {
@@ -72,6 +72,12 @@ export const CLASSIC: NavItem[] = [
 ]
 
 export const ALL = NAV.flatMap((g) => g.items)
+
+/** Grupo extra da conta empresa (quem entrou por /login-empresas). */
+export const BUSINESS_GROUP: (typeof NAV)[number] = {
+  group: 'Empresas',
+  items: [{ to: '/empresas', label: 'Funções e conexões', icon: Building2, desc: 'A Treend por função, ligada às ferramentas da empresa' }],
+}
 
 /** Sidebar of Modo café: the coffee board plus the screens that work for coffee contracts. */
 const keep = (...paths: string[]) => paths.flatMap((p) => ALL.filter((i) => i.to === p))

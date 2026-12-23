@@ -1,6 +1,6 @@
 import LiveQuotes from '../components/LiveQuotes'
 import LangPicker from '../components/LangPicker'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -8,25 +8,25 @@ import { useAuth } from '../lib/auth'
 import { trackStripeReturn } from '../lib/easyindex'
 import { TreendLogo } from '../components/ui'
 import { useFxMode } from '../lib/fxMode'
+import { setBusiness } from '../lib/businessMode'
+import { paint } from '../lib/coffeeMode'
 
-/** Login always shows the original blue brand: sector themes (café marrom, aço prata) apply only inside the app. */
+/** O login mostra sempre a marca original (azul, ou preta em /login-empresas): as cores dos modos
+ *  (café, aço, USDT, soja…) valem só dentro do app. Layout effect: sai antes da primeira pintura. */
+const MODE_ATTRS = ['data-coffee', 'data-steel', 'data-usdt', 'data-mkt']
 function useNeutralTheme() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement
-    const strip = () => { delete root.dataset.coffee; delete root.dataset.steel; delete root.dataset.mkt }
+    const strip = () => MODE_ATTRS.forEach((a) => { if (root.hasAttribute(a)) root.removeAttribute(a) })
     strip()
-    const mo = new MutationObserver(() => { if (root.dataset.coffee || root.dataset.steel || root.dataset.mkt) strip() })
-    mo.observe(root, { attributes: true, attributeFilter: ['data-coffee', 'data-steel', 'data-mkt'] })
-    return () => {
-      mo.disconnect()
-      if (localStorage.getItem('treend-v2-coffee-mode') === 'true' || localStorage.getItem('treend-v2-coffee-mode') === '1') root.dataset.coffee = '1'
-      const mk = localStorage.getItem('treend-v2-market-mode'); if (mk) root.dataset.mkt = mk
-      if (localStorage.getItem('treend-v2-steel-mode') === 'true' || localStorage.getItem('treend-v2-steel-mode') === '1') root.dataset.steel = '1'
-    }
+    const mo = new MutationObserver(strip)
+    mo.observe(root, { attributes: true, attributeFilter: MODE_ATTRS })
+    return () => { mo.disconnect(); paint() }
   }, [])
 }
 
-export default function Login() {
+/** `business`: /login-empresas, a mesma tela com o degradê preto no lugar do azul. */
+export default function Login({ business = false }: { business?: boolean }) {
   useNeutralTheme()
   const { session } = useAuth()
   const nav = useNavigate()
@@ -38,8 +38,11 @@ export default function Login() {
   const [fxOnly] = useFxMode()
 
   useEffect(trackStripeReturn, [])
+  // A porta de entrada define a conta: empresas vai para a área Empresas, o login comum segue como antes.
+  useEffect(() => setBusiness(business), [business])
+  const home = business ? '/empresas' : '/mercado'
 
-  if (session) return <Navigate to="/mercado" replace />
+  if (session) return <Navigate to={home} replace />
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -48,15 +51,15 @@ export default function Login() {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     setBusy(false)
     if (error) setErr(error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message)
-    else nav('/mercado')
+    else nav(home)
   }
 
   // Volta para /login: a raiz passou a ser a página pública estática e não carrega o app.
   // Com a sessão criada, esta própria tela encaminha para /mercado.
-  const google = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/login` } })
+  const google = () => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}${business ? '/login-empresas' : '/login'}` } })
 
   return (
-    <div className="auth">
+    <div className={`auth ${business ? 'auth-business' : ''}`}>
       <section className="auth-art">
         <TreendLogo size={36} light />
 
