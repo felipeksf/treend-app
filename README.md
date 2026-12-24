@@ -58,6 +58,7 @@ Hospedagem: GitHub Pages (mesmo esquema do `links.treend.com.br`), domínio `nov
 
 1. Criar o repositório vazio `felipeksf/treend-app` no GitHub (público, sem README).
 2. Publicar: `./deploy.sh` (gera o build e envia para o branch `gh-pages`); depois `git push -u origin main` para o código.
+   - `public/finance/` é a cópia pronta da Treend Finance. Não editar aqui: ela vem do `publicar.sh` de `felipeksf/treend-finance`, que atualiza esta pasta e o site.
 3. GitHub → Settings → Pages → Branch `gh-pages` / root. Custom domain `novo.treend.com.br`, Enforce HTTPS.
 4. Umbler DNS: `CNAME novo → felipeksf.github.io`.
 5. Supabase → Authentication → URL Configuration → Redirect URLs: adicionar `https://novo.treend.com.br/**`.
